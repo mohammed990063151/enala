@@ -171,17 +171,24 @@ $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
     <div class="swiper mySwiperGlobal" style="width:170%; height:500px;">
       <div class="swiper-wrapper">
         @foreach ($projects as $project)
-          @if($project->images && $project->images->count())
-            @foreach($project->images as $img)
+          @php
+            $gallery = ($project->images && $project->images->count())
+                ? $project->images->pluck('image')->all()
+                : (filled($project->image) ? [$project->image] : []);
+          @endphp
+          @forelse($gallery as $imgPath)
               <div class="swiper-slide" style="width:600px;">
-                <img src="{{ asset($img->image) }}" alt="{{ app()->getLocale() == 'en' ? $project->title_en : $project->title }}">
+                <img src="{{ asset($imgPath) }}"
+                     alt="{{ app()->getLocale() == 'en' ? ($project->title_en ?? $project->title) : $project->title }}"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='{{ asset('dashboard_files/img/saudi/17-project-riyadh.jpg') }}';">
               </div>
-            @endforeach
-          @else
-            <div class="swiper-slide">
-              <img src="{{ asset('dashboard_files/img/gallery/sample1.jpg') }}" alt="no image">
+          @empty
+            <div class="swiper-slide" style="width:600px;">
+              <img src="{{ asset('dashboard_files/img/saudi/17-project-riyadh.jpg') }}"
+                   alt="{{ app()->getLocale() == 'en' ? ($project->title_en ?? $project->title) : $project->title }}">
             </div>
-          @endif
+          @endforelse
         @endforeach
       </div>
     </div>
@@ -256,7 +263,10 @@ $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
       @foreach($projects as $index => $project)
       <div class="project-card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
         <div class="image-box">
-          <img src="{{ asset($project->image) }}" alt="{{ app()->getLocale() == 'en' ? $project->title_en : $project->title }}">
+          <img src="{{ asset($project->image ?: 'dashboard_files/img/saudi/17-project-riyadh.jpg') }}"
+               alt="{{ app()->getLocale() == 'en' ? ($project->title_en ?? $project->title) : $project->title }}"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='{{ asset('dashboard_files/img/saudi/17-project-riyadh.jpg') }}';">
         </div>
         <div class="content-box">
           <i class="fa-solid fa-seedling"></i>

@@ -1,5 +1,5 @@
    <!-- **Footer** -->
-   <footer id="footer">
+   <footer id="footer" class="enala-footer">
        <div class="wdt-elementor-container-fluid">
            <div id="footer-15854" class="wdt-footer-tpl footer-15854">
                <div data-elementor-type="wp-post" data-elementor-id="15854" class="elementor elementor-15854">
@@ -80,7 +80,7 @@
                                                                                    <div
                                                                                        class="wdt-content-icon-wrapper ">
                                                                                        <div class="wdt-content-icon"><a
-                                                                                               href=""
+                                                                                               href="{{ route('pag.contact') }}"
                                                                                                class="silde_pop_vid"><span><i><svg
                                                                                                            xmlns="http://www.w3.org/2000/svg"
                                                                                                            x="0px"
@@ -112,7 +112,7 @@
                                                                                    <div
                                                                                        class="wdt-content-icon-wrapper ">
                                                                                        <div class="wdt-content-icon"><a
-                                                                                               href=""
+                                                                                               href="mailto:{{ $setting->email }}"
                                                                                                class="silde_pop_vid"><span><i><svg
                                                                                                            xmlns="http://www.w3.org/2000/svg"
                                                                                                            xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -172,7 +172,7 @@
                                                                                    <div
                                                                                        class="wdt-content-icon-wrapper ">
                                                                                        <div class="wdt-content-icon"><a
-                                                                                               href=""
+                                                                                               href="tel:{{ $setting->phone }}"
                                                                                                class="silde_pop_vid"><span><i><svg
                                                                                                            xmlns="http://www.w3.org/2000/svg"
                                                                                                            xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -210,7 +210,7 @@
                                                                                        <div
                                                                                            class="wdt-content-button wdt-button-clone">
                                                                                            <a
-                                                                                               href="tel:(+000)%20-%20123%20-%20456%20-%20789">
+                                                                                               href="tel:{{ $setting->phone }}">
                                                                                                <div
                                                                                                    class="wdt-button-text">
                                                                                                    <span></span>
@@ -279,9 +279,11 @@
                                                        <div class="elementor-widget-container">
                                                            <ul
                                                                class="elementor-icon-list-items elementor-inline-items">
+                                                               @if (!empty($setting->facebook))
                                                                <li
                                                                    class="elementor-icon-list-item elementor-inline-item">
-                                                                   <a href="{{ $setting->facebook }}">
+                                                                   <a href="{{ $setting->facebook }}" target="_blank"
+                                                                       rel="noopener noreferrer" aria-label="Facebook">
 
                                                                        <span class="elementor-icon-list-icon">
                                                                            <svg aria-hidden="true"
@@ -295,9 +297,12 @@
                                                                        <span class="elementor-icon-list-text"></span>
                                                                    </a>
                                                                </li>
+                                                               @endif
+                                                               @if (!empty($setting->twitter))
                                                                <li
                                                                    class="elementor-icon-list-item elementor-inline-item">
-                                                                   <a href="{{ $setting->twitter }}">
+                                                                   <a href="{{ $setting->twitter }}" target="_blank"
+                                                                       rel="noopener noreferrer" aria-label="X">
 
                                                                        <span class="elementor-icon-list-icon">
                                                                            <svg xmlns="http://www.w3.org/2000/svg"
@@ -312,10 +317,13 @@
                                                                        <span class="elementor-icon-list-text"></span>
                                                                    </a>
                                                                </li>
+                                                               @endif
+                                                               @if (!empty($setting->linkedin))
                                                                <li
                                                                    class="elementor-icon-list-item elementor-inline-item">
                                                                    <a href="{{ $setting->linkedin }}" target="_blank"
-                                                                       title="TikTok">
+                                                                       rel="noopener noreferrer" title="TikTok"
+                                                                       aria-label="TikTok">
                                                                        <span class="elementor-icon-list-icon">
                                                                            <svg aria-hidden="true"
                                                                                xmlns="http://www.w3.org/2000/svg"
@@ -325,13 +333,15 @@
                                                                                    d="M448,209.6a210,210,0,0,1-122.1-39.1V353.6A158.4,158.4,0,1,1,185.6,198.7v81.3a77.4,77.4,0,1,0,54.3,73.6V0h86a121.8,121.8,0,0,0,2.1,23.4A122.1,122.1,0,0,0,448,144.4Z" />
                                                                            </svg>
                                                                        </span>
-                                                                       {{-- <span class="elementor-icon-list-text">TikTok</span> --}}
                                                                    </a>
                                                                </li>
+                                                               @endif
 
+                                                               @if (!empty($setting->instagram))
                                                                <li
                                                                    class="elementor-icon-list-item elementor-inline-item">
-                                                                   <a href="{{ $setting->instagram }}">
+                                                                   <a href="{{ $setting->instagram }}" target="_blank"
+                                                                       rel="noopener noreferrer" aria-label="Instagram">
 
                                                                        <span class="elementor-icon-list-icon">
                                                                            <svg xmlns="http://www.w3.org/2000/svg"
@@ -352,6 +362,7 @@
                                                                        <span class="elementor-icon-list-text"></span>
                                                                    </a>
                                                                </li>
+                                                               @endif
                                                            </ul>
                                                        </div>
                                                    </div>
@@ -374,118 +385,42 @@
                                                            </div>
                                                        </div>
                                                    </div>
-                                                   <div class="elementor-element elementor-element-9ee7309 gallery-spacing-custom wdt-cus-footer-gallery elementor-widget elementor-widget-image-gallery"
+                                                   <div class="elementor-element elementor-element-9ee7309 gallery-spacing-custom wdt-cus-footer-gallery enala-footer-ig elementor-widget elementor-widget-image-gallery"
                                                        data-id="9ee7309" data-element_type="widget"
                                                        data-settings="{&quot;wdt_animation_effect&quot;:&quot;none&quot;}"
                                                        data-widget_type="image-gallery.default">
                                                        <div class="elementor-widget-container">
-                                                           <div class="elementor-image-gallery">
-                                                               <div id="gallery-1"
-                                                                   class="gallery galleryid-15720 gallery-columns-3 gallery-size-full">
-                                                                   <figure class="gallery-item">
-                                                                       <div class="gallery-icon landscape">
-                                                                           <a data-elementor-open-lightbox="yes"
-                                                                               data-elementor-lightbox-slideshow="9ee7309"
-                                                                               data-elementor-lightbox-title="footer-gallery-img-1"
-                                                                               data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTU4NTcsInVybCI6Imh0dHBzOlwvXC93ZHRncmFzc3Jvb3Qud3BlbmdpbmUuY29tXC9ydGwtZGVtb1wvd3AtY29udGVudFwvdXBsb2Fkc1wvc2l0ZXNcLzNcLzIwMjVcLzAxXC9mb290ZXItZ2FsbGVyeS1pbWctMS5qcGciLCJzbGlkZXNob3ciOiI5ZWU3MzA5In0%3D"
-                                                                               href="{{ $setting->instagram }}"><img
-                                                                                   loading="lazy" width="800"
-                                                                                   height="800"
-                                                                                   src="{{ asset('assets/img/footer-gallery-img-1.jpg') }}"
-                                                                                   class="attachment-full size-full"
-                                                                                   alt="" decoding="async"
-                                                                                   srcset="{{ asset('dashboard_files/img/services/1761304116_image2.jpg') }}"
-                                                                                   sizes="(max-width: 800px) 100vw, 800px"></a>
-                                                                       </div>
-                                                                   </figure>
-                                                                   <figure class="gallery-item">
-                                                                       <div class="gallery-icon landscape">
-                                                                           <a data-elementor-open-lightbox="yes"
-                                                                               data-elementor-lightbox-slideshow="9ee7309"
-                                                                               data-elementor-lightbox-title="footer-gallery-img-2"
-                                                                               data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTU4NTgsInVybCI6Imh0dHBzOlwvXC93ZHRncmFzc3Jvb3Qud3BlbmdpbmUuY29tXC9ydGwtZGVtb1wvd3AtY29udGVudFwvdXBsb2Fkc1wvc2l0ZXNcLzNcLzIwMjVcLzAxXC9mb290ZXItZ2FsbGVyeS1pbWctMi5qcGciLCJzbGlkZXNob3ciOiI5ZWU3MzA5In0%3D"
-                                                                               href="{{ $setting->instagram }}"><img
-                                                                                   loading="lazy" width="800"
-                                                                                   height="800"
-                                                                                   src="{{ asset('dashboard_files/img/services/1761304116_image1.jpg') }}"
-                                                                                   class="attachment-full size-full"
-                                                                                   alt="" decoding="async"
-                                                                                   srcset="{{ asset('dashboard_files/img/services/1761304116_image1.jpg') }}"
-                                                                                   sizes="(max-width: 800px) 100vw, 800px"></a>
-                                                                       </div>
-                                                                   </figure>
-                                                                   <figure class="gallery-item">
-                                                                       <div class="gallery-icon landscape">
-                                                                           <a data-elementor-open-lightbox="yes"
-                                                                               data-elementor-lightbox-slideshow="9ee7309"
-                                                                               data-elementor-lightbox-title="footer-gallery-img-3"
-                                                                               data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTU4NTksInVybCI6Imh0dHBzOlwvXC93ZHRncmFzc3Jvb3Qud3BlbmdpbmUuY29tXC9ydGwtZGVtb1wvd3AtY29udGVudFwvdXBsb2Fkc1wvc2l0ZXNcLzNcLzIwMjVcLzAxXC9mb290ZXItZ2FsbGVyeS1pbWctMy5qcGciLCJzbGlkZXNob3ciOiI5ZWU3MzA5In0%3D"
-                                                                               href="{{ $setting->instagram }}"><img
-                                                                                   loading="lazy" width="800"
-                                                                                   height="800"
-                                                                                   src="{{ asset('dashboard_files/img/services/1761304116_image1.jpg') }}"
-                                                                                   class="attachment-full size-full"
-                                                                                   alt="" decoding="async"
-                                                                                   srcset="{{ asset('dashboard_files/img/services/1761304116_image3.jpg') }}"
-                                                                                   sizes="(max-width: 800px) 100vw, 800px"></a>
-                                                                       </div>
-                                                                   </figure>
-                                                                   <figure class="gallery-item">
-                                                                       <div class="gallery-icon landscape">
-                                                                           <a data-elementor-open-lightbox="yes"
-                                                                               data-elementor-lightbox-slideshow="9ee7309"
-                                                                               data-elementor-lightbox-title="footer-gallery-img-4"
-                                                                               data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTU4NjAsInVybCI6Imh0dHBzOlwvXC93ZHRncmFzc3Jvb3Qud3BlbmdpbmUuY29tXC9ydGwtZGVtb1wvd3AtY29udGVudFwvdXBsb2Fkc1wvc2l0ZXNcLzNcLzIwMjVcLzAxXC9mb290ZXItZ2FsbGVyeS1pbWctNC5qcGciLCJzbGlkZXNob3ciOiI5ZWU3MzA5In0%3D"
-                                                                               href="{{ $setting->instagram }}"><img
-                                                                                   loading="lazy" width="800"
-                                                                                   height="800"
-                                                                                   src="{{ asset('dashboard_files/img/services/1761304116_image1.jpg') }}"
-                                                                                   class="attachment-full size-full"
-                                                                                   alt="" decoding="async"
-                                                                                   srcset="{{ asset('dashboard_files/img/services/1761304116_image5.jpg') }}"
-                                                                                   sizes="(max-width: 800px) 100vw, 800px"></a>
-                                                                       </div>
-                                                                   </figure>
-                                                                   <figure class="gallery-item">
-                                                                       <div class="gallery-icon landscape">
-                                                                           <a data-elementor-open-lightbox="yes"
-                                                                               data-elementor-lightbox-slideshow="9ee7309"
-                                                                               data-elementor-lightbox-title="footer-gallery-img-5"
-                                                                               data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTU4NjEsInVybCI6Imh0dHBzOlwvXC93ZHRncmFzc3Jvb3Qud3BlbmdpbmUuY29tXC9ydGwtZGVtb1wvd3AtY29udGVudFwvdXBsb2Fkc1wvc2l0ZXNcLzNcLzIwMjVcLzAxXC9mb290ZXItZ2FsbGVyeS1pbWctNS5qcGciLCJzbGlkZXNob3ciOiI5ZWU3MzA5In0%3D"
-                                                                               href="{{ $setting->instagram }}"><img
-                                                                                   loading="lazy" width="800"
-                                                                                   height="800"
-                                                                                   src="{{ asset('dashboard_files/img/services/1761304116_image1.jpg') }}"
-                                                                                   class="attachment-full size-full"
-                                                                                   alt="" decoding="async"
-                                                                                   srcset="{{ asset('dashboard_files/img/services/1761304116_image4.jpg') }}"
-                                                                                   sizes="(max-width: 800px) 100vw, 800px"></a>
-                                                                       </div>
-                                                                   </figure>
-                                                                   <figure class="gallery-item">
-                                                                       <div class="gallery-icon landscape">
-                                                                           <a data-elementor-open-lightbox="yes"
-                                                                               data-elementor-lightbox-slideshow="9ee7309"
-                                                                               data-elementor-lightbox-title="footer-gallery-img-6"
-                                                                               data-e-action-hash="#elementor-action%3Aaction%3Dlightbox%26settings%3DeyJpZCI6MTU4NjIsInVybCI6Imh0dHBzOlwvXC93ZHRncmFzc3Jvb3Qud3BlbmdpbmUuY29tXC9ydGwtZGVtb1wvd3AtY29udGVudFwvdXBsb2Fkc1wvc2l0ZXNcLzNcLzIwMjVcLzAxXC9mb290ZXItZ2FsbGVyeS1pbWctNi5qcGciLCJzbGlkZXNob3ciOiI5ZWU3MzA5In0%3D"
-                                                                               href="{{ $setting->instagram }}"><img
-                                                                                   loading="lazy" width="800"
-                                                                                   height="800"
-                                                                                   src="{{ asset('assets/img/footer-gallery-img-6.jpg') }}"
-                                                                                   class="attachment-full size-full"
-                                                                                   alt="" decoding="async"
-                                                                                   srcset="{{ asset('dashboard_files/img/services/1761304116_image1.jpg') }}"
-                                                                                   sizes="(max-width: 800px) 100vw, 800px"></a>
-                                                                       </div>
-                                                                   </figure>
-                                                               </div>
+                                                           @php
+                                                               $footerIgImages = [
+                                                                   ['file' => '07-gallery-riyadh-palms.jpg', 'alt' => 'نخيل الرياض'],
+                                                                   ['file' => '08-gallery-neom.jpg', 'alt' => 'نيوم'],
+                                                                   ['file' => '09-gallery-jeddah.jpg', 'alt' => 'جدة'],
+                                                                   ['file' => '15-service-landscape.jpg', 'alt' => 'تنسيق حدائق'],
+                                                                   ['file' => '17-project-riyadh.jpg', 'alt' => 'مشروع الرياض'],
+                                                                   ['file' => '18-project-jeddah.jpg', 'alt' => 'مشروع جدة'],
+                                                               ];
+                                                               $igUrl = $setting->instagram ?: route('frontend.home');
+                                                           @endphp
+                                                           <div class="enala-footer-ig-grid">
+                                                               @foreach ($footerIgImages as $ig)
+                                                                   <a class="enala-footer-ig-item"
+                                                                       href="{{ $igUrl }}"
+                                                                       target="_blank"
+                                                                       rel="noopener noreferrer"
+                                                                       aria-label="{{ $ig['alt'] }}">
+                                                                       <img loading="lazy"
+                                                                           src="{{ asset('dashboard_files/img/saudi/' . $ig['file']) }}"
+                                                                           alt="{{ $ig['alt'] }}"
+                                                                           width="400"
+                                                                           height="400"
+                                                                           decoding="async">
+                                                                   </a>
+                                                               @endforeach
                                                            </div>
                                                        </div>
                                                    </div>
                                                </div>
                                            </div>
-
-
                                            <div class="elementor-column elementor-col-20 elementor-inner-column elementor-element elementor-element-609698a"
                                                data-id="609698a" data-element_type="column">
                                                <div class="elementor-widget-wrap elementor-element-populated">
@@ -527,8 +462,8 @@
                                                                            </div>
                                                                        </div>
                                                                    </div>
-                                                                   <div class="wdt-accordion-toggle-description ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom"
-                                                                       style="display: none;">
+                                                                   <div class="wdt-accordion-toggle-description ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom enala-footer-links"
+                                                                       style="display: block;">
                                                                        <style>
                                                                            .elementor-widget-icon-list .elementor-icon-list-item:not(:last-child):after {
                                                                                border-color: var(--e-global-color-text);
@@ -774,7 +709,7 @@
                                                        <div class="elementor-widget-container">
                                                            <p><a
                                                                    href="{{ route('frontend.home') }}">{{ app()->getLocale() == 'en' ? $setting->name_en : $setting->name }}</a>&nbsp;
-                                                               © 2024 &nbsp; </p>
+                                                               © {{ date('Y') }} &nbsp; </p>
                                                        </div>
                                                    </div>
                                                </div>

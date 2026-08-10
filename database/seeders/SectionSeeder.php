@@ -16,7 +16,8 @@ class SectionSeeder extends Seeder
                 'description' => 'نحن نقدم حلول احترافية للمناظر الطبيعية وصيانة الحدائق.',
                 'button_text' => 'استكشف خدماتنا',
                 'clients_count' => 10000,
-                'image' => 'dashboard_files/img/logos/1761232305.jpg',
+                // صورة حقيقية من الرياض — نخيل ومزارع (Unsplash / yaser alakeel)
+                'image' => 'dashboard_files/img/saudi/01-hero-riyadh-palms.jpg',
             ]
         );
     }

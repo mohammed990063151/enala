@@ -44,15 +44,15 @@
 <meta property="og:description" content="نقدم خدمات تنسيق الحدائق، تصميم المسطحات الخضراء، شبكات الري، النجيل الطبيعي، الجلسات الخارجية، وصيانة الحدائق في السعودية."> --}}
 
 {{-- fb --}}
-<meta property="og:image" content="https://mudyaf.sa/img/{{ $setting->logo ?? '' }} ">
-<meta property="og:url" content="https://mudyaf.sa/">
+<meta property="og:image" content="{{ asset($setting->logo ?? '') }}">
+<meta property="og:url" content="{{ url('/') }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 {{-- twitter --}}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مضياف | شركة تنسيق حدائق وتصميم مسطحات خضراء">
 <meta name="twitter:description" content="حلول متكاملة لتنسيق الحدائق وتصميم المسطحات الخضراء وشبكات الري وصيانة الحدائق.">
-<meta name="twitter:image" content="https://mudyaf.sa/{{ $setting->logo ?? '' }}">
+<meta name="twitter:image" content="{{ asset($setting->logo ?? '') }}">
 {{-- Mobile + Language SEO --}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Language" content="ar">

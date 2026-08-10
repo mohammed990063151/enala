@@ -1,562 +1,534 @@
-
 @extends('frontend.layouts.master')
 
 @section('seo')
-
 @php
 $pageName = 'services';
 $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
 @endphp
 @if($seo)
-        <title>{{ $seo->title }}</title>
-        <meta name="description" content="{{ $seo->description }}">
-        <meta name="keywords" content="{{ $seo->keywords }}">
-        @if($seo->canonical)
-            <link rel="canonical" href="{{ $seo->canonical }}">
-        @endif
-
-        <meta property="og:title" content="{{ $seo->title }}">
-        <meta property="og:description" content="{{ $seo->description }}">
-        <meta property="og:image" content="{{ asset($seo->og_image) }}">
+    <title>{{ $seo->title }}</title>
+    <meta name="description" content="{{ $seo->description }}">
+    <meta name="keywords" content="{{ $seo->keywords }}">
+    @if($seo->canonical)
+        <link rel="canonical" href="{{ $seo->canonical }}">
     @endif
-
+    <meta property="og:title" content="{{ $seo->title }}">
+    <meta property="og:description" content="{{ $seo->description }}">
+    <meta property="og:image" content="{{ asset($seo->og_image) }}">
+@endif
 @endsection
 
-{{-- @section('title',  __'messages.services'  '- ' app()->getLocale() == 'en' ? $setting->name_en : $setting->name ) --}}
-@section('title', __('messages.services') . ' - ' . (app()->getLocale() == 'en'
-    ? ($setting->name_en ?? $setting->name)
-    : $setting->name
-))
+@section('title', __('messages.services') . ' - ' . (app()->getLocale() == 'en' ? ($setting->name_en ?? $setting->name) : $setting->name))
 
 @push('styles')
 <style>
-/* body {
-  font-family: 'Tajawal', sans-serif;
-  direction: rtl;
-  background: #f9faf9;
-  margin: 0;
-  padding: 0;
-} */
-
-/* 🌿 Flexbox Wrapper */
-.services-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 25px;
+/* ===== Services page — full bleed hero + seamless gallery ===== */
+body.enala-services-page #header-wrapper.header-top-absolute {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+}
+body.enala-services-page .inner-wrapper {
+    overflow-x: clip;
 }
 
-/* 🌱 Card Style */
-.service-card {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-  overflow: hidden;
-  flex: 1 1 calc(33.333% - 25px); /* 3 per row */
-  max-width: calc(33.333% - 25px);
-  display: flex;
-  flex-direction: column;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-.service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+.enala-svc-page {
+    --enala-green: #365140;
+    --enala-green-dark: #2b4234;
+    --enala-lime: #D9EF82;
+    --enala-cream: #fffaf6;
+    --enala-ink: #161616;
+    --header-h: var(--header-height, 110px);
+    margin: 0;
+    padding: 0;
 }
 
-.image-box {
-  height: 230px;
-  overflow: hidden;
+/* Hero — يلتصق بالهيدر بدون فراغ */
+.enala-svc-hero {
+    position: relative;
+    margin-top: 0;
+    padding: calc(var(--header-h) + clamp(48px, 8vw, 72px)) clamp(20px, 5vw, 48px) 0;
+    color: #fff;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(22,34,28,.72) 0%, rgba(54,81,64,.88) 55%, var(--enala-cream) 100%),
+        url('{{ asset('dashboard_files/img/saudi/15-service-landscape.jpg') }}') center/cover no-repeat;
+    min-height: clamp(420px, 58vh, 560px);
 }
-.image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s ease;
+.enala-svc-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    padding-bottom: clamp(32px, 5vw, 48px);
 }
-.service-card:hover img {
-  transform: scale(1.05);
+.enala-svc-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(217,239,130,.2);
+    border: 1px solid rgba(217,239,130,.4);
+    color: var(--enala-lime);
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 18px;
 }
-
-.content-box {
-  text-align: center;
-  padding: 25px;
+.enala-svc-hero h1 {
+    font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 14px;
 }
-.content-box i {
-  font-size: 35px;
-  color: #4CAF50;
-  margin-bottom: 10px;
-}
-.content-box h4 {
-  color: #1b3b26;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-.content-box p {
-  color: #777;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin-bottom: 15px;
-}
-
-/* 🟢 زر التفاصيل */
-.btn-modern {
-  background: linear-gradient(135deg, #1b3b26, #4CAF50);
-  color: #fff;
-  border-radius: 30px;
-  padding: 8px 22px;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: 0.3s;
-}
-.btn-modern:hover {
-  background: #D9EF82;
-  color: #1b3b26;
+.enala-svc-hero h1 span { color: var(--enala-lime); }
+.enala-svc-hero > .enala-svc-hero-inner > p {
+    font-size: clamp(.98rem, 1.7vw, 1.12rem);
+    line-height: 1.85;
+    color: rgba(255,255,255,.92);
+    margin: 0;
 }
 
-/* 💬 CTA */
-.cta-modern {
-  background: linear-gradient(135deg, #1b3b26, #4CAF50);
+.enala-svc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 680px;
+    margin: 28px auto 0;
 }
-.btn-modern-light {
-  background: #fff;
-  color: #1b3b26;
-  padding: 10px 25px;
-  border-radius: 30px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: .3s;
+.enala-svc-stat {
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(8px);
 }
-.btn-modern-light:hover {
-  background: #D9EF82;
+.enala-svc-stat strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--enala-lime);
+}
+.enala-svc-stat span {
+    font-size: .82rem;
+    color: rgba(255,255,255,.88);
 }
 
-/* 📱 Responsive Breakpoints */
+/* ===== معرض مستمر — صفّان بدون قطع ===== */
+.enala-svc-showcase {
+    position: relative;
+    z-index: 3;
+    margin-top: -1px;
+    padding: clamp(28px, 4vw, 40px) 0 clamp(36px, 5vw, 56px);
+    background: var(--enala-cream);
+}
+.enala-svc-showcase-head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto clamp(24px, 3.5vw, 36px);
+    padding-inline: 20px;
+}
+.enala-svc-showcase-head h2 {
+    font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+    color: var(--enala-green);
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+.enala-svc-showcase-head p {
+    color: #666;
+    margin: 0;
+    line-height: 1.7;
+    font-size: .95rem;
+}
+
+.enala-svc-marquee-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    overflow: hidden;
+}
+.enala-svc-marquee-row {
+    overflow: hidden;
+    width: 100%;
+    direction: ltr;
+}
+.enala-svc-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 16px;
+    will-change: transform;
+}
+.enala-svc-marquee-row--forward .enala-svc-marquee-track {
+    animation: enalaMarqueeFwd 45s linear infinite;
+}
+.enala-svc-marquee-row--reverse .enala-svc-marquee-track {
+    animation: enalaMarqueeRev 50s linear infinite;
+}
+.enala-svc-marquee-zone:hover .enala-svc-marquee-track {
+    animation-play-state: paused;
+}
+
+.enala-svc-marquee-item {
+    flex: 0 0 auto;
+    width: clamp(220px, 22vw, 300px);
+    height: clamp(150px, 16vw, 200px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(54,81,64,.14);
+    border: 2px solid rgba(255,255,255,.85);
+}
+.enala-svc-marquee-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+}
+.enala-svc-marquee-item:hover img {
+    transform: scale(1.06);
+}
+
+@keyframes enalaMarqueeFwd {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes enalaMarqueeRev {
+    from { transform: translate3d(-50%, 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+}
+
+/* ===== شبكة الخدمات ===== */
+.enala-svc-grid-section {
+    padding: clamp(20px, 3vw, 32px) clamp(16px, 4vw, 40px) clamp(56px, 8vw, 88px);
+    background: var(--enala-cream);
+}
+.enala-svc-grid-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto clamp(32px, 4vw, 48px);
+}
+.enala-svc-grid-head h2 {
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    color: var(--enala-green);
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+.enala-svc-grid-head p {
+    color: #555;
+    line-height: 1.75;
+    margin: 0;
+}
+.enala-svc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2vw, 20px);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.enala-svc-card {
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) 1fr;
+    align-items: stretch;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(22,22,22,.06);
+    border: 1px solid rgba(54,81,64,.08);
+    text-decoration: none !important;
+    color: inherit;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.enala-svc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(54,81,64,.14);
+    border-color: rgba(54,81,64,.18);
+}
+.enala-svc-card-media {
+    position: relative;
+    min-height: 180px;
+    overflow: hidden;
+    background: var(--enala-green-dark);
+}
+.enala-svc-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.enala-svc-card:hover .enala-svc-card-media img { transform: scale(1.07); }
+.enala-svc-card-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(22,34,28,.5), transparent 50%);
+}
+.enala-svc-card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--enala-lime);
+    color: var(--enala-green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+.enala-svc-card-body {
+    padding: clamp(18px, 2.5vw, 26px) clamp(20px, 3vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+.enala-svc-card-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(217,239,130,.35);
+    color: var(--enala-green-dark);
+    font-size: .78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.enala-svc-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.enala-svc-card-body h3 {
+    font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+    font-weight: 800;
+    color: var(--enala-green);
+    margin: 0;
+    line-height: 1.45;
+}
+.enala-svc-card-body p {
+    font-size: .92rem;
+    color: #5a5a5a;
+    line-height: 1.75;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.enala-svc-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+}
+.enala-svc-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--enala-green);
+    color: #fff !important;
+    font-weight: 700;
+    font-size: .86rem;
+    flex-shrink: 0;
+    transition: background .25s ease;
+}
+.enala-svc-card:hover .enala-svc-card-cta { background: var(--enala-green-dark); }
+
+.enala-svc-cta {
+    padding: clamp(52px, 7vw, 80px) 20px;
+    background: linear-gradient(135deg, var(--enala-green), var(--enala-green-dark));
+    text-align: center;
+    color: #fff;
+}
+.enala-svc-cta h2 {
+    font-size: clamp(1.45rem, 3vw, 1.95rem);
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+.enala-svc-cta p {
+    max-width: 540px;
+    margin: 0 auto 22px;
+    line-height: 1.75;
+    color: rgba(255,255,255,.9);
+}
+.enala-svc-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--enala-lime);
+    color: var(--enala-ink) !important;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.enala-svc-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(217,239,130,.35);
+}
+
 @media (max-width: 992px) {
-  .service-card {
-    flex: 1 1 calc(45% - 25px);
-    max-width: calc(45% - 25px);
-  }
+    .enala-svc-stats { grid-template-columns: 1fr; max-width: 260px; }
 }
-@media (max-width: 576px) {
-  .service-card {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
+@media (max-width: 640px) {
+    .enala-svc-card {
+        grid-template-columns: 1fr;
+    }
+    .enala-svc-card-media {
+        min-height: 170px;
+    }
+    .enala-svc-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .enala-svc-marquee-item {
+        width: 200px;
+        height: 140px;
+    }
 }
-
- </style>
-<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-<style>
-.image-slider {
-  background: #f9faf9;
-}
-.swiper {
-  width: 100%;
-  height: 300px;
-}
-.swiper-slide {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.swiper-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 15px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-  transition: transform .5s ease;
-}
-.swiper-slide:hover img {
-  transform: scale(1.05);
-}
-
-.lightbox {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  padding-top: 70px;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0,0,0,0.9);
-  text-align: center;
-}
-
-.lightbox-content {
-  margin: auto;
-  display: block;
-  max-width: 90%;
-  max-height: 85vh;
-  border-radius: 10px;
-  box-shadow: 0 0 25px rgba(255,255,255,0.2);
-}
-
-.lightbox .close {
-  position: absolute;
-  top: 20px;
-  right: 35px;
-  color: #fff;
-  font-size: 40px;
-  font-weight: bold;
-  transition: 0.3s;
-  cursor: pointer;
-}
-.lightbox .close:hover {
-  color: #D9EF82;
-}
-
-</style>
-<style>
-/* 💡 تصميم الـ Lightbox */
-.lightbox {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.9);
-  justify-content: center;
-  align-items: center;
-}
-.lightbox img {
-  max-width: 90%;
-  max-height: 80%;
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(255,255,255,0.3);
-  transition: transform .3s ease;
-}
-.lightbox .close {
-  position: absolute;
-  top: 20px; right: 30px;
-  color: #fff;
-  font-size: 40px;
-  cursor: pointer;
-}
-.lightbox .prev, .lightbox .next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #fff;
-  font-size: 50px;
-  font-weight: bold;
-  background: rgba(0,0,0,0.4);
-  border: none;
-  cursor: pointer;
-  padding: 10px 20px;
-  border-radius: 50%;
-  transition: background 0.3s ease;
-}
-.lightbox .prev:hover, .lightbox .next:hover {
-  background: rgba(255,255,255,0.2);
-}
-.lightbox .prev { left: 40px; }
-.lightbox .next { right: 40px; }
 </style>
 @endpush
+
 @section('content')
+<script>document.body.classList.add('enala-services-page');</script>
 
-<section class="page-header" style="
-    text-align: center;
-    padding: 90px 20px;
-    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-                url('{{ asset("dashboard_files/img/services/1761304116_image4.jpg") }}') center/cover no-repeat;
-    color: #fff;
-    position: relative;
-">
-    <div style="position:relative; z-index:2; max-width: 900px; margin:auto;">
-        <h1 style="font-size: 3rem; color: #D9EF82; margin-bottom: 20px; font-weight:700;">
-             {{ __('messages.Company_Services') }} <span style="color:#fff;">{!! app()->getLocale() == 'en' ? $setting->name_en : $setting->name !!}</span>
-        </h1>
-        <p style="font-size: 1.2rem; line-height: 1.9; color: #f3f3f3;">
-            {!! __('messages.about_paragraph', ['company' => app()->getLocale() == 'en' ? $setting->name_en : $setting->name]) !!}
-        </p>
-        <p style="margin-top:15px; color:#e0e0e0;">
-           @if(app()->getLocale() == 'en')
-        We aim to achieve a balance between
-        <span style="color:#D9EF82;">environmental sustainability</span>
-        and
-        <span style="color:#D9EF82;">operational quality</span>
-        through a specialized team committed to delivering a refined experience
-        that reflects the authentic standards of Saudi hospitality.
-    @else
-        نهدف إلى تحقيق التوازن بين
-        <span style="color:#D9EF82;">الاستدامة البيئية</span>
-        و
-        <span style="color:#D9EF82;">الجودة التشغيلية</span>
-        من خلال فريق متخصص
-        يسعى لتقديم تجربة راقية تُعبّر عن معايير الضيافة السعودية الأصيلة.
-    @endif
-        </p>
-    </div>
-</section>
-
-
-<section class="image-slider py-5">
-  <div class="container">
-    <h2 class="section-title text-center mb-5"> {{ __('messages.Our_portfolio') }} </h2>
-
-    <div class="swiper mySwiperGlobal" style="
-    width: 170%;
-    height: 500px;
-">
-      <div class="swiper-wrapper">
-        @foreach ($services as $service)
-            @if($service->images && $service->images->count())
-                @foreach($service->images as $img)
-                    <div class="swiper-slide" style="width: 600px; !important;">
-                        <img src="{{ asset($img->image) }}" alt="{!! app()->getLocale() == 'en' ? $service->title_en : $service->title !!}">
-                    </div>
-                @endforeach
-            @else
-                <div class="swiper-slide">
-                    <img src="{{ asset('dashboard_files/img/gallery/sample1.jpg') }}" alt="no image">
-                </div>
-            @endif
-        @endforeach
-      </div>
-    </div>
-  </div>
-</section>
-{{-- معرض الصور --}}
-
-<!-- ✅ Lightbox -->
-<div id="imageLightbox" class="lightbox">
-  <span class="close">&times;</span>
-  <img id="lightboxImg" src="" alt="عرض الصورة">
-  <button class="prev">&#10094;</button>
-  <button class="next">&#10095;</button>
-</div>
-
-
-{{-- نهاية معرض الصور --}}
-  <div style="max-width: 900px; margin:auto;">
-    <h1 style="font-size: 3rem; color: #D9EF82; margin-bottom: 20px; font-weight:700;">
-       {{ __('messages.Company_Services') }}  <span >{!! app()->getLocale() == 'en' ? $setting->name_en : $setting->name !!}</span>
-    </h1>
-    <p style="font-size: 1.2rem; line-height: 1.9;">
-      {{ __('messages.des_serveice') }}
-    </p>
-  </div>
-</section>
-<br /><br />
-<section class="services-flex py-5" style="background:#f9faf9;">
-  <div class="container">
-    <div class="services-wrapper">
-      @foreach($services as $index => $service)
-      <div class="service-card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
-        <div class="image-box">
-          <img src="{{ asset($service->image) }}" alt="{!! app()->getLocale() == 'en' ? $service->title_en : $service->title !!}">
-
-
-        </div>
-        <div class="content-box">
-          <i class="{{ $service->icon ?? 'fa-solid fa-leaf' }}"></i>
-          <h4> {!! app()->getLocale() == 'en' ? $service->title_en : $service->title !!}</h4>
-          <p>{!! app()->getLocale() == 'en' ? $service->short_description_en : $service->short_description !!}</p>
-          <a href="{{ route('services.show', $service->slug) }}" class="btn-modern">{{ __('messages.View_details') }}</a>
-{{-- <a href="{{ route('bookings.pay', $booking->id) }}" class="btn btn-success">
-    ادفع الآن عبر ميسر
-</a> --}}
-{{-- <a href="{{ route('booking.create', $service->id) }}" class="btn btn-success">
-    احجز الآن
-</a> --}}
-
-        </div>
-      </div>
-      @endforeach
-    </div>
-  </div>
-</section>
-
-<section class="cta-modern text-center py-5 text-white" data-aos="zoom-in">
-  <div class="container">
-    <h2 class="fw-bold mb-3">{{ __('messages.contact_green') }}🌿</h2>
-    <p class="fs-5 mb-4">{{ __('messages.contact_team') }}</p>
-    <a href="https://wa.me/{{ $setting->phone ?? '' }}" target="_blank" class="btn-modern-light" style="
-    color: black;
-">
-      <i class="fa-brands fa-whatsapp"></i> {{ __('messages.Contact_via_WhatsApp') }}
-    </a>
-  </div>
-</section>
-<div id="imageLightbox" class="lightbox">
-    <span class="close">&times;</span>
-    <img class="lightbox-content" id="lightboxImg">
-</div>
-<br /><br />
-<!-- ✅ مكتبة AOS -->
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-AOS.init({
-  duration: 1000,
-  once: true,
-  offset: 100
-});
-</script>
- <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    {{-- <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script> --}}
-    <script>
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
-    </script>
-    <script>
-        var swiper = new Swiper(".mySwiper", {
-            slidesPerView: 3,
-            spaceBetween: 20,
-            loop: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true
-            },
-            breakpoints: {
-                0: {
-                    slidesPerView: 1
-                },
-                768: {
-                    slidesPerView: 2
-                },
-                1200: {
-                    slidesPerView: 3
-                }
-            }
-        });
-    </script>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    @foreach($services as $index => $service)
-      new Swiper(".mySwiper-{{ $index }}", {
-        slidesPerView: 3,
-        spaceBetween: 20,
-        loop: true,
-        centeredSlides: true,
-        speed: 1000,
-        autoplay: {
-          delay: 2500,
-          disableOnInteraction: false,
-        },
-        pagination: {
-          el: ".mySwiper-{{ $index }} .swiper-pagination",
-          clickable: true,
-        },
-        breakpoints: {
-          0: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1200: { slidesPerView: 3 }
+@php
+    $galleryImages = collect();
+    foreach ($services as $svc) {
+        $galleryImages->push($svc->cover_image);
+        foreach ($svc->images as $img) {
+            $galleryImages->push($img->image);
         }
-      });
-    @endforeach
-  });
-</script>
-<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    new Swiper(".mySwiperGlobal", {
-      slidesPerView: 3,
-      spaceBetween: 25,
-      loop: true,
-      speed: 3000,
-      autoplay: {
-        delay: 0,
-        disableOnInteraction: false,
-      },
-      allowTouchMove: false,
-      freeMode: true,
-      grabCursor: true,
-      breakpoints: {
-        0: { slidesPerView: 1.3 },
-        768: { slidesPerView: 2 },
-        1200: { slidesPerView: 3 }
-      }
-    });
-  });
-</script>
-{{-- @endpush --}}
+    }
+    $galleryImages = $galleryImages->unique()->filter(fn ($p) => is_file(public_path($p)))->values();
+    if ($galleryImages->isEmpty()) {
+        $galleryImages = collect(['dashboard_files/img/saudi/15-service-landscape.jpg']);
+    }
+@endphp
 
-{{-- @push('scripts') --}}
+<section class="enala-svc-page">
+    <header class="enala-svc-hero">
+        <div class="enala-svc-hero-inner">
+            <div class="enala-svc-hero-badge">
+                <i class="fa-solid fa-leaf"></i>
+                {{ __('messages.Company_Services') }}
+            </div>
+            <h1>
+                {{ __('messages.Company_Services') }}
+                <span>{!! app()->getLocale() == 'en' ? $setting->name_en : $setting->name !!}</span>
+            </h1>
+            <p>{!! __('messages.about_paragraph', ['company' => app()->getLocale() == 'en' ? $setting->name_en : $setting->name]) !!}</p>
+            <div class="enala-svc-stats">
+                <div class="enala-svc-stat">
+                    <strong>{{ $services->count() }}+</strong>
+                    <span>{{ __('messages.services') }}</span>
+                </div>
+                <div class="enala-svc-stat">
+                    <strong>100%</strong>
+                    <span>{{ app()->getLocale() == 'en' ? 'Saudi quality' : 'جودة سعودية' }}</span>
+                </div>
+                <div class="enala-svc-stat">
+                    <strong>24/7</strong>
+                    <span>{{ app()->getLocale() == 'en' ? 'Support' : 'دعم مستمر' }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<script>
-document.querySelectorAll('.swiper-slide img').forEach(img => {
-  img.addEventListener('click', function() {
-    const lightbox = document.getElementById('imageLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    lightbox.style.display = 'block';
-    lightboxImg.src = this.src;
-  });
-});
+    <section class="enala-svc-showcase" aria-label="{{ __('messages.Our_portfolio') }}">
+        <div class="enala-svc-showcase-head">
+            <h2>{{ __('messages.Our_portfolio') }}</h2>
+            <p>{{ __('messages.des_serveice') }}</p>
+        </div>
 
-document.querySelector('.lightbox .close').addEventListener('click', function() {
-  document.getElementById('imageLightbox').style.display = 'none';
-});
+        <div class="enala-svc-marquee-zone">
+            {{-- صف أمامي — يتحرك لليسار --}}
+            <div class="enala-svc-marquee-row enala-svc-marquee-row--forward">
+                <div class="enala-svc-marquee-track">
+                    @foreach($galleryImages->merge($galleryImages) as $path)
+                        <div class="enala-svc-marquee-item">
+                            <img src="{{ asset($path) }}" alt="{{ __('messages.Our_portfolio') }}" loading="lazy" decoding="async">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            {{-- صف خلفي — عكس الاتجاه --}}
+            <div class="enala-svc-marquee-row enala-svc-marquee-row--reverse">
+                <div class="enala-svc-marquee-track">
+                    @foreach($galleryImages->reverse()->merge($galleryImages->reverse()) as $path)
+                        <div class="enala-svc-marquee-item">
+                            <img src="{{ asset($path) }}" alt="{{ __('messages.Our_portfolio') }}" loading="lazy" decoding="async">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
 
-document.getElementById('imageLightbox').addEventListener('click', function(e) {
-  if (e.target === this) this.style.display = 'none';
-});
-</script>
+    <section class="enala-svc-grid-section">
+        <div class="enala-svc-grid-head">
+            <h2>{{ __('messages.Company_Services') }}</h2>
+            <p>{{ __('messages.des_serveice') }}</p>
+        </div>
+        <div class="enala-svc-grid">
+            @foreach($services as $index => $service)
+                @php
+                    $title = app()->getLocale() == 'en' ? ($service->title_en ?: $service->title) : $service->title;
+                    $desc = app()->getLocale() == 'en'
+                        ? ($service->short_description_en ?: $service->description_en ?: $service->description)
+                        : ($service->short_description ?: $service->description);
+                    $cover = $service->cover_image;
+                @endphp
+                <a href="{{ route('services.show', $service->slug) }}"
+                   class="enala-svc-card"
+                   aria-label="{{ $title }}">
+                    <div class="enala-svc-card-media">
+                        <img src="{{ asset($cover) }}"
+                             alt="{{ $title }}"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='{{ asset('dashboard_files/img/saudi/15-service-landscape.jpg') }}';">
+                        <span class="enala-svc-card-badge">
+                            <i class="{{ $service->icon ?? 'fa-solid fa-leaf' }}"></i>
+                        </span>
+                    </div>
+                    <div class="enala-svc-card-body">
+                        <div class="enala-svc-card-head">
+                            <span class="enala-svc-card-index">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                            <h3>{{ $title }}</h3>
+                        </div>
+                        <p>{!! Str::limit(strip_tags($desc), 120) !!}</p>
+                        <div class="enala-svc-card-footer">
+                            <span class="enala-svc-card-cta">
+                                {{ __('messages.View_details') }}
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </section>
 
-<script>
-const images = Array.from(document.querySelectorAll('.swiper-slide img'));
-const lightbox = document.getElementById('imageLightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const closeBtn = document.querySelector('.lightbox .close');
-const prevBtn = document.querySelector('.lightbox .prev');
-const nextBtn = document.querySelector('.lightbox .next');
-
-let currentIndex = 0;
-
-// ✅ فتح الصورة عند النقر
-images.forEach((img, index) => {
-  img.addEventListener('click', () => {
-    currentIndex = index;
-    showImage();
-    lightbox.style.display = 'flex';
-  });
-});
-
-// ✅ إغلاق عند النقر على × أو الخلفية
-closeBtn.addEventListener('click', () => lightbox.style.display = 'none');
-lightbox.addEventListener('click', e => {
-  if (e.target === lightbox) lightbox.style.display = 'none';
-});
-
-// ✅ أزرار التنقل
-prevBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  currentIndex = (currentIndex - 1 + images.length) % images.length;
-  showImage();
-});
-nextBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  currentIndex = (currentIndex + 1) % images.length;
-  showImage();
-});
-
-// ✅ عرض الصورة الحالية
-function showImage() {
-  lightboxImg.src = images[currentIndex].src;
-}
-document.addEventListener('keydown', e => {
-  if (lightbox.style.display === 'flex') {
-    if (e.key === 'ArrowRight') nextBtn.click();
-    if (e.key === 'ArrowLeft') prevBtn.click();
-    if (e.key === 'Escape') lightbox.style.display = 'none';
-  }
-});
-
-</script>
-
+    <section class="enala-svc-cta">
+        <h2>{{ __('messages.contact_green') }} 🌿</h2>
+        <p>{{ __('messages.contact_team') }}</p>
+        <a href="https://wa.me/{{ preg_replace('/\D/', '', $setting->phone ?? '') }}" target="_blank" rel="noopener noreferrer" class="enala-svc-cta-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+            {{ __('messages.Contact_via_WhatsApp') }}
+        </a>
+    </section>
+</section>
 @endsection
-

@@ -231,7 +231,7 @@
                                                                              <a href="{{ route('servicepag.show') }}">
                                                                                  <span
                                                                                      data-text="%1$s">{{ __('messages.services') }}</span></a>
-
+                                                                         </li>
                                                                          <li>
                                                                              <a href="{{ route('pag.contact') }}"><span
                                                                                      data-text="%1$s">
@@ -239,7 +239,7 @@
                                                                                  </span></a>
                                                                          </li>
                                                                           <li
-                                                                             class="menu-item menu-item-has-children has-submenu">
+                                                                             class="menu-item menu-item-has-children has-submenu menu-lang-dropdown">
                                                                              <a href="javascript:void(0);"
                                                                                  class="lang-toggle">
                                                                                  🌐{{ app()->getLocale() == 'en' ? 'English' : 'العربية' }}
@@ -403,7 +403,7 @@
                                                                              <a href="{{ route('servicepag.show') }}">
                                                                                  <span
                                                                                      data-text="%1$s">{{ __('messages.services') }}</span></a>
-
+                                                                         </li>
                                                                          <li>
                                                                              <a href="{{ route('pag.contact') }}"><span
                                                                                      data-text="%1$s">
@@ -411,7 +411,7 @@
                                                                                  </span></a>
                                                                          </li>
                                                                          <li
-                                                                             class="menu-item menu-item-has-children has-submenu">
+                                                                             class="menu-item menu-item-has-children has-submenu menu-lang-dropdown">
                                                                              <a href="javascript:void(0);"
                                                                                  class="lang-toggle">
                                                                                  🌐{{ app()->getLocale() == 'en' ? 'English' : 'العربية' }}

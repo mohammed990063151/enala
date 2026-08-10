@@ -17,7 +17,7 @@ class CompanyAboutSeeder extends Seeder
             'point2'   => 'منتجات عالية الجودة',
             'point3'   => 'خدمة عملاء على مدار الساعة',
             'point4'   => 'توصيل سريع ودعم فني',
-            // صورة الهيدر ضعها يدويًا لاحقًا من الداشبورد
+            'header_image' => 'dashboard_files/img/saudi/02-about-neom-palms.jpg',
         ]);
     }
 }

@@ -13,11 +13,11 @@ class WhyUsSeeder extends Seeder
         WhyUs::create([
             'title' => 'لماذا نحن؟',
             'description' => '٤ نقاط إقناع تساعد في بناء الثقة فوراً',
-            'image1'      => 'dashboard_files/img/logos/11.jpg',
-            'image2'      => 'dashboard_files/img/logos/12.jpg',
-            'image3'      => 'dashboard_files/img/logos/11.jpg',
-            'image4'      => 'dashboard_files/img/logos/12.jpg',
+            // صور حقيقية من السعودية: جدة / الرياض (Unsplash)
+            'image1'      => 'dashboard_files/img/saudi/04-whyus-jeddah-skyline.jpg',
+            'image2'      => 'dashboard_files/img/saudi/05-whyus-riyadh-tower.jpg',
+            'image3'      => 'dashboard_files/img/saudi/06-whyus-riyadh-city.jpg',
+            'image4'      => 'dashboard_files/img/saudi/01-hero-riyadh-palms.jpg',
         ]);
     }
 }
-

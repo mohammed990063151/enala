@@ -26,7 +26,6 @@
             const $container = $scopeColumn[0];
         
             if (!$container || !$columns.length) {
-                console.warn('Container or columns not found within scope:', $scope);
                 return;
             }
         

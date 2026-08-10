@@ -34,112 +34,516 @@ $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
 ))
 
 @push('styles')
-<style  type="text/css">
-
-p {
-    color:#070707 !important;
+<style type="text/css">
+/* ===== Homepage responsive polish (content unchanged) ===== */
+:root {
+    --enala-lime: #D9EF82;
+    --enala-green: #365140;
+    --enala-ink: #161616;
+    --enala-soft: #f4f7f2;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Hero */
+.elementor-element-244fe39 {
+    min-height: clamp(70vh, 82vh, 920px) !important;
+    overflow: hidden;
+}
+
+.elementor-element-244fe39 .elementor-background-video-container,
+.elementor-element-244fe39 .section-bg {
+    min-height: 100%;
+}
+
+.elementor-element-244fe39 .elementor-container {
+    position: relative;
+    z-index: 2;
+    padding-inline: clamp(16px, 4vw, 48px);
+    padding-block: clamp(96px, 14vh, 160px) clamp(40px, 6vh, 80px);
+}
+
+.elementor-element-244fe39 .wdt-headingtitle,
+.elementor-element-244fe39 .wdt-heading-title {
+    font-size: clamp(1.35rem, 3.6vw, 2.75rem) !important;
+    line-height: 1.35 !important;
+    max-width: 18ch;
+}
+
+.elementor-element-244fe39 .wdt-heading-subtitle {
+    font-size: clamp(0.95rem, 2vw, 1.15rem) !important;
+}
+
+.elementor-element-244fe39 .wdt-button {
+    min-height: 48px;
+    padding-inline: 22px !important;
+}
+
+/* About */
 .hotel-about {
-    padding: 80px 20px;
-    background: #fff;
+    padding: clamp(48px, 8vw, 96px) clamp(16px, 4vw, 24px);
+    background:
+        radial-gradient(1200px 400px at 10% 0%, rgba(217, 239, 130, 0.18), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, var(--enala-soft) 100%);
     font-family: 'Cairo', sans-serif;
+    overflow: hidden;
 }
 
 .hotel-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 50px;
+    gap: clamp(28px, 5vw, 56px);
     max-width: 1200px;
     margin: 0 auto;
     flex-wrap: wrap;
 }
 
-/* الصور */
 .hotel-images {
     position: relative;
-    flex: 1 1 450px;
+    flex: 1 1 420px;
+    max-width: 560px;
+    margin-inline: auto;
 }
 
 .hotel-img {
     width: 100%;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: transform 0.4s ease;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(54, 81, 64, 0.16);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
 }
 
 .hotel-img.main:hover {
-    transform: scale(1.03);
+    transform: scale(1.025);
+    box-shadow: 0 22px 48px rgba(54, 81, 64, 0.22);
 }
 
 .hotel-img.overlay {
     position: absolute;
-    bottom: -30px;
-    right: -30px;
-    width: 60%;
+    bottom: -28px;
+    inset-inline-end: -18px;
+    width: min(62%, 280px);
+    aspect-ratio: 1 / 1;
     border: 6px solid #fff;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+    animation: enalaFloat 5.5s ease-in-out infinite;
 }
 
-/* النصوص */
+@keyframes enalaFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
 .hotel-text {
-    flex: 1 1 400px !important;
+    flex: 1 1 380px !important;
     direction: unset !important;
     text-align: unset !important;
+    min-width: 0;
 }
 
 .hotel-text h2 {
-    font-size: 2.2rem;
-    color: #D9EF82;
-    margin-bottom: 20px;
+    font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+    color: var(--enala-green);
+    margin-bottom: 18px;
+    line-height: 1.35;
 }
 
 .hotel-text p {
-    font-size: 1rem;
-    color: #444;
-    line-height: 1.8;
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    color: #444 !important;
+    line-height: 1.85;
     margin-bottom: 20px;
 }
 
 .hotel-text ul {
     list-style: none;
     padding: 0;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
+    display: grid;
+    gap: 10px;
 }
 
 .hotel-text ul li {
-    font-size: 1rem;
+    font-size: clamp(0.92rem, 1.4vw, 1rem);
     color: #333;
-    margin-bottom: 10px;
     display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(54, 81, 64, 0.08);
+    border-radius: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hotel-text ul li:hover {
+    transform: translateX(-3px);
+    border-color: rgba(217, 239, 130, 0.9);
+}
+
+.hotel-about .btn {
+    display: inline-flex;
     align-items: center;
-    gap: 5px;
-}
-
-/* الزر */
-.btn {
-    display: inline-block;
-    background-color: #D9EF82;
-    color: #fff;
+    justify-content: center;
+    background-color: var(--enala-green);
+    color: #fff !important;
     text-decoration: none;
-    padding: 12px 25px;
-    border-radius: 10px;
-    font-weight: bold;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    min-height: 48px;
     transition: 0.3s;
+    box-shadow: 0 10px 24px rgba(54, 81, 64, 0.22);
 }
 
-.btn:hover {
-    background-color: #c4e366;
+.hotel-about .btn:hover {
+    background-color: #2b4234;
+    color: var(--enala-lime) !important;
+    transform: translateY(-2px);
 }
 
-/* ==== التجاوب ==== */
+/* Gallery — previous clean design + animation */
+.enala-gallery-wrap {
+    padding: clamp(48px, 7vw, 80px) clamp(16px, 4vw, 32px) clamp(36px, 5vw, 56px);
+    background: #faf9f7;
+}
+
+.enala-gallery-wrap .container {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 36px;
+    padding-inline: 12px;
+    opacity: 0;
+    animation: enalaGalleryIn 0.7s ease forwards;
+}
+
+.enala-gallery-wrap h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    color: #222;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.enala-gallery-wrap .container > p {
+    font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+    color: #666 !important;
+    margin: 0;
+    line-height: 1.75;
+}
+
+#hotel-gallery {
+    max-width: 1100px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: enalaGalleryIn 0.75s ease 0.15s forwards;
+}
+
+#hotel-gallery .owl-item {
+    transition: transform 0.35s ease;
+}
+
+#hotel-gallery .item {
+    text-align: center;
+    padding: 0 10px;
+}
+
+#hotel-gallery .item img {
+    width: 100%;
+    height: 186px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+#hotel-gallery .item:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.03);
+}
+
+#hotel-gallery .caption {
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    color: #333 !important;
+    font-weight: 600;
+}
+
+#hotel-gallery .owl-dots {
+    margin-top: 22px !important;
+}
+
+#hotel-gallery .owl-dot span {
+    width: 8px;
+    height: 8px;
+    background: #c9c9c9 !important;
+    transition: 0.3s ease;
+}
+
+#hotel-gallery .owl-dot.active span,
+#hotel-gallery .owl-dot:hover span {
+    background: #365140 !important;
+    transform: scale(1.15);
+}
+
+@keyframes enalaGalleryIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    #hotel-gallery .item {
+        padding: 0 4px;
+    }
+    #hotel-gallery .item img {
+        height: 170px;
+        border-radius: 12px;
+    }
+}
+
+/* Services — equal cards, same size, caption under image */
+.elementor-element-9752043 {
+    position: relative;
+    overflow: hidden;
+    background-color: #365140 !important;
+}
+
+.elementor-element-9752043 .wdt-heading-title {
+    color: #fff !important;
+}
+
+.enala-services-section {
+    padding: clamp(16px, 3vw, 32px) clamp(16px, 4vw, 40px) clamp(48px, 7vw, 80px);
+}
+
+.enala-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.2vw, 24px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.enala-service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none !important;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    animation: enalaCardIn 0.7s ease forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.enala-service-card:nth-child(1),
+.enala-service-card:nth-child(6) {
+    grid-column: auto;
+}
+
+.enala-service-media {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 16px;
+    transition: transform 0.4s ease;
+}
+
+.enala-service-card:nth-child(1) .enala-service-media,
+.enala-service-card:nth-child(6) .enala-service-media {
+    aspect-ratio: auto;
+    height: 220px;
+}
+
+.enala-service-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+}
+
+.enala-service-media::after {
+    display: none;
+}
+
+.enala-service-shine {
+    display: none;
+}
+
+.enala-service-meta {
+    position: static;
+    display: block;
+    padding: 14px 4px 0;
+    text-align: center;
+    z-index: 1;
+}
+
+.enala-service-meta h3 {
+    margin: 0;
+    color: #fff !important;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.enala-service-cta {
+    display: none;
+}
+
+.enala-service-card:hover .enala-service-media img {
+    transform: scale(1.04);
+}
+
+.enala-service-card:hover .enala-service-media {
+    transform: translateY(-3px);
+}
+
+@keyframes enalaCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 992px) {
+    .enala-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .enala-service-card:nth-child(1),
+    .enala-service-card:nth-child(6) {
+        grid-column: auto;
+    }
+    #hotel-gallery .item img,
+    .enala-service-media,
+    .enala-service-card:nth-child(1) .enala-service-media,
+    .enala-service-card:nth-child(6) .enala-service-media {
+        height: 186px;
+    }
+}
+
+@media (max-width: 640px) {
+    .enala-services-grid {
+        grid-template-columns: 1fr;
+    }
+    .enala-service-card:nth-child(1),
+    .enala-service-card:nth-child(6) {
+        grid-column: auto;
+    }
+    .enala-service-media,
+    .enala-service-card:nth-child(1) .enala-service-media,
+    .enala-service-card:nth-child(6) .enala-service-media {
+        height: 186px;
+    }
+    #hotel-gallery .item img {
+        height: 170px;
+    }
+}
+
+/* Counters */
+#counters {
+    background: linear-gradient(180deg, #fff 0%, var(--enala-soft) 100%);
+    padding-block: clamp(40px, 7vw, 80px) !important;
+}
+
+#counters .counter-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 2.5vw, 28px);
+    justify-items: stretch;
+    align-items: stretch;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-inline: clamp(12px, 3vw, 20px);
+}
+
+.counter-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: clamp(18px, 3vw, 28px) 14px;
+    width: 100%;
+    max-width: none;
+    box-shadow: 0 10px 28px rgba(54, 81, 64, 0.08);
+    transition: .3s;
+    border: 1px solid rgba(54, 81, 64, 0.08);
+    text-align: center;
+}
+
+.counter-box:hover {
+    transform: translateY(-6px);
+    background: #f6fef6;
+    border-color: #87d89c;
+}
+
+.counter-icon {
+    width: 55px;
+    height: 55px;
+    background: #e8f9ec;
+    border-radius: 50%;
+    margin: 0 auto 12px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2e7d51;
+    font-size: 27px;
+}
+
+.counter-box h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #2e7d51;
+}
+
+.counter-box p {
+    font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+    font-weight: 600;
+    color: #555 !important;
+    margin-top: 6px;
+}
+
+/* Global homepage section breathing room */
+.elementor-15720 > .elementor-section {
+    overflow-x: clip;
+}
+
 @media (max-width: 1024px) {
     .hotel-container {
-        gap: 40px;
+        gap: 36px;
+    }
+
+    #counters .counter-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 768px) {
+    .elementor-element-244fe39 {
+        min-height: 78vh !important;
+    }
+
+    .elementor-element-244fe39 .elementor-container {
+        padding-block: 110px 48px;
+    }
+
     .hotel-container {
         flex-direction: column;
         text-align: center;
@@ -148,42 +552,63 @@ p {
     .hotel-images {
         order: 2;
         width: 100%;
+        margin-bottom: 18px;
     }
 
     .hotel-text {
         order: 1;
+        width: 100%;
+    }
+
+    .hotel-text ul li {
+        justify-content: center;
+        text-align: start;
     }
 
     .hotel-img.overlay {
         position: static;
-        width: 80%;
-        margin: 20px auto 0;
+        width: min(78%, 280px);
+        margin: 18px auto 0;
         display: block;
+        animation: none;
     }
 
-    .hotel-text h2 {
-        font-size: 1.8rem;
-    }
-
-    .hotel-text p {
-        font-size: 0.95rem;
+    .elementor-element-9752043 .elementor-col-50 {
+        width: 100% !important;
     }
 }
 
 @media (max-width: 480px) {
-    .hotel-text h2 {
-        font-size: 1.6rem;
+    .hotel-about {
+        padding-inline: 14px;
     }
 
-    .hotel-text ul li {
-        font-size: 0.9rem;
+    .hotel-about .btn {
+        width: 100%;
     }
 
-    .btn {
-        padding: 10px 20px;
-        font-size: 0.95rem;
+    #counters .counter-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .counter-box {
+        padding: 16px 10px;
+    }
+
+    .counter-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
     }
 }
+
+@media (max-width: 360px) {
+    #counters .counter-container {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 @endpush
 @section('content')
@@ -400,15 +825,15 @@ p {
 
                                         <div class="hotel-images">
                                             @if($about->image1)
-                                                <img src="{{ asset($about->image1) }}" alt="image1" class="hotel-img main">
+                                                <img src="{{ asset($about->image1) }}" alt="{{ app()->getLocale() == 'en' ? $about->title_en : $about->title }}" class="hotel-img main" loading="eager">
                                             @else
-                                                <img src="../img/farm3.jpg" class="hotel-img main">
+                                                <img src="{{ asset('dashboard_files/img/saudi/02-about-neom-palms.jpg') }}" alt="" class="hotel-img main">
                                             @endif
 
                                             @if($about->image2)
-                                                <img src="{{ asset($about->image2) }}" alt="image2" class="hotel-img overlay">
+                                                <img src="{{ asset($about->image2) }}" alt="" class="hotel-img overlay" loading="lazy">
                                             @else
-                                                <img src="../img/farm2.jpg" class="hotel-img overlay">
+                                                <img src="{{ asset('dashboard_files/img/saudi/03-about-jeddah-palms.jpg') }}" alt="" class="hotel-img overlay">
                                             @endif
                                         </div>
 
@@ -783,75 +1208,39 @@ p {
                 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
                 <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
-                <div class="container" style="
-    text-align: center;
-">
+                <div class="enala-gallery-wrap">
+                <div class="container">
                     <h1>{!! app()->getLocale() == 'en' ? $settinggallery->title_en : $settinggallery->title !!}</h1>
-                    <p style="
-    color: #fff !important;
-">{!! app()->getLocale() == 'en' ? $settinggallery->description_en : $settinggallery->description !!}</p>
+                    <p>{!! app()->getLocale() == 'en' ? $settinggallery->description_en : $settinggallery->description !!}</p>
                 </div>
                 <div class="owl-carousel owl-theme" id="hotel-gallery">
 
     @foreach($gallery as $item)
         <div class="item">
-            <img src="{{ asset($item->image) }}" alt="{!! app()->getLocale() == 'en' ? $item->caption_en : $item->caption !!}" style="height: 186px; object-fit: cover;">
+            <img src="{{ asset($item->image) }}" alt="{!! app()->getLocale() == 'en' ? $item->caption_en : $item->caption !!}" loading="lazy">
             <p class="caption">{!! app()->getLocale() == 'en' ? $item->caption_en : $item->caption !!}</p>
         </div>
     @endforeach
 
 </div>
-
-
-                <style>
-                    h1 {
-                        margin-top: 40px;
-                        font-size: 36px;
-                        color: #333;
-                    }
-
-                    p {
-                        font-size: 18px;
-                        color: #666;
-                        margin-bottom: 30px;
-                    }
-
-                    #hotel-gallery .item {
-                        text-align: center;
-                    }
-
-                    #hotel-gallery .item img {
-                        width: 100%;
-                        border-radius: 8px;
-                    }
-
-                    #hotel-gallery .caption {
-                        margin-top: 5px;
-                        font-size: 0.9em;
-                        color: #555;
-                    }
-                </style>
+                </div>
 
                 <script>
                     $(document).ready(function() {
                         $("#hotel-gallery").owlCarousel({
                             loop: true,
-                            margin: 15,
+                            margin: 24,
                             nav: false,
+                            dots: true,
                             autoplay: true,
-                            autoplayTimeout: 2000,
-                            autoplayHoverPause: false,
-                            rtl: true, // لتحريك الصور من اليمين لليسار
+                            autoplayTimeout: 3500,
+                            autoplayHoverPause: true,
+                            smartSpeed: 700,
+                            rtl: true,
                             responsive: {
-                                0: {
-                                    items: 1
-                                },
-                                600: {
-                                    items: 3
-                                },
-                                1000: {
-                                    items: 5
-                                }
+                                0: { items: 1 },
+                                600: { items: 2 },
+                                1000: { items: 2 }
                             }
                         });
                     });
@@ -884,7 +1273,7 @@ p {
                                     data-id="00e3a03" data-element_type="section"
                                     data-settings="{&quot;wdt_bg_image&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_laptop&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_tablet_extra&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_tablet&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_mobile_extra&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_mobile&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_position&quot;:&quot;center center&quot;,&quot;wdt_animation_effect&quot;:&quot;none&quot;}">
                                     <div class="elementor-container elementor-column-gap-no">
-                                        <div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-8acb961 elementor-invisible"
+                                        <div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-8acb961"
                                             data-id="8acb961" data-element_type="column"
                                             data-settings="{&quot;animation&quot;:&quot;fadeInLeft&quot;}">
                                             <div class="elementor-widget-wrap elementor-element-populated">
@@ -923,11 +1312,11 @@ p {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-86c6da3 elementor-invisible"
+                                        <div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-86c6da3"
                                             data-id="86c6da3" data-element_type="column"
                                             data-settings="{&quot;animation&quot;:&quot;fadeInRight&quot;}">
                                             <div class="elementor-widget-wrap elementor-element-populated">
-                                                <div class="elementor-element elementor-element-31589d1 elementor-widget__width-auto animated-fast elementor-invisible elementor-widget elementor-widget-wdt-button"
+                                                <div class="elementor-element elementor-element-31589d1 elementor-widget__width-auto animated-fast elementor-widget elementor-widget-wdt-button"
                                                     data-id="31589d1" data-element_type="widget"
                                                     data-settings="{&quot;item_normal_background_background&quot;:&quot;classic&quot;,&quot;item_hover_background_background&quot;:&quot;classic&quot;,&quot;_animation&quot;:&quot;fadeInLeft&quot;,&quot;_animation_delay&quot;:&quot;100&quot;,&quot;item_hover_background_color&quot;:&quot;#D9EF82&quot;,&quot;wdt_animation_effect&quot;:&quot;none&quot;}"
                                                     data-widget_type="wdt-button.default">
@@ -943,337 +1332,32 @@ p {
                                         </div>
                                     </div>
                                 </section>
-                                <section
-                                    class="elementor-section elementor-inner-section elementor-element elementor-element-4a6f173 animated-fast elementor-section-boxed elementor-section-height-default elementor-section-height-default elementor-invisible"
-                                    data-id="4a6f173" data-element_type="section"
-                                    data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;animation_delay&quot;:100,&quot;wdt_bg_image&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_laptop&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_tablet_extra&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_tablet&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_mobile_extra&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_mobile&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_position&quot;:&quot;center center&quot;,&quot;wdt_animation_effect&quot;:&quot;none&quot;}">
-                                    <div class="elementor-container elementor-column-gap-no">
-                                        <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3c6a639"
-                                            data-id="3c6a639" data-element_type="column">
-                                            <div class="elementor-widget-wrap elementor-element-populated">
-                                                <div class="elementor-element elementor-element-0e5ac48 elementor-widget elementor-widget-wdt-widget-df-listings-listing"
-                                                    data-id="0e5ac48" data-element_type="widget"
-                                                    data-settings="{&quot;wdt_animation_effect&quot;:&quot;none&quot;}"
-                                                    data-widget_type="wdt-widget-df-listings-listing.default">
-                                                    <div class="elementor-widget-container">
-                                                        <div
-                                                            class="wdt-listing-output-data-container wdt-direct-list-items wdt-listing-no-map ">
-                                                            <div class="wdt-listing-output-data-holder" data-type="type3"
-                                                                data-gallery="featured_image" data-postperpage="6"
-                                                                data-columns="3" data-applyisotope="false"
-                                                                data-isotopefilter="" data-showisotopefiltercount="false"
-                                                                data-applychildof="false" data-featureditems="false"
-                                                                data-featuresimageoricon="" data-featuresinclude=""
-                                                                data-noofcattodisplay="4" data-excerptlength="20"
-                                                                data-applyequalheight="false" data-paginationtype=""
-                                                                data-moduleid="0e5ac48" data-customoptions=""
-                                                                data-listitemids="" data-categoryids="" data-tagids=""
-                                                                data-showimagepopup="no" data-enableviewdetailsbtn=""
-                                                                data-masonaryoneitems="" data-masonaryonehalfitems=""
-                                                                data-masonaryonethirditems=""
-                                                                data-masonarytwothirditems=""
-                                                                data-masonaryonefourthitems=""
-                                                                data-masonarythreefourthitems=""
-                                                                data-carouselresponsive="">
-                                                                <div
-                                                                    class="wdt-listings-container    wdt-portfolio-module-id-8888">
-                                                                    <div class="wdt-listings-item-container ">
-                                                                        <div
-                                                                            class="wdt-listings-item-wrapper  type3 post-8613 type-wdt_listings status-publish has-post-thumbnail hentry wdt_listings_category-garden-design wdt_listings_amenity-plant-care format-standard wdt-column wdt-one-third first">
-                                                                            <div class="wdt-listings-item-top-section">
-                                                                                <div class="wdt-listings-item-image-gallery">
-                                                                                    <div
-                                                                                        class="wdt-listings-feature-image-holder ">
-                                                                                        <img src="{{ asset($services->image1) }}"
-                                                                                            title="Featured Image"
-                                                                                            alt="Featured Image"
-                                                                                            width="1000" height="1000">
-                                                                                    </div><a
-                                                                                        class="custom-button-style wdt-listing-view-details"
-                                                                                        href="{{ route('frontend.about-us') }}">View
-                                                                                        Details<span
-                                                                                            class="detail-icon"><svg
-                                                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                                                                x="0px" y="0px"
-                                                                                                viewBox="0 0 159 95.6"
-                                                                                                style="enable-background:new 0 0 159 95.6;"
-                                                                                                xml:space="preserve">
-                                                                                                <g class="eye-wrap">
-                                                                                                    <path class="eye-inner"
-                                                                                                        d="M79.5,19.3C63.8,19.3,51,32.1,51,47.8s12.8,28.5,28.5,28.5S108,63.5,108,47.8C108,32.1,95.2,19.3,79.5,19.3z M79.5,67.3 C68.7,67.3,60,58.6,60,47.8s8.7-19.5,19.5-19.5S99,37,99,47.8l0,0C99,58.6,90.3,67.3,79.5,67.3z">
-                                                                                                    </path>
-                                                                                                    <path class="eye-outer"
-                                                                                                        d="M158.4,45.6C133.2,2,77.5-12.9,33.9,12.2c-13.8,8-25.3,19.5-33.3,33.3c-0.8,1.4-0.8,3.1,0,4.5 c25.2,43.6,80.9,58.5,124.5,33.3c13.8-8,25.3-19.5,33.3-33.3C159.2,48.7,159.2,47,158.4,45.6z M79.5,86.6 c-28.4,0-54.7-14.7-69.8-38.8C33.7,9.3,84.3-2.5,122.8,21.4c10.7,6.7,19.8,15.7,26.4,26.4C134.2,71.9,107.9,86.5,79.5,86.6 L79.5,86.6z">
-                                                                                                    </path>
-                                                                                                </g>
-                                                                                            </svg></span></a>
-                                                                                </div>
-                                                                                <div
-                                                                                    class="wdt-listings-item-top-section-content">
-                                                                                    <div
-                                                                                        class="wdt-listings-taxonomy-container type1 ">
-                                                                                        <ul
-                                                                                            class="wdt-listings-taxonomy-list">
-                                                                                            <li>
-                                                                                                <a
-                                                                                                    href="{{ route('frontend.about-us') }}">
-                                                                                                    <span> </span></a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                    <div class="wdt-listings-item-title">
-                                                                                        <a
-                                                                                            href="{{ route('frontend.about-us') }}">{{ app()->getLocale() == 'en' ? $services->caption1_en : $services->caption1 }}</a>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div
-                                                                            class="wdt-listings-item-wrapper  type3 post-8614 type-wdt_listings status-publish has-post-thumbnail hentry wdt_listings_category-outdoor-landscaping wdt_listings_amenity-nature-inspired format-standard wdt-column wdt-one-third">
-                                                                            <div class="wdt-listings-item-top-section">
-                                                                                <div class="wdt-listings-item-image-gallery">
-                                                                                    <div
-                                                                                        class="wdt-listings-feature-image-holder ">
-                                                                                        <img src="{{ asset($services->image2) }}"
-                                                                                            title="Featured Image"
-                                                                                            alt="Featured Image"
-                                                                                            width="1000" height="1000">
-                                                                                    </div><a
-                                                                                        class="custom-button-style wdt-listing-view-details"
-                                                                                        href="{{ route('frontend.about-us') }}">View
-                                                                                        Details<span class="detail-icon">
-                                                                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                                                                x="0px" y="0px"
-                                                                                                viewBox="0 0 159 95.6"
-                                                                                                style="enable-background:new 0 0 159 95.6;"
-                                                                                                xml:space="preserve">
-                                                                                                <g class="eye-wrap">
-                                                                                                    <path class="eye-inner"
-                                                                                                        d="M79.5,19.3C63.8,19.3,51,32.1,51,47.8s12.8,28.5,28.5,28.5S108,63.5,108,47.8C108,32.1,95.2,19.3,79.5,19.3z M79.5,67.3 C68.7,67.3,60,58.6,60,47.8s8.7-19.5,19.5-19.5S99,37,99,47.8l0,0C99,58.6,90.3,67.3,79.5,67.3z">
-                                                                                                    </path>
-                                                                                                    <path class="eye-outer"
-                                                                                                        d="M158.4,45.6C133.2,2,77.5-12.9,33.9,12.2c-13.8,8-25.3,19.5-33.3,33.3c-0.8,1.4-0.8,3.1,0,4.5 c25.2,43.6,80.9,58.5,124.5,33.3c13.8-8,25.3-19.5,33.3-33.3C159.2,48.7,159.2,47,158.4,45.6z M79.5,86.6 c-28.4,0-54.7-14.7-69.8-38.8C33.7,9.3,84.3-2.5,122.8,21.4c10.7,6.7,19.8,15.7,26.4,26.4C134.2,71.9,107.9,86.5,79.5,86.6 L79.5,86.6z">
-                                                                                                    </path>
-                                                                                                </g>
-                                                                                            </svg></span></a>
-                                                                                </div>
-                                                                                <div
-                                                                                    class="wdt-listings-item-top-section-content">
-                                                                                    <div
-                                                                                        class="wdt-listings-taxonomy-container type1 ">
-                                                                                        <ul
-                                                                                            class="wdt-listings-taxonomy-list">
-                                                                                            <li><a><span></span></a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                    <div class="wdt-listings-item-title"><a
-                                                                                            href="{{ route('frontend.about-us') }}">{{ app()->getLocale() == 'en' ? $services->caption2_en : $services->caption2 }} </a></div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div
-                                                                            class="wdt-listings-item-wrapper  type3 post-6506 type-wdt_listings status-publish has-post-thumbnail hentry wdt_listings_category-botanical-wonders wdt_listings_amenity-plant-care format-standard wdt-column wdt-one-third">
-                                                                            <div class="wdt-listings-item-top-section">
-                                                                                <div class="wdt-listings-item-image-gallery">
-                                                                                    <div
-                                                                                        class="wdt-listings-feature-image-holder ">
-                                                                                        <img src="{{ asset($services->image3) }}"
-                                                                                            title="Featured Image"
-                                                                                            alt="Featured Image"
-                                                                                            width="1000" height="1000">
-                                                                                    </div><a
-                                                                                        class="custom-button-style wdt-listing-view-details"
-                                                                                        href="{{ route('frontend.about-us') }}">View
-                                                                                        Details<span class="detail-icon">
-                                                                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                                                                x="0px" y="0px"
-                                                                                                viewBox="0 0 159 95.6"
-                                                                                                style="enable-background:new 0 0 159 95.6;"
-                                                                                                xml:space="preserve">
-                                                                                                <g class="eye-wrap">
-                                                                                                    <path class="eye-inner"
-                                                                                                        d="M79.5,19.3C63.8,19.3,51,32.1,51,47.8s12.8,28.5,28.5,28.5S108,63.5,108,47.8C108,32.1,95.2,19.3,79.5,19.3z M79.5,67.3 C68.7,67.3,60,58.6,60,47.8s8.7-19.5,19.5-19.5S99,37,99,47.8l0,0C99,58.6,90.3,67.3,79.5,67.3z">
-                                                                                                    </path>
-                                                                                                    <path class="eye-outer"
-                                                                                                        d="M158.4,45.6C133.2,2,77.5-12.9,33.9,12.2c-13.8,8-25.3,19.5-33.3,33.3c-0.8,1.4-0.8,3.1,0,4.5 c25.2,43.6,80.9,58.5,124.5,33.3c13.8-8,25.3-19.5,33.3-33.3C159.2,48.7,159.2,47,158.4,45.6z M79.5,86.6 c-28.4,0-54.7-14.7-69.8-38.8C33.7,9.3,84.3-2.5,122.8,21.4c10.7,6.7,19.8,15.7,26.4,26.4C134.2,71.9,107.9,86.5,79.5,86.6 L79.5,86.6z">
-                                                                                                    </path>
-                                                                                                </g>
-                                                                                            </svg></span></a>
-                                                                                </div>
-                                                                                <div
-                                                                                    class="wdt-listings-item-top-section-content">
-                                                                                    <div
-                                                                                        class="wdt-listings-taxonomy-container type1 ">
-                                                                                        <ul
-                                                                                            class="wdt-listings-taxonomy-list">
-                                                                                            <li><a
-                                                                                                    href="{{ route('frontend.about-us') }}"><span>{{ app()->getLocale() == 'en' ? $services->caption3_en : $services->caption3 }}</span></a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                    <div class="wdt-listings-item-title"><a
-                                                                                            href="{{ route('frontend.about-us') }}"></a></div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div
-                                                                            class="wdt-listings-item-wrapper  type3 post-6504 type-wdt_listings status-publish has-post-thumbnail hentry wdt_listings_category-garden-design wdt_listings_amenity-nature-inspired format-standard wdt-column wdt-one-third first">
-                                                                            <div class="wdt-listings-item-top-section">
-                                                                                <div class="wdt-listings-item-image-gallery">
-                                                                                    <div
-                                                                                        class="wdt-listings-feature-image-holder ">
-                                                                                        <img src="{{ asset($services->image4) }}"
-                                                                                            title="Featured Image"
-                                                                                            alt="Featured Image"
-                                                                                            width="1000" height="1000">
-                                                                                    </div><a
-                                                                                        class="custom-button-style wdt-listing-view-details"
-                                                                                        href="{{ route('frontend.about-us') }}">View
-                                                                                        Details<span
-                                                                                            class="detail-icon"><svg
-                                                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                                                                x="0px" y="0px"
-                                                                                                viewBox="0 0 159 95.6"
-                                                                                                style="enable-background:new 0 0 159 95.6;"
-                                                                                                xml:space="preserve">
-                                                                                                <g class="eye-wrap">
-                                                                                                    <path class="eye-inner"
-                                                                                                        d="M79.5,19.3C63.8,19.3,51,32.1,51,47.8s12.8,28.5,28.5,28.5S108,63.5,108,47.8C108,32.1,95.2,19.3,79.5,19.3z M79.5,67.3 C68.7,67.3,60,58.6,60,47.8s8.7-19.5,19.5-19.5S99,37,99,47.8l0,0C99,58.6,90.3,67.3,79.5,67.3z">
-                                                                                                    </path>
-                                                                                                    <path class="eye-outer"
-                                                                                                        d="M158.4,45.6C133.2,2,77.5-12.9,33.9,12.2c-13.8,8-25.3,19.5-33.3,33.3c-0.8,1.4-0.8,3.1,0,4.5 c25.2,43.6,80.9,58.5,124.5,33.3c13.8-8,25.3-19.5,33.3-33.3C159.2,48.7,159.2,47,158.4,45.6z M79.5,86.6 c-28.4,0-54.7-14.7-69.8-38.8C33.7,9.3,84.3-2.5,122.8,21.4c10.7,6.7,19.8,15.7,26.4,26.4C134.2,71.9,107.9,86.5,79.5,86.6 L79.5,86.6z">
-                                                                                                    </path>
-                                                                                                </g>
-                                                                                            </svg></span></a>
-                                                                                </div>
-                                                                                <div
-                                                                                    class="wdt-listings-item-top-section-content">
-                                                                                    <div
-                                                                                        class="wdt-listings-taxonomy-container type1 ">
-                                                                                        <ul
-                                                                                            class="wdt-listings-taxonomy-list">
-                                                                                            <li><a
-                                                                                                    href="{{ route('frontend.about-us') }}"><span>{{ app()->getLocale() == 'en' ? $services->caption4_en : $services->caption4 }}</span></a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                    <div class="wdt-listings-item-title"><a
-                                                                                            href="{{ route('frontend.about-us') }}"></a></div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div
-                                                                            class="wdt-listings-item-wrapper  type3 post-6502 type-wdt_listings status-publish has-post-thumbnail hentry wdt_listings_category-outdoor-landscaping wdt_listings_amenity-plant-care format-standard wdt-column wdt-one-third">
-                                                                            <div class="wdt-listings-item-top-section">
-                                                                                <div class="wdt-listings-item-image-gallery">
-                                                                                    <div
-                                                                                        class="wdt-listings-feature-image-holder ">
-                                                                                        <img src="{{ asset($services->image5) }}"
-                                                                                            title="Featured Image"
-                                                                                            alt="Featured Image"
-                                                                                            width="1000" height="1000">
-                                                                                    </div><a
-                                                                                        class="custom-button-style wdt-listing-view-details"
-                                                                                        href="{{ route('frontend.about-us') }}">View
-                                                                                        Details<span
-                                                                                            class="detail-icon"><svg
-                                                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                                                                x="0px" y="0px"
-                                                                                                viewBox="0 0 159 95.6"
-                                                                                                style="enable-background:new 0 0 159 95.6;"
-                                                                                                xml:space="preserve">
-                                                                                                <g class="eye-wrap">
-                                                                                                    <path class="eye-inner"
-                                                                                                        d="M79.5,19.3C63.8,19.3,51,32.1,51,47.8s12.8,28.5,28.5,28.5S108,63.5,108,47.8C108,32.1,95.2,19.3,79.5,19.3z M79.5,67.3 C68.7,67.3,60,58.6,60,47.8s8.7-19.5,19.5-19.5S99,37,99,47.8l0,0C99,58.6,90.3,67.3,79.5,67.3z">
-                                                                                                    </path>
-                                                                                                    <path class="eye-outer"
-                                                                                                        d="M158.4,45.6C133.2,2,77.5-12.9,33.9,12.2c-13.8,8-25.3,19.5-33.3,33.3c-0.8,1.4-0.8,3.1,0,4.5 c25.2,43.6,80.9,58.5,124.5,33.3c13.8-8,25.3-19.5,33.3-33.3C159.2,48.7,159.2,47,158.4,45.6z M79.5,86.6 c-28.4,0-54.7-14.7-69.8-38.8C33.7,9.3,84.3-2.5,122.8,21.4c10.7,6.7,19.8,15.7,26.4,26.4C134.2,71.9,107.9,86.5,79.5,86.6 L79.5,86.6z">
-                                                                                                    </path>
-                                                                                                </g>
-                                                                                            </svg></span></a>
-                                                                                </div>
-                                                                                <div
-                                                                                    class="wdt-listings-item-top-section-content">
-                                                                                    <div
-                                                                                        class="wdt-listings-taxonomy-container type1 ">
-                                                                                        <ul
-                                                                                            class="wdt-listings-taxonomy-list">
-                                                                                            <li><a
-                                                                                                    href="{{ route('frontend.about-us') }}"><span> {{ $services->caption5 }} </span></a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                    <div class="wdt-listings-item-title"><a
-                                                                                            href="{{ route('frontend.about-us') }}"></a>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div
-                                                                            class="wdt-listings-item-wrapper  type3 post-1205 type-wdt_listings status-publish has-post-thumbnail hentry wdt_listings_category-botanical-wonders wdt_listings_amenity-nature-inspired format-standard wdt-column wdt-one-third">
-                                                                            <div class="wdt-listings-item-top-section">
-                                                                                <div class="wdt-listings-item-image-gallery">
-                                                                                    <div
-                                                                                        class="wdt-listings-feature-image-holder ">
-                                                                                        <img src="{{ asset($services->image6) }}"
-                                                                                            title="Featured Image"
-                                                                                            alt="Featured Image"
-                                                                                            width="1000" height="1000">
-                                                                                    </div><a
-                                                                                        class="custom-button-style wdt-listing-view-details"
-                                                                                        href="{{ route('frontend.about-us') }}">View
-                                                                                        Details<span
-                                                                                            class="detail-icon"><svg
-                                                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                                                                                x="0px" y="0px"
-                                                                                                viewBox="0 0 159 95.6"
-                                                                                                style="enable-background:new 0 0 159 95.6;"
-                                                                                                xml:space="preserve">
-                                                                                                <g class="eye-wrap">
-                                                                                                    <path class="eye-inner"
-                                                                                                        d="M79.5,19.3C63.8,19.3,51,32.1,51,47.8s12.8,28.5,28.5,28.5S108,63.5,108,47.8C108,32.1,95.2,19.3,79.5,19.3z M79.5,67.3 C68.7,67.3,60,58.6,60,47.8s8.7-19.5,19.5-19.5S99,37,99,47.8l0,0C99,58.6,90.3,67.3,79.5,67.3z">
-                                                                                                    </path>
-                                                                                                    <path class="eye-outer"
-                                                                                                        d="M158.4,45.6C133.2,2,77.5-12.9,33.9,12.2c-13.8,8-25.3,19.5-33.3,33.3c-0.8,1.4-0.8,3.1,0,4.5 c25.2,43.6,80.9,58.5,124.5,33.3c13.8-8,25.3-19.5,33.3-33.3C159.2,48.7,159.2,47,158.4,45.6z M79.5,86.6 c-28.4,0-54.7-14.7-69.8-38.8C33.7,9.3,84.3-2.5,122.8,21.4c10.7,6.7,19.8,15.7,26.4,26.4C134.2,71.9,107.9,86.5,79.5,86.6 L79.5,86.6z">
-                                                                                                    </path>
-                                                                                                </g>
-                                                                                            </svg></span></a>
-                                                                                </div>
-                                                                                <div
-                                                                                    class="wdt-listings-item-top-section-content">
-                                                                                    <div
-                                                                                        class="wdt-listings-taxonomy-container type1 ">
-                                                                                        <ul
-                                                                                            class="wdt-listings-taxonomy-list">
-                                                                                            <li><a
-                                                                                                    href="{{ route('frontend.about-us') }}"><span>{{ $services->caption6 }}</span></a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                    <div class="wdt-listings-item-title"><a
-                                                                                            href="{{ route('frontend.about-us') }}"></a></div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="wdt-ajax-load-image " style="display: none;">
-                                                                <div class="wdt-loader-inner">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                <section class="enala-services-section elementor-section elementor-inner-section elementor-element elementor-element-4a6f173 elementor-section-boxed">
+                                    <div class="enala-services-grid">
+                                        @php
+                                            $serviceCards = [
+                                                ['image' => $services->image1, 'caption' => app()->getLocale() == 'en' ? ($services->caption1_en ?? $services->caption1) : $services->caption1],
+                                                ['image' => $services->image2, 'caption' => app()->getLocale() == 'en' ? ($services->caption2_en ?? $services->caption2) : $services->caption2],
+                                                ['image' => $services->image3, 'caption' => app()->getLocale() == 'en' ? ($services->caption3_en ?? $services->caption3) : $services->caption3],
+                                                ['image' => $services->image4, 'caption' => app()->getLocale() == 'en' ? ($services->caption4_en ?? $services->caption4) : $services->caption4],
+                                                ['image' => $services->image5, 'caption' => app()->getLocale() == 'en' ? ($services->caption5_en ?? $services->caption5) : $services->caption5],
+                                                ['image' => $services->image6, 'caption' => app()->getLocale() == 'en' ? ($services->caption6_en ?? $services->caption6) : $services->caption6],
+                                            ];
+                                        @endphp
+                                        @foreach($serviceCards as $i => $card)
+                                            @if(!empty($card['image']))
+                                            <a href="{{ route('servicepag.show') }}" class="enala-service-card" style="--delay: {{ $i * 0.08 }}s">
+                                                <div class="enala-service-media">
+                                                    <img src="{{ asset($card['image']) }}" alt="{{ $card['caption'] }}" loading="lazy">
+                                                    <span class="enala-service-shine"></span>
                                                 </div>
-                                            </div>
-                                        </div>
+                                                <div class="enala-service-meta">
+                                                    <h3>{{ $card['caption'] }}</h3>
+                                                    <span class="enala-service-cta">{{ __('messages.View_all') }}</span>
+                                                </div>
+                                            </a>
+                                            @endif
+                                        @endforeach
                                     </div>
                                 </section>
                             </div>
@@ -1302,73 +1386,13 @@ p {
                         </div>
                     </div>
                 </section>
-        <style>
-#counters {
-    background: #fff;
-}
-
-#counters .counter-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-    gap: 30px;
-    justify-items: center;
-    align-items: center;
-}
-
-.counter-box {
-    background: #f9f9f9;
-    border-radius: 12px;
-    padding: 25px 15px;
-    width: 220px;
-    box-shadow: 0 6px 20px rgba(0,0,0,.05);
-    transition: .3s;
-    border: 1px solid #eee;
-}
-
-.counter-box:hover {
-    transform: translateY(-6px);
-    background: #f6fef6;
-    border-color: #87d89c;
-}
-
-.counter-icon {
-    width: 55px;
-    height: 55px;
-    background: #e8f9ec;
-    border-radius: 50%;
-    margin: 0 auto 12px auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #2e7d51;
-    font-size: 27px;
-}
-
-.counter-box h2 {
-    font-size: 2.2rem;
-    font-weight: bold;
-    margin-bottom: 6px;
-    color: #2e7d51;
-}
-
-.counter-box p {
-    font-size: .95rem;
-    font-weight: 600;
-    color: #555;
-    margin-top: 6px;
-}
-</style>
-
-<br /><br /><br />
-<section id="counters" class="py-5" style="direction:rtl; background:#fff;">
+<section id="counters" class="py-5" style="direction:rtl;">
     <div class="container text-center">
 
         <div class="counter-container">
 
             @foreach([1,2,3,4] as $i)
-            <div class="counter-box" style="
-    text-align: center;
-">
+            <div class="counter-box">
 
                 <div class="counter-icon">
                     @if($i==1) 🚚 @endif
@@ -1387,8 +1411,6 @@ p {
 
     </div>
 </section>
-
-<br /><br /><br />
 
 
             </div>

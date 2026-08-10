@@ -1,7 +1,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-<link rel="canonical" href="https://mudyaf.sa/">
-<link rel="icon" type="image/png" href="https://mudyaf.sa/{{ $setting->logo ?? '' }}">
+<link rel="canonical" href="{{ url('/') }}">
+<link rel="icon" type="image/png" href="{{ asset($setting->logo ?? 'dashboard_files/img/logos/logo.png') }}">
 
 
 
@@ -9,6 +9,115 @@
 <style>
     * {
         font-family: 'Cairo', sans-serif !important;
+    }
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+    /* Keep mobile off-canvas menu usable */
+    body.nav-is-visible,
+    html.nav-is-visible {
+        overflow: hidden !important;
+    }
+    body.nav-is-visible #header-wrapper.header-top-absolute {
+        position: relative !important;
+    }
+    body.nav-is-visible .mobile-menu.nav-is-visible,
+    body.nav-is-visible .mobile-menu {
+        z-index: 100000;
+    }
+    img, video, iframe {
+        max-width: 100%;
+    }
+
+    /* ===== Footer ===== */
+    .enala-footer .enala-footer-ig-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        max-width: 280px;
+    }
+
+    .enala-footer .enala-footer-ig-item {
+        display: block;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .enala-footer .enala-footer-ig-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+    }
+
+    .enala-footer .enala-footer-ig-item:hover img {
+        transform: scale(1.08);
+    }
+
+    .enala-footer .enala-footer-ig-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(54, 81, 64, 0.35);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .enala-footer .enala-footer-ig-item:hover::after {
+        opacity: 1;
+    }
+
+    .enala-footer .wdt-footer-socials .elementor-icon-list-item a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .enala-footer .wdt-footer-socials .elementor-icon-list-item a:hover {
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .enala-footer .enala-footer-links {
+        display: block !important;
+    }
+
+    .enala-footer .wdt-accordion-toggle-icon {
+        display: none;
+    }
+
+    .enala-footer .elementor-element-4c3b952 > .elementor-container {
+        align-items: flex-start;
+        gap: 24px 16px;
+    }
+
+    @media (max-width: 1024px) {
+        .enala-footer .enala-footer-ig-grid {
+            max-width: 100%;
+        }
+
+        .enala-footer .elementor-element-4c3b952 .elementor-col-20 {
+            width: 50%;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .enala-footer .elementor-element-4c3b952 .elementor-col-20 {
+            width: 100%;
+        }
+
+        .enala-footer .enala-footer-ig-grid {
+            max-width: 320px;
+            margin-inline: auto;
+        }
     }
     .fa-brands, .fab {
     font-family: "Font Awesome 6 Brands" !important;
@@ -75,7 +184,7 @@
 <link rel="alternate" type="application/rss+xml" title="RTL GrassRoot Site « خلاصة التعليقات" href="">
 <script type="text/javascript">
 /* <![CDATA[ */
-window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/wdtgrassroot.wpengine.com\/rtl-demo\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.8.2"}};
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":""}};
 /*! This file is auto-generated */
 !function(s,n){var o,i,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),a=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===a[t]})}function u(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);for(var n=e.getImageData(16,16,1,1),a=0;a<n.data.length;a++)if(0!==n.data[a])return!1;return!0}function f(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\udedf")}return!1}function g(e,t,n,a){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):s.createElement("canvas"),o=r.getContext("2d",{willReadFrequently:!0}),i=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(function(e){i[e]=t(o,e,n,a)}),i}function t(e){var t=s.createElement("script");t.src=e,t.defer=!0,s.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",i=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){s.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+g.toString()+"("+[JSON.stringify(i),f.toString(),p.toString(),u.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"}),r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=function(e){c(n=e.data),r.terminate(),t(n)})}catch(e){}c(n=g(i,f,p,u))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
 /* ]]> */
@@ -521,17 +630,15 @@ h6 { font-family: 'Fraunces', serif;font-weight:600;font-size:18px;line-height:1
 <script type="text/javascript" src="{{ asset('assets/JS/jquery.blockUI.min.js') }}"id="jquery-blockui-js" data-wp-strategy="defer"></script>
 <script type="text/javascript" id="wc-add-to-cart-js-extra">
 /* <![CDATA[ */
-var wc_add_to_cart_params = {"ajax_url":"\/rtl-demo\/wp-admin\/admin-ajax.php","wc_ajax_url":"\/rtl-demo\/?wc-ajax=%%endpoint%%","i18n_view_cart":"View cart","cart_url":"https:\/\/wdtgrassroot.wpengine.com\/rtl-demo\/cart\/","is_cart":"","cart_redirect_after_add":"no"};
+var wc_add_to_cart_params = {"ajax_url":"","wc_ajax_url":"","i18n_view_cart":"View cart","cart_url":"","is_cart":"1","cart_redirect_after_add":"no"};
 /* ]]> */
 </script>
-<script type="text/javascript" src="{{ asset('assets/JS/add-to-cart.min.js') }}" id="wc-add-to-cart-js" defer="defer" data-wp-strategy="defer"></script>
-<script type="text/javascript" src="{{ asset('assets/JS/js.cookie.min.js') }}" id="js-cookie-js" data-wp-strategy="defer"></script>
+{{-- WooCommerce cart scripts disabled on Laravel frontend to avoid 404/CORS --}}
 <script type="text/javascript" id="woocommerce-js-extra">
 /* <![CDATA[ */
-var woocommerce_params = {"ajax_url":"\/rtl-demo\/wp-admin\/admin-ajax.php","wc_ajax_url":"\/rtl-demo\/?wc-ajax=%%endpoint%%","i18n_password_show":"Show password","i18n_password_hide":"Hide password"};
+var woocommerce_params = {"ajax_url":"","wc_ajax_url":"","i18n_password_show":"Show password","i18n_password_hide":"Hide password"};
 /* ]]> */
 </script>
-<script type="text/javascript" src="{{ asset('assets/JS/woocommerce.min.js') }}" id="woocommerce-js" defer="defer" data-wp-strategy="defer"></script>
 <script type="text/javascript" src="{{ asset('assets/JS/v4-shims.min.js') }}" id="font-awesome-4-shim-js"></script>
 <link rel="https://api.w.org/" href=""><link rel="alternate" title="JSON" type="application/json" href=""><link rel="EditURI" type="application/rsd+xml" title="RSD" href="">
 <link rel="canonical" href="">

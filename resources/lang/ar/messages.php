@@ -7,7 +7,7 @@ return [
     'projects' => 'مشاريعنا',
     'contact' => 'تواصل معنا',
     'Explore_our_service' => 'استكشف خدماتنا',
-    'We_are_Social' => 'نحن اجتماعيون',
+    'We_are_Social' => 'تواصل معنا ',
     'A_customer_happy_with_our_services' => 'عميل سعيد بخدماتنا',
     'Show_more' => 'عرض المزيد',
     'View_all' => 'عرض الكل',

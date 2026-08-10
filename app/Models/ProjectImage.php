@@ -14,7 +14,9 @@ class ProjectImage extends Model
     }
 
     public function getImageUrlAttribute(){
-        return asset('storage/'.$this->image);
+        return $this->image
+            ? asset($this->image)
+            : asset('dashboard_files/img/saudi/17-project-riyadh.jpg');
     }
 }
 

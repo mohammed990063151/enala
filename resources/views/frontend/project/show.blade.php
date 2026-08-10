@@ -29,7 +29,7 @@ $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
   padding: 100px 20px;
   color: #fff;
   background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-              url('{{ asset($project->image_url) }}') center/cover no-repeat;
+              url('{{ $project->image_url }}') center/cover no-repeat;
 }
 .page-header h1 {
   font-size: 2.8rem;
@@ -260,6 +260,14 @@ $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
             <img src="{{ asset($img->image) }}" alt="{!! app()->getLocale() == 'en' ? $project->title : $project->title !!}">
           </div>
           @endforeach
+        </div>
+      </div>
+    @elseif(filled($project->image))
+      <div class="swiper mySwiperGlobal">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <img src="{{ asset($project->image) }}" alt="{{ app()->getLocale() == 'en' ? ($project->title_en ?? $project->title) : $project->title }}">
+          </div>
         </div>
       </div>
     @else
