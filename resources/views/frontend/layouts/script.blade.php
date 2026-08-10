@@ -17,6 +17,33 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // Sticky header on scroll
+    var nav = document.querySelector('#header-wrapper .enala-main-nav');
+    if (nav) {
+        var placeholder = document.createElement('div');
+        placeholder.className = 'enala-sticky-placeholder';
+        placeholder.style.display = 'none';
+        nav.parentNode.insertBefore(placeholder, nav);
+
+        var stickyAt = 80;
+        function onScroll() {
+            var y = window.pageYOffset || document.documentElement.scrollTop;
+            if (y > stickyAt) {
+                if (!nav.classList.contains('is-sticky')) {
+                    placeholder.style.height = nav.offsetHeight + 'px';
+                    placeholder.style.display = 'block';
+                    nav.classList.add('is-sticky', 'enala-sticky-bar');
+                }
+            } else {
+                nav.classList.remove('is-sticky', 'enala-sticky-bar');
+                placeholder.style.display = 'none';
+                placeholder.style.height = '0';
+            }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
 });
 </script>
 

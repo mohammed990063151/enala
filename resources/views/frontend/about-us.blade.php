@@ -37,6 +37,19 @@ body.enala-about-page #header-wrapper.header-top-absolute {
     z-index: 1000;
     width: 100%;
 }
+body.enala-about-page #header-wrapper .enala-main-nav.is-sticky {
+    position: fixed !important;
+}
+@media (max-width: 1024px) {
+    body.enala-about-page #header-wrapper.header-top-absolute {
+        position: relative !important;
+        background: #365140;
+    }
+    body.enala-about-page .enala-about-hero {
+        padding-top: clamp(40px, 8vw, 64px);
+        min-height: auto;
+    }
+}
 body.enala-about-page .inner-wrapper { overflow-x: clip; }
 
 .enala-about {

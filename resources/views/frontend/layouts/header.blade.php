@@ -164,7 +164,7 @@
                              </div>
                      </section>
                      <section
-                         class="elementor-section elementor-top-section elementor-element elementor-element-b81b5c3 elementor-section-full_width elementor-section-height-default elementor-section-height-default animated fadeIn"
+                         class="elementor-section elementor-top-section elementor-element elementor-element-b81b5c3 elementor-section-full_width elementor-section-height-default elementor-section-height-default animated fadeIn enala-main-nav"
                          data-id="b81b5c3" data-element_type="section"
                          data-settings="{&quot;animation&quot;:&quot;fadeIn&quot;,&quot;wdt_bg_image&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_laptop&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_tablet_extra&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_tablet&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_mobile_extra&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_image_mobile&quot;:{&quot;url&quot;:&quot;&quot;,&quot;id&quot;:&quot;&quot;,&quot;size&quot;:&quot;&quot;},&quot;wdt_bg_position&quot;:&quot;center center&quot;,&quot;wdt_animation_effect&quot;:&quot;none&quot;}">
                          <div class="elementor-container elementor-column-gap-no">
