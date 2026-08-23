@@ -21,7 +21,7 @@
     --tl-lime: var(--rb-gold-light);
     --tl-lime-dark: var(--rb-gold);
     --tl-cream: var(--rb-cream);
-    --tl-header-h: 72px;
+    --tl-header-h: 88px;
     --rb-topbar-h: 40px;
 }
 
@@ -273,6 +273,32 @@ body.ltr .rb-marquee-track { animation-direction: reverse; }
     font-size: 1.05rem;
     line-height: 2;
 }
+
+/* ── CMS rich text from dashboard ── */
+.rb-cms-content {
+    color: var(--rb-muted);
+    line-height: 2;
+    font-size: 1rem;
+}
+.rb-cms-content p { margin-bottom: 16px; }
+.rb-cms-content p:last-child { margin-bottom: 0; }
+.rb-cms-content strong, .rb-cms-content b { color: var(--rb-primary); font-weight: 700; }
+.rb-cms-content ul, .rb-cms-content ol {
+    margin: 16px 0;
+    padding-inline-start: 24px;
+}
+.rb-cms-content ul { list-style: disc; }
+.rb-cms-content ol { list-style: decimal; }
+.rb-cms-content li { margin-bottom: 8px; }
+.rb-cms-content h1, .rb-cms-content h2, .rb-cms-content h3 {
+    font-family: var(--rb-display);
+    color: var(--rb-primary);
+    margin: 24px 0 12px;
+    line-height: 1.35;
+}
+.rb-cms-content a { color: var(--rb-primary-light); text-decoration: underline; }
+.rb-story-content .rb-cms-content { margin-bottom: 24px; }
+.rb-section-head .rb-cms-content { text-align: center; }
 
 /* ── TRUST / AUTHENTIC ── */
 .rb-trust {
@@ -911,7 +937,7 @@ body.rtl .rb-prose ul li { padding: 12px 28px 12px 0; }
 
 @media (max-width: 768px) {
     :root {
-        --tl-header-h: 60px;
+        --tl-header-h: 72px;
         --rb-topbar-h: 0px;
     }
 
@@ -1065,9 +1091,12 @@ body.rtl .rb-prose ul li { padding: 12px 28px 12px 0; }
 
     /* Header mobile */
     .tl-header-inner { gap: 8px; height: var(--tl-header-h); }
-    .tl-logo { max-width: 48%; }
-    .tl-logo img { height: 36px; max-width: 110px; }
-    .tl-logo-text { font-size: 1.15rem; }
+    .tl-logo img {
+        height: 52px;
+        max-width: 170px;
+        min-width: 100px;
+    }
+    .tl-logo-text { font-size: 1.35rem; }
     .rb-header-cta { display: none; }
     .tl-header-actions { gap: 6px; }
     .tl-lang-btn { padding: 4px 10px; font-size: 0.72rem; min-width: 0; }
@@ -1083,9 +1112,15 @@ body.rtl .rb-prose ul li { padding: 12px 28px 12px 0; }
 }
 
 @media (max-width: 480px) {
-    :root { --tl-header-h: 56px; }
+    :root { --tl-header-h: 68px; }
 
     .container { width: min(1200px, 100% - 24px); }
+
+    .tl-logo img {
+        height: 48px;
+        max-width: 150px;
+        min-width: 90px;
+    }
 
     .rb-hero-slider {
         min-height: calc(100svh - var(--tl-header-h));
@@ -1112,5 +1147,4 @@ body.rtl .rb-prose ul li { padding: 12px 28px 12px 0; }
     .tl-footer-grid { gap: 24px; }
 
     .rb-btn { padding: 12px 16px; font-size: 0.7rem; }
-    .tl-logo img { height: 32px; max-width: 96px; }
 }

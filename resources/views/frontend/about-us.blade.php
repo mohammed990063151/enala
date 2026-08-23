@@ -21,7 +21,7 @@
     <div class="container">
         <nav class="rb-breadcrumb"><a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> / <span>{{ __('messages.about') }}</span></nav>
         <h1>{{ $isEn ? ($about->title_en ?? 'About TreeLine') : ($about->title ?? 'من نحن') }}</h1>
-        <p>{{ $isEn ? ($about->subtitle_en ?? '') : ($about->subtitle ?? '') }}</p>
+        <p>{{ cms_plain($isEn ? ($about->subtitle_en ?? '') : ($about->subtitle ?? '')) }}</p>
     </div>
 </section>
 
@@ -29,7 +29,9 @@
     <div class="container anim anim-up">
         <span class="rb-brand-label">TREELINE</span>
         <h2 class="fx-shimmer">{{ $isEn ? 'For Trading & Contracting' : 'للتجارة والمقاولات' }}</h2>
-        <p>{{ $isEn ? ($about->intro_en ?? $about->intro ?? '') : ($about->intro ?? '') }}</p>
+        <div class="rb-cms-content">
+            {!! cms_html($isEn ? ($about->intro_en ?? $about->intro ?? '') : ($about->intro ?? '')) !!}
+        </div>
     </div>
 </section>
 
@@ -51,7 +53,9 @@
         <div class="rb-story-content anim anim-right">
             <span class="rb-label">{{ $isEn ? 'Vision & Mission' : 'الرؤية والرسالة' }}</span>
             <h2>{{ $isEn ? 'Our Qualifications' : 'مؤهلاتنا ونهجنا' }}</h2>
-            <p>{{ $isEn ? ($about->point1_en ?? $about->point1 ?? '') : ($about->point1 ?? '') }}</p>
+            <div class="rb-cms-content">
+                {!! cms_html($isEn ? ($about->point1_en ?? $about->point1 ?? '') : ($about->point1 ?? '')) !!}
+            </div>
             <ul class="rb-checklist">
                 @foreach($storyPoints as $pt)<li><i class="fas fa-check"></i> {{ $pt }}</li>@endforeach
             </ul>

@@ -23,9 +23,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-    View::composer('*', function ($view) {
-        $view->with('setting', Setting::first());
-    });
-    //    App::setLocale(session('locale', 'ar'));
+        require_once app_path('Support/helpers.php');
+
+        View::composer('*', function ($view) {
+            $view->with('setting', Setting::first());
+        });
     }
 }

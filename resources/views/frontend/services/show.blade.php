@@ -13,15 +13,12 @@
         ? ($service->short_description_en ?: 'Integrated Implementation Services')
         : ($service->short_description ?: 'خدمات تنفيذ متكاملة');
 
-    $introParagraphs = $isEn
-        ? [
-            $service->description_en ?: $service->description ?: 'We deliver professional landscape design services that transform creative visions into tangible reality — making outdoor spaces functional, aesthetic and alive.',
-            'We believe great design begins with understanding the client\'s needs and the nature of the site, translating them into precise, buildable plans that balance beauty, sustainability and long-term value.',
-        ]
-        : [
-            $service->description ?: 'نقدم خدمات تصميم لاندسكيب احترافية تحوّل الرؤى الإبداعية إلى واقع ملموس، مع تصميمات وظيفية وجمالية تجعل من المواقع الخارجية بيئات نابضة بالحياة.',
-            'نؤمن بأن التصميم الجيد يبدأ من فهم احتياجات العميل وطبيعة المكان، ويترجم إلى مخططات دقيقة قابلة للتنفيذ تجمع بين الجمال والاستدامة والقيمة على المدى الطويل.',
-        ];
+    $introHtml = cms_html($isEn ? ($service->description_en ?: $service->description) : $service->description);
+    if ($introHtml === '') {
+        $introHtml = cms_html($isEn
+            ? 'We deliver professional landscape design services that transform creative visions into tangible reality — making outdoor spaces functional, aesthetic and alive.'
+            : 'نقدم خدمات تصميم لاندسكيب احترافية تحوّل الرؤى الإبداعية إلى واقع ملموس، مع تصميمات وظيفية وجمالية تجعل من المواقع الخارجية بيئات نابضة بالحياة.');
+    }
 
     $partnerIntro = $isEn
         ? 'Our design team collaborates with engineering consultants and technical specialists to deliver integrated landscape solutions — from concept and 3D modeling to detailed construction drawings ready for execution.'
@@ -66,10 +63,10 @@
             <img src="{{ asset($introImage) }}" alt="{{ $svcTitle }}" loading="lazy">
         </div>
         <div class="rb-svc-split-body anim anim-right">
-            <h1 class="rb-svc-detail-title">{{ $svcTitle }} <span class="rb-svc-pipe">|</span> {{ $svcSubtitle }}</h1>
-            @foreach($introParagraphs as $para)
-                @if($para)<p>{{ $para }}</p>@endif
-            @endforeach
+            <h1 class="rb-svc-detail-title">{{ $svcTitle }} <span class="rb-svc-pipe">|</span> {{ cms_plain($svcSubtitle) }}</h1>
+            <div class="rb-cms-content">
+                {!! $introHtml !!}
+            </div>
         </div>
     </div>
 </section>

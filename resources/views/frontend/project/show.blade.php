@@ -36,9 +36,9 @@
 
 @if($project->description)
 <section class="rb-content-block" style="background:var(--rb-cream);">
-    <div class="container rb-prose anim anim-up">
+    <div class="container rb-prose rb-cms-content anim anim-up">
         <h2>{{ $isEn ? 'Project Details' : 'تفاصيل المشروع' }}</h2>
-        {!! nl2br(e($isEn ? ($project->description_en ?: $project->description) : $project->description)) !!}
+        {!! cms_html($isEn ? ($project->description_en ?: $project->description) : $project->description) !!}
     </div>
 </section>
 @endif

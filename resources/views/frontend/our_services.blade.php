@@ -48,7 +48,7 @@
                     <div class="rb-svc-pillar-body">
                         <div class="rb-svc-pillar-num">0{{ $idx + 1 }}</div>
                         <h3>{{ $isEn ? ($svc->title_en ?: $svc->title) : $svc->title }}</h3>
-                        <p>{{ Str::limit($isEn ? ($svc->short_description_en ?: $svc->description) : ($svc->short_description ?: $svc->description), 90) }}</p>
+                        <p>{{ cms_plain($isEn ? ($svc->short_description_en ?: $svc->description) : ($svc->short_description ?: $svc->description), 90) }}</p>
                         <a href="{{ route('services.show', $svc->slug) }}" class="rb-read-more">{{ $isEn ? 'Read More' : 'اقرأ المزيد' }} <i class="fas fa-arrow-{{ $isEn ? 'right' : 'left' }}"></i></a>
                     </div>
                 </div>

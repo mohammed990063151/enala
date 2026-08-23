@@ -111,9 +111,11 @@
     <div class="container anim anim-up">
         <span class="rb-brand-label">{{ $siteName }}</span>
         <h2 class="fx-shimmer">TREELINE</h2>
-        <p>{{ $brandText ?: ($isEn
+        <div class="rb-cms-content">
+            {!! cms_html($brandText ?: ($isEn
             ? 'TreeLine is a Saudi company specializing in landscape design, implementation and maintenance — restoring nature and beauty to our clients\' environments across residential, commercial, hospitality and government sectors.'
-            : 'TreeLine شركة سعودية متخصصة في تصميم وتنفيذ وصيانة المناظر الطبيعية — نعيد الطابع الطبيعي والجمال إلى بيئات عملائنا في القطاعات السكنية والتجارية والفندقية والحكومية.') }}</p>
+            : 'TreeLine شركة سعودية متخصصة في تصميم وتنفيذ وصيانة المناظر الطبيعية — نعيد الطابع الطبيعي والجمال إلى بيئات عملائنا في القطاعات السكنية والتجارية والفندقية والحكومية.')) !!}
+        </div>
     </div>
 </section>
 
@@ -148,7 +150,9 @@
         <div class="rb-story-content anim anim-right anim-group">
             <span class="rb-label">{{ $isEn ? 'Our Story' : 'قصتنا' }}</span>
             <h2>{{ $isEn ? ($whyus->title_en ?? 'TreeLine For Trading & Contracting') : ($whyus->title ?? 'TreeLine للتجارة والمقاولات') }}</h2>
-            <p>{{ $isEn ? ($about->description_en ?? $about->description ?? '') : ($about->description ?? '') }}</p>
+            <div class="rb-cms-content">
+                {!! cms_html($isEn ? ($about->description_en ?? $about->description ?? '') : ($about->description ?? '')) !!}
+            </div>
             <ul class="rb-checklist">
                 @foreach($storyPoints as $point)
                     <li><i class="fas fa-check"></i> {{ $point }}</li>
@@ -168,7 +172,9 @@
         <div class="rb-section-head anim anim-up fx-line-draw">
             <span class="rb-label">{{ $isEn ? 'Why Choose Us' : 'ليش تختارونا' }}</span>
             <h2>{{ __('messages.services') }}</h2>
-            <p>{{ $isEn ? ($whyus->description_en ?? '') : ($whyus->description ?? '') }}</p>
+            <div class="rb-cms-content">
+                {!! cms_html($isEn ? ($whyus->description_en ?? '') : ($whyus->description ?? '')) !!}
+            </div>
         </div>
         <div class="rb-svc-pillars anim-group">
             @forelse($featuredServices as $idx => $svc)
@@ -177,7 +183,7 @@
                     <div class="rb-svc-pillar-body">
                         <div class="rb-svc-pillar-num">0{{ $idx + 1 }}</div>
                         <h3>{{ $isEn ? ($svc->title_en ?: $svc->title) : $svc->title }}</h3>
-                        <p>{{ Str::limit($isEn ? ($svc->short_description_en ?: $svc->description) : ($svc->short_description ?: $svc->description), 100) }}</p>
+                        <p>{{ cms_plain($isEn ? ($svc->short_description_en ?: $svc->description) : ($svc->short_description ?: $svc->description), 100) }}</p>
                         <a href="{{ route('services.show', $svc->slug) }}" class="rb-read-more">{{ $isEn ? 'Read More' : 'اقرأ المزيد' }} <i class="fas fa-arrow-{{ $isEn ? 'right' : 'left' }}"></i></a>
                     </div>
                 </div>

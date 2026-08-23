@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=9">
-    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=9">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=11">
     @stack('styles')
     @if($setting->logo ?? false)<link rel="icon" href="{{ asset($setting->logo) }}">@endif
 </head>
@@ -22,7 +22,7 @@
 <div class="tl-scroll-progress"></div>
 <div class="tl-loader">
     @if($setting->logo ?? false)
-        <img src="{{ asset($setting->logo) }}" alt="TreeLine" style="height:56px;filter:brightness(0) invert(1);">
+        <img src="{{ asset($setting->logo) }}" alt="TreeLine" class="tl-loader-logo-img">
     @else
         <span class="tl-loader-logo">TreeLine</span>
     @endif
