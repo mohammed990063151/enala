@@ -1,106 +1,42 @@
+<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    @yield('seo')
+    @hasSection('seo') @else
+        <title>{{ app()->getLocale() == 'en' ? ($setting->name_en ?? 'TreeLine') : ($setting->name ?? 'TreeLine') }}</title>
+    @endif
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=9">
+    @stack('styles')
+    @if($setting->logo ?? false)<link rel="icon" href="{{ asset($setting->logo) }}">@endif
+</head>
+<body class="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }} @yield('body_class')">
 
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<div class="tl-scroll-progress"></div>
+<div class="tl-loader">
+    @if($setting->logo ?? false)
+        <img src="{{ asset($setting->logo) }}" alt="TreeLine" style="height:56px;filter:brightness(0) invert(1);">
+    @else
+        <span class="tl-loader-logo">TreeLine</span>
+    @endif
+    <div class="tl-loader-bar"><span></span></div>
+</div>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+@include('frontend.layouts.topbar')
+@include('frontend.layouts.header')
 
-    <link rel="profile" href="https://gmpg.org/xfn/11">
-    @yield('seo')  
-    {{-- @php
-    $currentRoute = request()->route() ? request()->route()->getName() : 'home';
-    $seo = \App\Models\SeoSetting::where('page', $currentRoute)->first();
-@endphp
-
- @php
-        $pageName = request()->route()->getName() ?? 'default';
-        $seo = \App\Models\SeoSetting::where('page', $pageName)->first();
-    @endphp
-
-    @if($seo)
-        <title>{{ $seo->title }}</title>
-        <meta name="description" content="{{ $seo->description }}">
-        <meta name="keywords" content="{{ $seo->keywords }}">
-        @if($seo->canonical)
-            <link rel="canonical" href="{{ $seo->canonical }}">
-        @endif
-
-        <meta property="og:title" content="{{ $seo->title }}">
-        <meta property="og:description" content="{{ $seo->description }}">
-        <meta property="og:image" content="{{ asset($seo->og_image) }}">
-    @endif --}}
-
-
-
-    {{-- <title> </title>
-    <title>{{ $setting->name ?? '' }}   | شركة تنسيق حدائق وتصميم مسطحات خضراء في السعودية</title>
-
-<meta name="description" content="مضياف شركة سعودية متخصصة في تنسيق الحدائق، تصميم المسطحات الخضراء، شبكات الري، زراعة النجيل، وصيانة الحدائق. نقدم خدمات احترافية للمنازل والفلل والاستراحات بأسعار مناسبة وجودة عالية.">
-<meta name="keywords" content="شركة تنسيق حدائق, تنسيق حدائق الرياض, تصميم حدائق, شبكات الري, نجيل طبيعي, عشب صناعي, صيانة حدائق, شركة حدائق, تنسيق حدائق منازل, تصميم مسطحات خضراء, تنسيق حدائق فلل, مضياف, مضياف تنسيق حدائق">
-<meta name="robots" content="index, follow">
-<meta name="author" content="Mudyaf">
-<meta property="og:title" content="{{ $setting->name ?? '' }}  | شركة تنسيق حدائق وتصميم مسطحات خضراء">
-<meta property="og:description" content="نقدم خدمات تنسيق الحدائق، تصميم المسطحات الخضراء، شبكات الري، النجيل الطبيعي، الجلسات الخارجية، وصيانة الحدائق في السعودية."> --}}
-
-{{-- fb --}}
-<meta property="og:image" content="{{ asset($setting->logo ?? '') }}">
-<meta property="og:url" content="{{ url('/') }}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
-{{-- twitter --}}
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مضياف | شركة تنسيق حدائق وتصميم مسطحات خضراء">
-<meta name="twitter:description" content="حلول متكاملة لتنسيق الحدائق وتصميم المسطحات الخضراء وشبكات الري وصيانة الحدائق.">
-<meta name="twitter:image" content="{{ asset($setting->logo ?? '') }}">
-{{-- Mobile + Language SEO --}}
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Language" content="ar">
-<meta charset="UTF-8">
-
-
-
-
-@include('frontend.layouts.head')
-<link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.7.3/moyasar.css">
-<script src="https://cdn.moyasar.com/mpf/1.7.3/moyasar.js"></script>
-
-{{-- <body class="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }} home wp-singular page-template page-template-elementor_header_footer page page-id-15720 custom-background wp-custom-logo wp-theme-grassroot theme-grassroot has-go-to-top grassroot-plus-1.0.2 grassroot-pro-1.0.0 woocommerce-js tinvwl-theme-style elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-15720" style="font-family: 'Cairo', sans-serif;"> --}}
-
-<body class="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }} home wp-singular page-template page-template-elementor_header_footer page page-id-15720 custom-background wp-custom-logo wp-theme-grassroot theme-grassroot has-go-to-top grassroot-plus-1.0.2 grassroot-pro-1.0.0 woocommerce-js tinvwl-theme-style elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-15720 e--ua-blink e--ua-chrome e--ua-webkit" style="--header-height: 182px;" data-elementor-device-mode="laptop">
-    {{-- <div class="pre-loader loader1" style="display: none;">
-    <div class="loader-inner">
-        <div class="load-container">
-            <div class="wdt-droplet wdt-droplet1"></div>
-            <div class="wdt-droplet wdt-droplet2"></div>
-            <div class="wdt-droplet wdt-droplet3"></div>
-            <div class="wdt-droplet wdt-droplet4"></div>
-            <div class="wdt-droplet wdt-droplet5"></div>
-            <div class="wdt-droplet wdt-droplet6"></div>
-            <div class="wdt-droplet wdt-droplet7"></div>
-            <div class="wdt-droplet wdt-droplet8"></div>
-            <div class="wdt-droplet wdt-droplet9"></div>
-            <div class="wdt-droplet wdt-droplet10"></div>
-        </div>
-    </div>
-</div> --}}
-    {{-- <a class="skip-link screen-reader-text" href="">Skip to content</a> --}}
-
-    <!-- **Wrapper** -->
-    <div class="wrapper" style="font-family: 'Cairo', sans-serif;">
-
-        <!-- ** Inner Wrapper ** -->
-        <div class="inner-wrapper">
-    @include('frontend.layouts.header')
-    @yield('content')
-
-
-
-
-
+<main>@yield('content')</main>
 @include('frontend.layouts.footer')
-@include('frontend.layouts.script')
 
-              </div><!-- **Inner Wrapper - End** -->
-
-    </div><!-- **Wrapper - End** -->
+<button class="tl-back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="{{ asset('js/treeline.js') }}?v=9" defer></script>
+@stack('scripts')
+</body>
+</html>

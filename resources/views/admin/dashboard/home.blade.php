@@ -1,130 +1,90 @@
 @extends('admin.layouts.dashboard.app')
-<style>
-.small-box-icon{
-    font-size: 60px;
-    position:absolute;
-    right:20px;
-    top:20px;
-    opacity:0.2;
-}
-</style>
 
 @section('content')
+<style>
+.small-box-icon { font-size:60px; position:absolute; right:20px; top:20px; opacity:0.2; }
+.quick-link { display:block; padding:14px 18px; background:#fff; border-radius:10px; border:1px solid #e5e9ec; margin-bottom:10px; color:#333; transition:.2s; }
+.quick-link:hover { background:#365140; color:#fff; border-color:#365140; text-decoration:none; }
+.quick-link i { width:24px; margin-left:8px; color:#D9EF82; }
+.quick-link:hover i { color:#fff; }
+</style>
 
 <div class="content-wrapper">
-
     <section class="content-header">
-        <h1>لوحة التحكم الرئيسية</h1>
+        <h1><i class="fa fa-leaf"></i> لوحة تحكم TreeLine</h1>
+        <a href="{{ url('/') }}" target="_blank" class="btn btn-success btn-sm"><i class="fa fa-external-link"></i> عرض الموقع</a>
     </section>
 
     <section class="content">
-
-        {{-- ============= الإحصائيات ============= --}}
         <div class="row">
-
             <div class="col-lg-3 col-xs-6">
                 <div class="small-box bg-aqua">
-                    <div class="inner">
-                        <h3>{{ $messagesCount }}</h3>
-                        <p>الرسائل الواردة</p>
-                    </div>
+                    <div class="inner"><h3>{{ $messagesCount }}</h3><p>الرسائل</p></div>
                     <i class="fa fa-envelope small-box-icon"></i>
+                    <a href="{{ route('dashboard.messages') }}" class="small-box-footer">عرض <i class="fa fa-arrow-circle-left"></i></a>
                 </div>
             </div>
-
-            <div class="col-lg-3 col-xs-6">
-                <div class="small-box bg-green">
-                    <div class="inner">
-                        <h3>{{ $servicesCount }}</h3>
-                        <p>الخدمات</p>
-                    </div>
-                    <i class="fa fa-tree small-box-icon"></i>
-                </div>
-            </div>
-
             <div class="col-lg-3 col-xs-6">
                 <div class="small-box bg-yellow">
-                    <div class="inner">
-                        <h3>{{ $branchesCount }}</h3>
-                        <p>فروع الشركة</p>
-                    </div>
-                    <i class="fa fa-map small-box-icon"></i>
+                    <div class="inner"><h3>{{ $quoteCount }}</h3><p>طلبات عرض سعر</p></div>
+                    <i class="fa fa-file-invoice small-box-icon"></i>
+                    <a href="{{ route('dashboard.messages', ['type' => 'quote']) }}" class="small-box-footer">عرض <i class="fa fa-arrow-circle-left"></i></a>
                 </div>
             </div>
-
+            <div class="col-lg-3 col-xs-6">
+                <div class="small-box bg-green">
+                    <div class="inner"><h3>{{ $servicesCount }}</h3><p>الخدمات</p></div>
+                    <i class="fa fa-seedling small-box-icon"></i>
+                    <a href="{{ route('dashboard.Pag_services.index') }}" class="small-box-footer">إدارة <i class="fa fa-arrow-circle-left"></i></a>
+                </div>
+            </div>
             <div class="col-lg-3 col-xs-6">
                 <div class="small-box bg-red">
-                    <div class="inner">
-                        <h3>{{ $testimonialsCount }}</h3>
-                        <p>آراء العملاء</p>
-                    </div>
-                    <i class="fa fa-star small-box-icon"></i>
+                    <div class="inner"><h3>{{ $projectsCount }}</h3><p>المشاريع</p></div>
+                    <i class="fa fa-images small-box-icon"></i>
+                    <a href="{{ route('dashboard.projects.index') }}" class="small-box-footer">إدارة <i class="fa fa-arrow-circle-left"></i></a>
                 </div>
             </div>
-
         </div>
 
-
-        {{-- ============= الرسم البياني ============= --}}
-        <div class="box">
-            <div class="box-header">
-                <h3 class="box-title">تحليل سريع</h3>
+        <div class="row">
+            <div class="col-md-5">
+                <div class="box box-primary">
+                    <div class="box-header"><h3 class="box-title">إدارة صفحات الموقع</h3></div>
+                    <div class="box-body">
+                        <a href="{{ route('dashboard.sections.edit') }}" class="quick-link"><i class="fa fa-home"></i> بانر الصفحة الرئيسية</a>
+                        <a href="{{ route('dashboard.counters.index') }}" class="quick-link"><i class="fa fa-chart-bar"></i> أرقام الثقة / الإحصائيات</a>
+                        <a href="{{ route('dashboard.about.index') }}" class="quick-link"><i class="fa fa-info-circle"></i> لمحة عن الشركة (الرئيسية)</a>
+                        <a href="{{ route('dashboard.whyus.index') }}" class="quick-link"><i class="fa fa-star"></i> ليش تختارونا</a>
+                        <a href="{{ route('dashboard.company_about.index') }}" class="quick-link"><i class="fa fa-building"></i> صفحة من نحن</a>
+                        <a href="{{ route('dashboard.Pag_services.index') }}" class="quick-link"><i class="fa fa-tree"></i> صفحة الخدمات</a>
+                        <a href="{{ route('dashboard.projects.index') }}" class="quick-link"><i class="fa fa-images"></i> صفحة المشاريع</a>
+                        <a href="{{ route('dashboard.contact.settings') }}" class="quick-link"><i class="fa fa-phone"></i> صفحة التواصل</a>
+                        <a href="{{ route('dashboard.settings.edit') }}" class="quick-link"><i class="fa fa-cogs"></i> إعدادات الشركة والسوشيال</a>
+                    </div>
+                </div>
             </div>
-            <div class="box-body">
-                <canvas id="statsChart" style="height:330px"></canvas>
+            <div class="col-md-7">
+                <div class="box">
+                    <div class="box-header"><h3 class="box-title">آخر الرسائل</h3></div>
+                    <div class="box-body table-responsive">
+                        <table class="table table-bordered">
+                            <tr><th>النوع</th><th>الاسم</th><th>البريد</th><th>التاريخ</th></tr>
+                            @forelse($lastMessages as $msg)
+                                <tr>
+                                    <td>{{ $msg->type === 'quote' ? 'عرض سعر' : 'فردي' }}</td>
+                                    <td>{{ $msg->name }}</td>
+                                    <td>{{ $msg->email }}</td>
+                                    <td>{{ $msg->created_at->format('Y-m-d') }}</td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="4">لا توجد رسائل</td></tr>
+                            @endforelse
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
-
-        {{-- ============= آخر الرسائل ============= --}}
-        <div class="box">
-            <div class="box-header">
-                <h3 class="box-title">آخر الرسائل</h3>
-            </div>
-
-            <div class="box-body">
-                <table class="table table-bordered">
-                    <tr>
-                        <th>الإسم</th>
-                        <th>البريد</th>
-                        <th>الموضوع</th>
-                        <th>التاريخ</th>
-                    </tr>
-                    @foreach($lastMessages as $msg)
-                        <tr>
-                            <td>{{ $msg->name }}</td>
-                            <td>{{ $msg->email }}</td>
-                            <td>{{ $msg->subject }}</td>
-                            <td>{{ $msg->created_at->format('Y-m-d') }}</td>
-                        </tr>
-                    @endforeach
-                </table>
-            </div>
-        </div>
-
     </section>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-    const ctx = document.getElementById('statsChart');
-
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['رسائل', 'خدمات', 'فروع', 'آراء', 'أقسام'],
-            datasets: [{
-                label: 'إحصائيات',
-                data: [{{ $messagesCount }}, {{ $servicesCount }}, {{ $branchesCount }}, {{ $testimonialsCount }}, {{ $sectionsCount }}],
-                borderWidth: 1,
-                backgroundColor: ['#00c0ef','#00a65a','#f39c12','#dd4b39','#605ca8'],
-            }]
-        },
-        options: { scales: { y: { beginAtZero: true } } }
-    });
-</script>
 @endsection
-
-{{-- @section('scripts') --}}
-
-
-
-{{-- @endsection --}}

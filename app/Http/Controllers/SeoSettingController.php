@@ -8,10 +8,9 @@ class SeoSettingController extends Controller
 {
     public function edit($page)
     {
-
         $seo = SeoSetting::firstOrCreate(['page' => $page]);
 
-        return view('dashboard.seo.edit', compact('seo'));
+        return view('admin.seo.edit', compact('seo', 'page'));
     }
 
     public function update(Request $request, $page)

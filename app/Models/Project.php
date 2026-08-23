@@ -10,14 +10,19 @@ class Project extends Model
     //     'title','slug','location','completion_date','image','description','short_description'
     // ];
     protected $fillable = [
-    'title','title_en',
-    'slug',
-    'location','location_en',
-    'completion_date',
-    'image',
-    'description','description_en',
-    'short_description','short_description_en',
-];
+        'title', 'title_en',
+        'slug',
+        'location', 'location_en',
+        'category', 'city', 'service_type', 'client_name', 'area',
+        'completion_date',
+        'image',
+        'description', 'description_en',
+        'short_description', 'short_description_en',
+    ];
+
+    protected $casts = [
+        'completion_date' => 'date',
+    ];
 
 
     protected static function booted(){

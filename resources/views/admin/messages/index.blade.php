@@ -1,131 +1,79 @@
 @extends('admin.layouts.dashboard.app')
 
 @section('content')
-
 <style>
-    .msg-wrapper {
-        /* background:#f7f9fa; */
-        padding:25px;
-        border-radius:12px;
-        box-shadow:0 4px 20px rgba(0,0,0,0.08);
-        transition:.3s;
-        margin-bottom:25px;
-    }
-
-    .msg-wrapper:hover {
-        box-shadow:0 6px 25px rgba(0,0,0,0.12);
-    }
-
-    .table th {
-        background:#eef3ea;
-        color:#294330;
-        font-weight:700;
-        text-align:center;
-    }
-
-    .table td {
-        vertical-align:middle;
-    }
-
-    .btn-sm {
-        padding:5px 8px;
-        border-radius:6px;
-    }
-
-    .status-pill {
-        background:#D9EF82;
-        color:#294330;
-        padding:4px 10px;
-        border-radius:50px;
-        font-size:12px;
-        font-weight:600;
-        box-shadow:0 0 6px rgba(0,0,0,0.1);
-    }
-
-    .pagination {
-        justify-content:center;
-        margin-top:15px;
-    }
-
+    .msg-wrapper { padding:25px; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.08); margin-bottom:25px; }
+    .table th { background:#eef3ea; color:#294330; font-weight:700; text-align:center; }
+    .badge-individual { background:#365140; color:#fff; padding:4px 10px; border-radius:20px; font-size:11px; }
+    .badge-quote { background:#D9EF82; color:#294330; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+    .filter-bar a { padding:8px 16px; border-radius:20px; border:1px solid #ddd; color:#333; }
+    .filter-bar a.active { background:#365140; color:#fff; border-color:#365140; }
 </style>
 
 <div class="content-wrapper">
-
-    {{-- PAGE TITLE --}}
     <section class="content-header">
-        <h1><i class="fa fa-envelope"></i> الرسائل الواردة من نموذج التواصل</h1>
+        <h1><i class="fa fa-envelope"></i> الرسائل الواردة</h1>
     </section>
 
-    <section class="box.box-primary content">
-
-        {{-- SUCCESS --}}
+    <section class="content">
         @if(session('success'))
-            <div class="alert alert-success">
-                <i class="fa fa-check-circle"></i> {{ session('success') }}
-            </div>
+            <div class="alert alert-success"><i class="fa fa-check-circle"></i> {{ session('success') }}</div>
         @endif
 
-        {{-- WRAPPER --}}
         <div class="msg-wrapper">
+            <div class="filter-bar">
+                <a href="{{ route('dashboard.messages', ['type' => 'all']) }}" class="{{ !request('type') || request('type') === 'all' ? 'active' : '' }}">الكل</a>
+                <a href="{{ route('dashboard.messages', ['type' => 'individual']) }}" class="{{ request('type') === 'individual' ? 'active' : '' }}">تواصل فردي</a>
+                <a href="{{ route('dashboard.messages', ['type' => 'quote']) }}" class="{{ request('type') === 'quote' ? 'active' : '' }}">طلبات عرض سعر</a>
+            </div>
 
-            {{-- TABLE --}}
-            <table class="table table-bordered table-hover text-center branch-table">
+            <table class="table table-bordered table-hover text-center">
                 <thead>
                     <tr>
-                        <th><i class="fa fa-user"></i> الاسم</th>
-                        <th><i class="fa fa-envelope"></i> البريد</th>
-                        <th><i class="fa fa-phone"></i> الهاتف</th>
-                        <th><i class="fa fa-clock-o"></i> التاريخ</th>
-                        <th><i class="fa fa-eye"></i> مشاهدة</th>
-                        <th><i class="fa fa-trash"></i> حذف</th>
+                        <th>النوع</th>
+                        <th>الاسم</th>
+                        <th>الجهة</th>
+                        <th>البريد</th>
+                        <th>الهاتف</th>
+                        <th>التاريخ</th>
+                        <th>عرض</th>
+                        <th>حذف</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     @forelse($msgs as $msg)
-                    <tr>
-                        <td>{{ $msg->name }}</td>
-                        <td>{{ $msg->email }}</td>
-                        <td>{{ $msg->phone ?? '-' }}</td>
-                        <td>{{ $msg->created_at->format('Y-m-d') }}</td>
-
-                        {{-- VIEW --}}
+                    <tr class="{{ !$msg->is_seen ? 'info' : '' }}">
                         <td>
-                            <a href="{{ route('dashboard.messages.show',$msg) }}"
-                               class="btn btn-info btn-sm">
-                               <i class="fa fa-eye"></i>
-                            </a>
+                            @if($msg->type === 'quote')
+                                <span class="badge-quote">عرض سعر</span>
+                            @else
+                                <span class="badge-individual">فردي</span>
+                            @endif
                         </td>
-
-                        {{-- DELETE --}}
+                        <td>{{ $msg->name }}</td>
+                        <td>{{ $msg->company_name ?? '—' }}</td>
+                        <td>{{ $msg->email }}</td>
+                        <td>{{ $msg->phone ?? '—' }}</td>
+                        <td>{{ $msg->created_at->format('Y-m-d H:i') }}</td>
                         <td>
-                            <form action="{{ route('dashboard.messages.delete',$msg) }}" method="POST">
+                            <a href="{{ route('dashboard.messages.show', $msg) }}" class="btn btn-info btn-sm"><i class="fa fa-eye"></i></a>
+                        </td>
+                        <td>
+                            <form action="{{ route('dashboard.messages.delete', $msg) }}" method="POST">
                                 @csrf @method('DELETE')
-                                <button class="btn btn-danger btn-sm"
-                                onclick="return confirm('هل تريد حذف هذه الرسالة؟');">
-                                    <i class="fa fa-trash"></i>
-                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="return confirm('حذف هذه الرسالة؟');"><i class="fa fa-trash"></i></button>
                             </form>
                         </td>
                     </tr>
-
                     @empty
-                    <tr>
-                        <td colspan="6">🚫 لا توجد رسائل حالياً</td>
-                    </tr>
+                    <tr><td colspan="8">لا توجد رسائل</td></tr>
                     @endforelse
-
                 </tbody>
             </table>
 
-            {{-- PAGINATION --}}
-            <div class="mt-4">
-                {{ $msgs->links() }}
-            </div>
-
+            {{ $msgs->links() }}
         </div>
-
     </section>
-
 </div>
 @endsection

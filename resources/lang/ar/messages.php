@@ -70,6 +70,15 @@ return [
      'Contact_our_team_for_a_free_consultation_on_your_next_project'=>'تواصل مع فريقنا للحصول على استشارة مجانية لمشروعك القادم',
      'Project_Features'=>'مميزات المشروع ',
      'Features_of_our_service'=>'مميزات خدمتنا',
-
+     'explore_services' => 'استكشف خدماتنا',
+     'request_quote' => 'اطلب عرض سعر لمشروعك',
+     'view_all_services' => 'عرض جميع الخدمات',
+     'learn_more' => 'تعرف علينا أكثر',
+     'why_choose_us' => 'ليش تختارونا',
+     'trust_badge' => 'دليل الثقة',
+     'partners' => 'شركاؤنا',
+     'free_consultation' => 'احصل على استشارة مجانية',
+     'footer_desc' => 'TreeLine — شركة سعودية متخصصة بتصميم وتنفيذ وصيانة المساحات الخضراء.',
+     'all_rights' => 'جميع الحقوق محفوظة',
 
 ];

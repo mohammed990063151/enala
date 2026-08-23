@@ -37,6 +37,11 @@ class ProjectController extends Controller
             'description_en'       => 'nullable|string',
             'location_en'          => 'nullable|string|max:255',
             'completion_date'   => 'nullable|date',
+            'category'          => 'nullable|in:residential,hotel,government',
+            'city'              => 'nullable|string|max:255',
+            'service_type'      => 'nullable|string|max:255',
+            'client_name'       => 'nullable|string|max:255',
+            'area'              => 'nullable|string|max:255',
             'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
 
@@ -112,6 +117,11 @@ class ProjectController extends Controller
             'description_en'       => 'nullable|string',
             'location_en'          => 'nullable|string|max:255',
             'completion_date'   => 'nullable|date',
+            'category'          => 'nullable|in:residential,hotel,government',
+            'city'              => 'nullable|string|max:255',
+            'service_type'      => 'nullable|string|max:255',
+            'client_name'       => 'nullable|string|max:255',
+            'area'              => 'nullable|string|max:255',
             'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'gallery.*'          => 'nullable|image|mimes:jpg,jpeg,png,webp',
         ]);

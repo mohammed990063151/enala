@@ -175,6 +175,8 @@ document.addEventListener('DOMContentLoaded', function() {
     <input type="date" name="completion_date" class="form-control">
   </div>
 
+  @include('admin.projects._filters', ['project' => new \App\Models\Project()])
+
   <div class="mb-3">
     <label class="form-label fw-bold">الصورة الرئيسية</label>
     <input type="file" name="image" class="form-control" onchange="previewImage(event)">

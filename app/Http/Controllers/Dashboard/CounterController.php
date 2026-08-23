@@ -31,7 +31,7 @@ class CounterController extends Controller
             'count4' => 'required|numeric',
         ]);
 
-        $counter = Counter::first();
+        $counter = Counter::firstOrCreate([]);
         $counter->update($data);
 
         return back()->with('success','✅ تم تحديث الإحصائيات بنجاح');

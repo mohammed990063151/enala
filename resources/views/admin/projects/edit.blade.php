@@ -134,8 +134,11 @@
     {{-- تاريخ الإنجاز --}}
     <div class="mb-3 col-md-6">
         <label class="form-label">تاريخ الإنجاز</label>
-        <input type="date" name="completion_date" class="form-control" value="{{ $project->completion_date }}">
+        <input type="date" name="completion_date" class="form-control" value="{{ $project->completion_date?->format('Y-m-d') }}">
     </div>
+
+    @include('admin.projects._filters', ['project' => $project])
+
 </br /></br /></br />
     {{-- الصورة الرئيسية --}}
     <div class="mb-4">
