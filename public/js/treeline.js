@@ -316,12 +316,12 @@
             slide.insertBefore(inner, slide.firstChild);
         });
 
-        if (!heroSlider.querySelector('.fx-scroll-hint')) {
-            var hint = document.createElement('div');
-            hint.className = 'fx-scroll-hint';
-            hint.textContent = document.documentElement.lang === 'ar' ? 'مرّر' : 'Scroll';
-            heroSlider.appendChild(hint);
-        }
+        // if (!heroSlider.querySelector('.fx-scroll-hint')) {
+        //     var hint = document.createElement('div');
+        //     hint.className = 'fx-scroll-hint';
+        //     hint.textContent = document.documentElement.lang === 'ar' ? 'مرّر' : 'Scroll';
+        //     heroSlider.appendChild(hint);
+        // }
 
         var slides = heroSlider.querySelectorAll('.rb-slide');
         var dots = heroSlider.querySelectorAll('.rb-slider-dots button');

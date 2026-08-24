@@ -272,7 +272,7 @@
 <section class="rb-clients">
     <div class="container">
         <div class="rb-section-head anim anim-up" style="margin-bottom:40px;">
-            <span class="rb-label" style="color:var(--rb-gold);">{{ $isEn ? 'Partners' : 'عملاؤنا' }}</span>
+            <span class="rb-label" style="color:var(--rb-lime);">{{ $isEn ? 'Partners' : 'عملاؤنا' }}</span>
             <h2 style="color:#fff;">{{ $isEn ? 'Our Clients' : 'شركاء النجاح' }}</h2>
         </div>
         <div class="rb-clients-grid anim-group">

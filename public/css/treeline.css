@@ -1,20 +1,21 @@
 /* TreeLine — Modern Frontend */
 :root {
-    --tl-green: #365140;
-    --tl-green-dark: #2a3f32;
-    --tl-green-light: #4a6b54;
-    --tl-lime: #D9EF82;
-    --tl-lime-dark: #c5db6e;
-    --tl-cream: #faf9f6;
+    --tl-green: #004B18;
+    --tl-green-dark: #003310;
+    --tl-green-light: #0a6b28;
+    --tl-lime: #97C922;
+    --tl-lime-dark: #7fb01a;
+    --tl-lime-soft: #D9EFA4;
+    --tl-cream: #F7FBEA;
     --tl-white: #ffffff;
-    --tl-ink: #1a1a1a;
-    --tl-muted: #6b7280;
-    --tl-border: #e5e7eb;
+    --tl-ink: #004B18;
+    --tl-muted: #4a6b52;
+    --tl-border: #D9EFA4;
     --tl-radius: 16px;
     --tl-radius-lg: 24px;
-    --tl-shadow: 0 4px 24px rgba(54, 81, 64, 0.08);
-    --tl-shadow-lg: 0 12px 48px rgba(54, 81, 64, 0.14);
-    --tl-header-h: 88px;
+    --tl-shadow: 0 4px 24px rgba(0, 75, 24, 0.08);
+    --tl-shadow-lg: 0 12px 48px rgba(0, 75, 24, 0.14);
+    --tl-header-h: 96px;
     --tl-font: 'Cairo', system-ui, sans-serif;
     --tl-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -23,8 +24,10 @@
 
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: scroll; /* شريط تمرير واحد فقط على html */
     max-width: 100%;
+    height: auto;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -33,13 +36,15 @@ body {
     color: var(--tl-ink);
     background: var(--tl-white);
     line-height: 1.7;
-    overflow-x: hidden;
+    overflow: visible;
     max-width: 100%;
+    min-height: 100%;
+    height: auto;
     position: relative;
 }
 
 main {
-    overflow-x: hidden;
+    overflow: visible;
     max-width: 100%;
 }
 
@@ -795,9 +800,9 @@ ul { list-style: none; }
     gap: 8px;
     margin-bottom: 10px;
 }
-.tl-captcha-group label i { color: var(--tl-green, #1a4332); }
+.tl-captcha-group label i { color: var(--tl-green, #004B18); }
 .tl-captcha-q {
-    color: var(--tl-green, #1a4332);
+    color: var(--tl-green, #004B18);
     font-size: 1.05rem;
     letter-spacing: 0.02em;
 }

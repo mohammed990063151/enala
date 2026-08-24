@@ -201,11 +201,46 @@ class ProjectController extends Controller
         return back()->with('success', 'تم إضافة الصور');
     }
 
-    public function destroyImage(Project $project, ProjectImage $image)
+    public function destroyImage(Request $request, Project $project, $image)
     {
-        Storage::disk('public')->delete($image->image);
-        $image->delete();
+        $imageModel = ProjectImage::where('project_id', $project->id)->where('id', $image)->first();
+
+        if (! $imageModel) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'الصورة غير موجودة أو تم حذفها مسبقاً',
+                    'already_deleted' => true,
+                ]);
+            }
+
+            return back()->with('success', 'الصورة غير موجودة أو تم حذفها مسبقاً');
+        }
+
+        $this->deleteProjectImageFile($imageModel->image);
+        $imageModel->delete();
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'تم حذف الصورة بنجاح']);
+        }
+
         return back()->with('success', 'تم حذف الصورة');
+    }
+
+    protected function deleteProjectImageFile(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        if (Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
+
+        $public = public_path(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $path));
+        if (is_file($public)) {
+            @unlink($public);
+        }
     }
 
     // ميزات (إضافة/حذف سريع)
@@ -241,27 +276,6 @@ class ProjectController extends Controller
         return response()->json(['success' => true, 'message' => '✅ تم حذف الميزة بنجاح']);
     }
 
-    public function ajaxDestroyImage(Project $project, ProjectImage $image)
-    {
-        try {
-            // تأكيد أن الصورة تتبع نفس المشروع
-            if ($image->project_id !== $project->id) {
-                return response()->json(['success' => false, 'message' => '❌ الصورة لا تتبع هذا المشروع.'], 403);
-            }
-
-            // حذف الصورة من المجلد
-            if ($image->image && file_exists(public_path($image->image))) {
-                @unlink(public_path($image->image));
-            }
-
-            // حذف السجل من قاعدة البيانات
-            $image->delete();
-
-            return response()->json(['success' => true, 'message' => '✅ تم حذف الصورة بنجاح']);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => '⚠️ خطأ أثناء الحذف: ' . $e->getMessage()]);
-        }
-    }
 
     public function updateFeature(Request $request, ProjectFeature $feature)
     {

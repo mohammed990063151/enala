@@ -594,25 +594,30 @@ function previewMultiple(event) {
 
 
 function deleteImage(projectId, imageId, btn) {
-    if(confirm('هل تريد حذف هذه الصورة نهائيًا؟')){
-        fetch(`{{ url('dashboard/projects') }}/${projectId}/images/${imageId}`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json'
-            }
-        })
-        .then(r => r.json())
-        .then(d => {
-            if(d.success){
-                btn.closest('.img-wrapper').remove();
-                alert(d.message || '✅ تم حذف الصورة بنجاح');
-            } else {
-                alert(d.message || '❌ فشل الحذف');
-            }
-        })
-        .catch(() => alert('⚠️ فشل الاتصال بالسيرفر'));
-    }
+    if (!confirm('هل تريد حذف هذه الصورة نهائيًا؟')) return;
+
+    fetch(`{{ url('dashboard/projects') }}/${projectId}/images/${imageId}`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(async (r) => {
+        let d = {};
+        try { d = await r.json(); } catch (e) { d = {}; }
+
+        // حتى لو السجل غير موجود — أزل العنصر من الواجهة
+        if (r.ok || r.status === 404 || d.success || d.already_deleted) {
+            const wrap = btn.closest('.img-wrapper');
+            if (wrap) wrap.remove();
+            return;
+        }
+
+        alert(d.message || '❌ فشل الحذف');
+    })
+    .catch(() => alert('⚠️ فشل الاتصال بالسيرفر'));
 }
 
 

@@ -10,8 +10,9 @@
     <div class="container">
         <div class="tl-footer-grid">
             <div class="tl-footer-brand">
-                @if($setting->logo ?? false)
-                    <img src="{{ asset($setting->logo) }}" alt="{{ $siteName }}" class="tl-footer-logo">
+                @php $logoSrc = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
+                @if($logoSrc)
+                    <img src="{{ asset($logoSrc) }}" alt="{{ $siteName }}" class="tl-footer-logo">
                 @else
                     <span class="tl-logo-text" style="color:var(--tl-lime);font-size:1.5rem;font-weight:800;">TreeLine</span>
                 @endif

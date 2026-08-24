@@ -29,7 +29,7 @@
     position: fixed;
     width: 10px;
     height: 10px;
-    background: var(--rb-gold, #c8a951);
+    background: var(--rb-gold, #97C922);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99999;
@@ -57,12 +57,12 @@ body.fx-cursor-ready .fx-cursor-ring { opacity: 1; }
 body.fx-cursor-hover .fx-cursor {
     width: 18px;
     height: 18px;
-    background: var(--rb-primary, #1a4332);
+    background: var(--rb-primary, #004B18);
 }
 body.fx-cursor-hover .fx-cursor-ring {
     width: 56px;
     height: 56px;
-    border-color: var(--rb-gold, #c8a951);
+    border-color: var(--rb-gold, #97C922);
 }
 
 /* ── Scroll reveal variants ── */

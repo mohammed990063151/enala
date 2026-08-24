@@ -7,8 +7,9 @@
 <header class="tl-header">
     <div class="container tl-header-inner">
         <a href="{{ route('frontend.home') }}" class="tl-logo">
-            @if($setting->logo ?? false)
-                <img src="{{ asset($setting->logo) }}" alt="{{ $siteName }}">
+            @php $logoSrc = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
+            @if($logoSrc)
+                <img src="{{ asset($logoSrc) }}" alt="{{ $siteName }}">
             @else
                 <span class="tl-logo-text">TreeLine</span>
             @endif

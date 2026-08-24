@@ -4,56 +4,41 @@
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-    --rb-primary: #1a4332;
-    --rb-primary-light: #2d6b4f;
-    --rb-dark: #0c2118;
-    --rb-gold: #c8a951;
-    --rb-gold-light: #e8d5a3;
-    --rb-cream: #f7f5f0;
+    /* TreeLine brand palette only */
+    --rb-primary: #004B18;
+    --rb-primary-light: #0a6b28;
+    --rb-dark: #003310;
+    --rb-lime: #97C922;
+    --rb-lime-soft: #D9EFA4;
+    --rb-cream: #F7FBEA;
+    /* aliases: replace former gold accents */
+    --rb-gold: var(--rb-lime);
+    --rb-gold-light: var(--rb-lime-soft);
     --rb-white: #ffffff;
-    --rb-text: #2c2c2c;
-    --rb-muted: #6b7280;
+    --rb-text: #004B18;
+    --rb-muted: #4a6b52;
     --rb-display: 'Playfair Display', 'Cairo', serif;
     --rb-body: 'Cairo', system-ui, sans-serif;
     --tl-green: var(--rb-primary);
     --tl-green-dark: var(--rb-dark);
     --tl-green-light: var(--rb-primary-light);
-    --tl-lime: var(--rb-gold-light);
-    --tl-lime-dark: var(--rb-gold);
+    --tl-lime: var(--rb-lime);
+    --tl-lime-dark: #7fb01a;
     --tl-cream: var(--rb-cream);
-    --tl-header-h: 88px;
-    --rb-topbar-h: 40px;
+    --tl-header-h: 96px;
+    --rb-topbar-h: 0px;
 }
 
-body { font-family: var(--rb-body); color: var(--rb-text); }
+body { font-family: var(--rb-body); color: var(--rb-text); background: var(--rb-cream); }
 
-/* ── TOPBAR ── */
-.rb-topbar {
-    background: var(--rb-dark);
-    color: rgba(255,255,255,0.85);
-    font-size: 0.82rem;
-    height: var(--rb-topbar-h);
-    display: flex;
-    align-items: center;
-    position: relative;
-    z-index: 1001;
-}
-.rb-topbar-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-.rb-topbar-contact, .rb-topbar-social { display: flex; gap: 20px; align-items: center; }
-.rb-topbar a { color: rgba(255,255,255,0.85); transition: color 0.2s; }
-.rb-topbar a:hover { color: var(--rb-gold); }
-.rb-topbar-social a { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.08); font-size: 0.75rem; }
+/* ── TOPBAR (removed) ── */
+.rb-topbar { display: none !important; height: 0 !important; }
 
 /* ── HEADER (Rabiah style) ── */
 .tl-header {
     background: transparent;
     border: none;
-    top: var(--rb-topbar-h);
+    top: 0;
 }
 .tl-header.scrolled {
     background: rgba(255,255,255,0.98);
@@ -90,15 +75,16 @@ body { font-family: var(--rb-body); color: var(--rb-text); }
 
 .rb-header-cta {
     padding: 10px 22px !important;
-    background: var(--rb-gold) !important;
+    background: var(--rb-lime) !important;
     color: var(--rb-dark) !important;
+    border: none !important;
     border-radius: 0 !important;
     font-weight: 800 !important;
     font-size: 0.78rem !important;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
-.rb-header-cta:hover { background: var(--rb-gold-light) !important; }
+.rb-header-cta:hover { background: var(--rb-lime-soft) !important; color: var(--rb-dark) !important; }
 
 /* ── HERO SLIDER ── */
 .rb-hero-slider {
@@ -172,8 +158,8 @@ body { font-family: var(--rb-body); color: var(--rb-text); }
     transition: all 0.35s ease;
     font-family: var(--rb-body);
 }
-.rb-btn-gold { background: var(--rb-gold); color: var(--rb-dark); border-color: var(--rb-gold); }
-.rb-btn-gold:hover { background: var(--rb-gold-light); transform: translateY(-2px); }
+.rb-btn-gold { background: var(--rb-lime); color: var(--rb-dark); border-color: var(--rb-lime); }
+.rb-btn-gold:hover { background: var(--rb-lime-soft); color: var(--rb-dark); transform: translateY(-2px); }
 .rb-btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.7); }
 .rb-btn-outline:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
 .rb-btn-dark { background: var(--rb-primary); color: #fff; border-color: var(--rb-primary); }
@@ -610,7 +596,7 @@ body.ltr .rb-marquee-track { animation-direction: reverse; }
 .rb-project-tag {
     display: inline-block;
     padding: 4px 12px;
-    background: var(--rb-gold);
+    background: var(--rb-lime);
     color: var(--rb-dark);
     font-size: 0.7rem;
     font-weight: 800;

@@ -11,25 +11,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=14">
-    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=14">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=12">
+    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=17">
+    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=17">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=13">
     @stack('styles')
-    @if($setting->logo ?? false)<link rel="icon" href="{{ asset($setting->logo) }}">@endif
+    @php $siteLogo = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
+    @if($siteLogo)<link rel="icon" href="{{ asset($siteLogo) }}">@endif
 </head>
 <body class="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }} @yield('body_class')">
 
 <div class="tl-scroll-progress"></div>
 <div class="tl-loader">
-    @if($setting->logo ?? false)
-        <img src="{{ asset($setting->logo) }}" alt="TreeLine" class="tl-loader-logo-img">
+    @if($siteLogo)
+        <img src="{{ asset($siteLogo) }}" alt="TreeLine" class="tl-loader-logo-img">
     @else
         <span class="tl-loader-logo">TreeLine</span>
     @endif
     <div class="tl-loader-bar"><span></span></div>
 </div>
 
-@include('frontend.layouts.topbar')
 @include('frontend.layouts.header')
 
 <main>@yield('content')</main>
