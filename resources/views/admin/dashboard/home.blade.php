@@ -48,13 +48,46 @@
         </div>
 
         <div class="row">
+            <div class="col-lg-3 col-xs-6">
+                <div class="small-box bg-purple">
+                    <div class="inner"><h3>{{ $faqsCount }}</h3><p>الأسئلة الشائعة</p></div>
+                    <i class="fa fa-question-circle small-box-icon"></i>
+                    <a href="{{ route('dashboard.faqs.index') }}" class="small-box-footer">إدارة <i class="fa fa-arrow-circle-left"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-xs-6">
+                <div class="small-box bg-teal">
+                    <div class="inner"><h3>{{ $partnersCount }}</h3><p>شركاء النجاح</p></div>
+                    <i class="fa fa-handshake-o small-box-icon"></i>
+                    <a href="{{ route('dashboard.partners.index') }}" class="small-box-footer">إدارة <i class="fa fa-arrow-circle-left"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-xs-6">
+                <div class="small-box bg-maroon">
+                    <div class="inner"><h3>{{ $heroMediaCount }}</h3><p>وسائط البانر</p></div>
+                    <i class="fa fa-film small-box-icon"></i>
+                    <a href="{{ route('dashboard.sections.edit') }}" class="small-box-footer">إدارة <i class="fa fa-arrow-circle-left"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-xs-6">
+                <div class="small-box bg-navy">
+                    <div class="inner"><h3>{{ $galleryCount }}</h3><p>معرض الصور</p></div>
+                    <i class="fa fa-th small-box-icon"></i>
+                    <a href="{{ route('dashboard.gallery.index') }}" class="small-box-footer">إدارة <i class="fa fa-arrow-circle-left"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
             <div class="col-md-5">
                 <div class="box box-primary">
                     <div class="box-header"><h3 class="box-title">إدارة صفحات الموقع</h3></div>
                     <div class="box-body">
-                        <a href="{{ route('dashboard.sections.edit') }}" class="quick-link"><i class="fa fa-home"></i> بانر الصفحة الرئيسية</a>
+                        <a href="{{ route('dashboard.sections.edit') }}" class="quick-link"><i class="fa fa-home"></i> بانر Hero (صور/فيديو)</a>
+                        <a href="{{ route('dashboard.faqs.index') }}" class="quick-link"><i class="fa fa-question-circle"></i> الأسئلة الشائعة (FAQ)</a>
+                        <a href="{{ route('dashboard.partners.index') }}" class="quick-link"><i class="fa fa-handshake-o"></i> شركاء النجاح</a>
+                        <a href="{{ route('dashboard.gallery.index') }}" class="quick-link"><i class="fa fa-th"></i> معرض الصور</a>
                         <a href="{{ route('dashboard.counters.index') }}" class="quick-link"><i class="fa fa-chart-bar"></i> أرقام الثقة / الإحصائيات</a>
-                        <a href="{{ route('dashboard.about.index') }}" class="quick-link"><i class="fa fa-info-circle"></i> لمحة عن الشركة (الرئيسية)</a>
                         <a href="{{ route('dashboard.whyus.index') }}" class="quick-link"><i class="fa fa-star"></i> ليش تختارونا</a>
                         <a href="{{ route('dashboard.company_about.index') }}" class="quick-link"><i class="fa fa-building"></i> صفحة من نحن</a>
                         <a href="{{ route('dashboard.Pag_services.index') }}" class="quick-link"><i class="fa fa-tree"></i> صفحة الخدمات</a>

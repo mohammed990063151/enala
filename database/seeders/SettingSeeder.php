@@ -8,17 +8,22 @@ class SettingSeeder extends Seeder
 {
     public function run(): void
     {
-        Setting::create([
-            'name'      => 'شركة   المضياف المستقبلية المحدودة',
-            'logo'      => 'dashboard_files/img/logos/logo.png', // صورة افتراضية لازم تضعها
-            'email'     => 'info@future-tech.com',
-            'phone'     => '+966500000000',
-            'address'   => 'الخرطوم  - جمهورية السودان',
-            'facebook'  => 'https://facebook.com/futuretech',
-            'twitter'   => 'https://twitter.com/futuretech',
-            'instagram' => 'https://instagram.com/futuretech',
-            'linkedin'  => 'https://linkedin.com/company/futuretech',
-        ]);
+        Setting::updateOrCreate(
+            ['id' => 1],
+            [
+                'name' => 'TreeLine',
+                'name_en' => 'TreeLine',
+                'logo' => 'dashboard_files/img/logos/logo.png',
+                'email' => 'info@treeline.sa',
+                'phone' => '+966500000000',
+                'address' => 'الرياض - المملكة العربية السعودية',
+                'address_en' => 'Riyadh - Saudi Arabia',
+                'facebook' => 'https://facebook.com/treeline',
+                'twitter' => 'https://twitter.com/treeline',
+                'instagram' => 'https://instagram.com/treeline',
+                'linkedin' => 'https://linkedin.com/company/treeline',
+            ]
+        );
     }
 }
 

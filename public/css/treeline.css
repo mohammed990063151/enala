@@ -770,6 +770,44 @@ ul { list-style: none; }
     font-weight: 600;
 }
 
+/* Anti-bot honeypot — must stay invisible */
+.tl-hp {
+    position: absolute !important;
+    left: -9999px !important;
+    top: auto !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.tl-captcha-group {
+    background: rgba(26, 67, 50, 0.06);
+    border: 1px solid rgba(26, 67, 50, 0.15);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+.tl-captcha-group label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.tl-captcha-group label i { color: var(--tl-green, #1a4332); }
+.tl-captcha-q {
+    color: var(--tl-green, #1a4332);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+}
+.tl-captcha-input {
+    max-width: 180px;
+    font-weight: 700;
+    font-size: 1.1rem !important;
+    text-align: center;
+}
+
 .tl-form-group {
     margin-bottom: 20px;
 }

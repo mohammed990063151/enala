@@ -9,16 +9,26 @@ class CompanyAboutSeeder extends Seeder
 {
     public function run(): void
     {
-        CompanyAbout::create([
-            'title'    => 'شركة مضياف الزراعية',
-            'subtitle' => 'حلول زراعية متكاملة وفق أعلى المعايير',
-            'intro'    => 'شركة مضياف هي شركة سعودية متخصصة في الخدمات الزراعية والبيئية، تقدم حلول المشاتل وتنسيق الحدائق ومكافحة الآفات وتشغيل المضخات والغطاسات، بما يواكب تطلعات رؤية المملكة 2030.',
-            'point1'   => 'خبرة هندسية متخصصة',
-            'point2'   => 'منتجات عالية الجودة',
-            'point3'   => 'خدمة عملاء على مدار الساعة',
-            'point4'   => 'توصيل سريع ودعم فني',
-            'header_image' => 'dashboard_files/img/saudi/02-about-neom-palms.jpg',
-        ]);
+        CompanyAbout::updateOrCreate(
+            ['id' => 1],
+            [
+                'title' => 'TreeLine',
+                'title_en' => 'TreeLine',
+                'subtitle' => 'نحتضن الطبيعة',
+                'subtitle_en' => 'Nurturing The Nature',
+                'intro' => 'TreeLine شركة سعودية متخصصة في تصميم وتنفيذ وصيانة المناظر الطبيعية — نعيد الطابع الطبيعي والجمال إلى بيئات عملائنا.',
+                'intro_en' => 'TreeLine is a Saudi company specializing in landscape design, implementation and maintenance — restoring nature and beauty to our clients\' environments.',
+                'point1' => 'رؤية واضحة',
+                'point1_en' => 'Clear Vision',
+                'point2' => 'رسالة مستدامة',
+                'point2_en' => 'Sustainable Mission',
+                'point3' => 'قيم أصيلة',
+                'point3_en' => 'Authentic Values',
+                'point4' => 'نهج متكامل',
+                'point4_en' => 'Integrated Approach',
+                'header_image' => 'dashboard_files/img/saudi/02-about-neom-palms.jpg',
+            ]
+        );
     }
 }
 

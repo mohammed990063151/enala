@@ -35,7 +35,10 @@ Route::middleware([SetLocale::class])->group(function () {
 
     Route::get('/about-us', function () {
         $about = \App\Models\CompanyAbout::first();
-        return view('frontend.about-us', compact('about'));
+        $whyus = \App\Models\WhyUs::first();
+        $story = \App\Models\About::first();
+        $counter = \App\Models\Counter::first();
+        return view('frontend.about-us', compact('about', 'whyus', 'story', 'counter'));
     })->name('frontend.about-us');
 
     Route::get('/services', function () {
@@ -53,7 +56,9 @@ Route::middleware([SetLocale::class])->group(function () {
     Route::get('/projects/{slug}', [FrontProjectController::class, 'show'])->name('testimonials');
 
     Route::get('/contact', [PagContactController::class, 'index'])->name('pag.contact');
-    Route::post('/contact-send', [PagContactController::class, 'send'])->name('contact.send');
+    Route::post('/contact-send', [PagContactController::class, 'send'])
+        ->middleware('throttle:8,1')
+        ->name('contact.send');
 
     // Legacy redirects
     Route::redirect('/pag_service', '/services');
@@ -81,6 +86,7 @@ Route::middleware(['auth', 'web'])->prefix('dashboard')->name('dashboard.')->gro
 
     Route::get('section/edit', [App\Http\Controllers\Dashboard\SectionController::class, 'edit'])->name('sections.edit');
     Route::put('section/update', [App\Http\Controllers\Dashboard\SectionController::class, 'update'])->name('sections.update');
+    Route::get('section/media/{id}/delete', [App\Http\Controllers\Dashboard\SectionController::class, 'deleteMedia'])->name('sections.media.delete');
 
     Route::get('/about', [AboutController::class, 'index'])->name('about.index');
     Route::put('/about/update', [AboutController::class, 'update'])->name('about.update');
@@ -93,6 +99,9 @@ Route::middleware(['auth', 'web'])->prefix('dashboard')->name('dashboard.')->gro
     Route::post('/gallery/store', [GalleryController::class, 'store'])->name('gallery.store');
     Route::delete('/gallery/delete/{id}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
     Route::put('gallery/{id}/edit', [GalleryController::class, 'editItem'])->name('gallery.editItem');
+
+    Route::resource('faqs', App\Http\Controllers\Dashboard\FaqController::class)->except(['create', 'show', 'edit']);
+    Route::resource('partners', App\Http\Controllers\Dashboard\PartnerController::class)->except(['create', 'show', 'edit']);
 
     Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
     Route::put('/services/update', [ServiceController::class, 'update'])->name('services.update');

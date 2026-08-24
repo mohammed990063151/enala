@@ -328,11 +328,20 @@
         var current = 0, timer;
 
         function goTo(idx) {
-            slides[current].classList.remove('active');
+            var prev = slides[current];
+            prev.classList.remove('active');
+            var prevVideo = prev.querySelector('video');
+            if (prevVideo) { prevVideo.pause(); }
             if (dots[current]) dots[current].classList.remove('active');
             current = (idx + slides.length) % slides.length;
             slides[current].classList.add('active');
             if (dots[current]) dots[current].classList.add('active');
+            var nextVideo = slides[current].querySelector('video');
+            if (nextVideo) {
+                nextVideo.currentTime = 0;
+                var playPromise = nextVideo.play();
+                if (playPromise && playPromise.catch) playPromise.catch(function () {});
+            }
             var h2 = slides[current].querySelector('h2.fx-split');
             if (h2) {
                 h2.querySelectorAll('span').forEach(function (s, i) {
@@ -373,7 +382,7 @@
             carousel.addEventListener('mousedown', function (e) {
                 isDown = true;
                 carousel.classList.add('fx-dragging');
-                startX = e.pageX - carousel.offsetLeft;
+                startX = e.pageX;
                 scrollLeft = carousel.scrollLeft;
             });
             carousel.addEventListener('mouseleave', function () { isDown = false; carousel.classList.remove('fx-dragging'); });
@@ -381,20 +390,36 @@
             carousel.addEventListener('mousemove', function (e) {
                 if (!isDown) return;
                 e.preventDefault();
-                var x = e.pageX - carousel.offsetLeft;
-                carousel.scrollLeft = scrollLeft - (x - startX) * 1.5;
+                carousel.scrollLeft = scrollLeft - (e.pageX - startX);
             });
+            // دعم السحب باللمس بشكل أوضح
+            var touchX = 0, touchScroll = 0;
+            carousel.addEventListener('touchstart', function (e) {
+                touchX = e.touches[0].pageX;
+                touchScroll = carousel.scrollLeft;
+            }, { passive: true });
+            carousel.addEventListener('touchmove', function (e) {
+                var dx = e.touches[0].pageX - touchX;
+                carousel.scrollLeft = touchScroll - dx;
+            }, { passive: true });
         });
     }
 
     function initCarouselNav() {
         document.querySelectorAll('.rb-carousel-prev, .rb-carousel-next').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var target = document.getElementById(btn.dataset.target);
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = document.getElementById(btn.getAttribute('data-target'));
                 if (!target) return;
                 var card = target.querySelector('.rb-project-card');
-                var amount = card ? card.offsetWidth + 24 : 400;
-                target.scrollBy({ left: btn.classList.contains('rb-carousel-next') ? amount : -amount, behavior: 'smooth' });
+                var gap = parseFloat(getComputedStyle(target).gap) || 24;
+                var amount = card ? card.getBoundingClientRect().width + gap : 400;
+                var isRtl = document.documentElement.dir === 'rtl' || document.body.classList.contains('rtl');
+                var goingNext = btn.classList.contains('rb-carousel-next');
+                // في RTL الاتجاه البصري معكوس على scrollLeft في معظم المتصفحات
+                var delta = goingNext ? amount : -amount;
+                if (isRtl) delta = -delta;
+                target.scrollBy({ left: delta, behavior: 'smooth' });
             });
         });
     }

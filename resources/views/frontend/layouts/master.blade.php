@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=11">
-    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=11">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('css/treeline.css') }}?v=14">
+    <link rel="stylesheet" href="{{ asset('css/rabiah-theme.css') }}?v=14">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=12">
     @stack('styles')
     @if($setting->logo ?? false)<link rel="icon" href="{{ asset($setting->logo) }}">@endif
 </head>
@@ -36,7 +36,7 @@
 @include('frontend.layouts.footer')
 
 <button class="tl-back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-<script src="{{ asset('js/treeline.js') }}?v=9" defer></script>
+<script src="{{ asset('js/treeline.js') }}?v=11" defer></script>
 @stack('scripts')
 </body>
 </html>

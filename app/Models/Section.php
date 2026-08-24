@@ -19,5 +19,9 @@ class Section extends Model
         'image',
         'clients_count',
     ];
-}
 
+    public function media()
+    {
+        return $this->hasMany(SectionMedia::class)->orderBy('sort_order')->orderBy('id');
+    }
+}

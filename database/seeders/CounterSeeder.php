@@ -9,16 +9,23 @@ class CounterSeeder extends Seeder
 {
     public function run()
     {
-        Counter::create([
-            'title1' => 'مشروع تم تنفيذه',
-            'count1' => 150,
-            'title2' => 'مزارع تم دعمهم',
-            'count2' => 300,
-            'title3' => 'شجرة تم زراعتها',
-            'count3' => 5000,
-            'title4' => 'مضخة تم تشغيلها',
-            'count4' => 120,
-        ]);
+        Counter::updateOrCreate(
+            ['id' => 1],
+            [
+                'title1' => 'مشروع منجز',
+                'title1_en' => 'Completed Projects',
+                'count1' => 500,
+                'title2' => 'سنوات خبرة',
+                'title2_en' => 'Years of Experience',
+                'count2' => 10,
+                'title3' => 'عميل راضٍ',
+                'title3_en' => 'Satisfied Clients',
+                'count3' => 10000,
+                'title4' => 'فريق متخصص',
+                'title4_en' => 'Expert Team',
+                'count4' => 50,
+            ]
+        );
     }
 }
 

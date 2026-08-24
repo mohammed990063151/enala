@@ -53,6 +53,42 @@ class ProjectSeeder extends Seeder
                     $saudi . '11-service-nursery.jpg',
                 ],
             ],
+            [
+                'title' => 'تنسيق حدائق فندقية في نيوم',
+                'description' => 'تصميم وتنفيذ مساحات خضراء مستدامة لواجهة فندقية مع أنظمة ري ذكية ونباتات محلية.',
+                'image' => $saudi . '08-gallery-neom.jpg',
+                'location' => 'نيوم',
+                'completion_date' => '2024-08-01',
+                'gallery' => [
+                    $saudi . '08-gallery-neom.jpg',
+                    $saudi . '02-about-neom-palms.jpg',
+                    $saudi . '15-service-landscape.jpg',
+                ],
+            ],
+            [
+                'title' => 'مشتل وحديقة مجتمعية في الرياض',
+                'description' => 'إنشاء مشتل تعليمي وحديقة مجتمعية بممرات مشاة ومناطق جلوس ونباتات زينة.',
+                'image' => $saudi . '11-service-nursery.jpg',
+                'location' => 'الرياض',
+                'completion_date' => '2024-03-20',
+                'gallery' => [
+                    $saudi . '11-service-nursery.jpg',
+                    $saudi . '07-gallery-riyadh-palms.jpg',
+                    $saudi . '01-hero-riyadh-palms.jpg',
+                ],
+            ],
+            [
+                'title' => 'نظام ري وحدائق في الخبر',
+                'description' => 'تركيب أنظمة ري أوتوماتيكية وتنسيق حدائق خارجية لمجمع سكني.',
+                'image' => $saudi . '26-service-irrigation.jpg',
+                'location' => 'الخبر',
+                'completion_date' => '2023-09-12',
+                'gallery' => [
+                    $saudi . '26-service-irrigation.jpg',
+                    $saudi . '26-service-sprinkler.jpg',
+                    $saudi . '19-project-khobar.jpg',
+                ],
+            ],
         ];
 
         foreach ($projects as $item) {

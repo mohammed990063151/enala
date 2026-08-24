@@ -127,6 +127,15 @@ body { font-family: var(--rb-body); color: var(--rb-text); }
     inset: 0;
     background: linear-gradient(to top, rgba(12,33,24,0.88) 0%, rgba(12,33,24,0.45) 50%, rgba(12,33,24,0.35) 100%);
 }
+.rb-slide-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+.rb-slide--video { background: #0c2118; }
 .rb-slide-content {
     position: absolute;
     inset: 0;
@@ -299,6 +308,51 @@ body.ltr .rb-marquee-track { animation-direction: reverse; }
 .rb-cms-content a { color: var(--rb-primary-light); text-decoration: underline; }
 .rb-story-content .rb-cms-content { margin-bottom: 24px; }
 .rb-section-head .rb-cms-content { text-align: center; }
+
+/* About — لماذا نحن؟ blocks */
+.rb-about-why .rb-story-content h2 {
+    margin-bottom: 20px;
+}
+.rb-about-why-body {
+    margin-bottom: 28px;
+}
+.rb-about-why-body.rb-cms-content strong,
+.rb-about-why-body.rb-cms-content b {
+    display: block;
+    color: var(--rb-gold);
+    font-family: var(--rb-display);
+    font-size: 1.1rem;
+    margin: 22px 0 10px;
+    font-weight: 700;
+}
+.rb-about-why-body.rb-cms-content p + strong,
+.rb-about-why-body.rb-cms-content p + b {
+    margin-top: 28px;
+}
+.rb-about-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 8px;
+}
+.rb-about-block {
+    padding: 18px 0;
+    border-top: 1px solid rgba(26, 67, 50, 0.1);
+}
+.rb-about-block:first-child { border-top: none; padding-top: 0; }
+.rb-about-block-label {
+    font-family: var(--rb-display);
+    color: var(--rb-gold);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+}
+.rb-about-block .rb-cms-content {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+.rb-about-block .rb-cms-content p:last-child { margin-bottom: 0; }
 
 /* ── TRUST / AUTHENTIC ── */
 .rb-trust {
@@ -518,7 +572,7 @@ body.ltr .rb-marquee-track { animation-direction: reverse; }
 }
 .rb-carousel::-webkit-scrollbar { display: none; }
 .rb-project-card {
-    flex: 0 0 min(380px, 85vw);
+    flex: 0 0 min(420px, 78vw);
     scroll-snap-align: start;
     position: relative;
     overflow: hidden;
@@ -564,7 +618,43 @@ body.ltr .rb-marquee-track { animation-direction: reverse; }
     text-transform: uppercase;
     margin-bottom: 12px;
 }
-.rb-carousel-nav { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+.rb-carousel-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 24px;
+    position: relative;
+    z-index: 2;
+}
+/* أسهم الكاروسيل مستقلة عن أسهم الهيرو (لا position:absolute) */
+.rb-carousel-nav .rb-carousel-arrow,
+.rb-carousel-nav .rb-slider-arrow {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    top: auto !important;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid rgba(26, 67, 50, 0.25);
+    background: #fff;
+    color: var(--rb-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.rb-carousel-nav .rb-carousel-arrow:hover,
+.rb-carousel-nav .rb-slider-arrow:hover {
+    background: var(--rb-primary);
+    color: #fff;
+    border-color: var(--rb-primary);
+}
+.rb-carousel-nav .rb-btn {
+    flex: 0 1 auto;
+}
 
 /* ── FAQ ── */
 .rb-faq { padding: clamp(80px, 10vw, 110px) 0; background: #fff; }
@@ -616,7 +706,20 @@ body.ltr .rb-marquee-track { animation-direction: reverse; }
     transition: all 0.3s;
     min-width: 140px;
     text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
+.rb-client-logo img {
+    max-height: 48px;
+    max-width: 140px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+}
+.rb-client-logo:hover img { opacity: 1; }
 .rb-client-logo:hover { border-color: var(--rb-gold); color: var(--rb-gold); }
 
 /* ── CTA STRIP ── */
@@ -1049,19 +1152,26 @@ body.rtl .rb-prose ul li { padding: 12px 28px 12px 0; }
         scroll-padding-inline: 16px;
     }
     .rb-carousel-nav {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
         gap: 10px;
-        align-items: stretch;
+        align-items: center;
+        justify-content: center;
         padding-inline: 0;
     }
-    .rb-carousel-nav .rb-btn { width: 100%; }
-    .rb-carousel-nav .rb-slider-arrow {
-        display: flex;
+    .rb-carousel-nav .rb-btn {
+        order: 3;
         width: 100%;
-        position: static;
-        transform: none;
-        justify-content: center;
+        flex: 1 1 100%;
+    }
+    .rb-carousel-nav .rb-carousel-arrow,
+    .rb-carousel-nav .rb-slider-arrow {
+        display: inline-flex !important;
+        width: 44px;
         height: 44px;
+        position: static !important;
+        transform: none !important;
+        justify-content: center;
     }
 
     /* FAQ & clients */

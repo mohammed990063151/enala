@@ -23,23 +23,25 @@
             <li class="header">🏠 الصفحة الرئيسية</li>
 
             @if (auth()->user()->hasPermission('read_banners'))
-            <li><a href="{{ route('dashboard.sections.edit') }}"><i class="fa fa-image"></i> <span>بانر Hero</span></a></li>
+            <li><a href="{{ route('dashboard.sections.edit') }}"><i class="fa fa-image"></i> <span>بانر Hero (صور/فيديو)</span></a></li>
+            <li><a href="{{ route('dashboard.faqs.index') }}"><i class="fa fa-question-circle"></i> <span>الأسئلة الشائعة</span></a></li>
+            <li><a href="{{ route('dashboard.partners.index') }}"><i class="fa fa-handshake-o"></i> <span>شركاء النجاح</span></a></li>
             @endif
 
             @if (auth()->user()->hasPermission('read_whyus'))
-            <li><a href="{{ route('dashboard.about.index') }}"><i class="fa fa-info-circle"></i> <span>لمحة عن الشركة</span></a></li>
             <li><a href="{{ route('dashboard.whyus.index') }}"><i class="fa fa-check-circle"></i> <span>ليش تختارونا</span></a></li>
             @endif
 
             @if (auth()->user()->hasPermission('read_settings'))
             <li><a href="{{ route('dashboard.counters.index') }}"><i class="fa fa-chart-bar"></i> <span>أرقام الثقة</span></a></li>
+            <li><a href="{{ route('dashboard.gallery.index') }}"><i class="fa fa-th"></i> <span>معرض الصور</span></a></li>
             @endif
 
             <li class="header">📄 صفحات الموقع</li>
 
             @if (auth()->user()->hasPermission('read_pages'))
             <li><a href="{{ route('dashboard.company_about.index') }}"><i class="fa fa-building"></i> <span>من نحن</span></a></li>
-            <li><a href="{{ route('dashboard.Pag_services.index') }}"><i class="fa fa-seedling"></i> <span>الخدمات</span></a></li>
+            <li><a href="{{ route('dashboard.Pag_services.index') }}"><i class="fa fa-leaf"></i> <span>الخدمات</span></a></li>
             @endif
 
             @if (auth()->user()->hasPermission('read_projects'))

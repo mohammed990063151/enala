@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
         // $this->call(ClientsTableSeeder::class);
          $this->call(SettingSeeder::class);
          $this->call(SectionSeeder::class);
+         $this->call(SectionMediaSeeder::class);
          $this->call(AboutSeeder::class);
          $this->call(WhyUsSeeder::class);
          $this->call([
@@ -41,9 +42,10 @@ $this->call([
         ContactSettingSeeder::class,
         ContactMessageSeeder::class,
     ]);
-$this->call([
+ $this->call([
         ProjectSeeder::class,
     ]);
+    $this->call(FaqPartnerSeeder::class);
     $this->call([
         PermissionSeeder::class,
         RolePermissionSeeder::class,

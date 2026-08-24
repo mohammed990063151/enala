@@ -75,6 +75,7 @@
                                     @error('message')<span class="tl-field-error">{{ $message }}</span>@enderror
                                 @endif
                             </div>
+                            @include('frontend.partials.form-guard', ['captcha' => $captcha, 'prefix' => 'ind'])
                             <button type="submit" class="rb-btn rb-btn-dark">{{ __('messages.Send_message') }}</button>
                         </form>
                     </div>
@@ -125,6 +126,7 @@
                                     @error('message')<span class="tl-field-error">{{ $message }}</span>@enderror
                                 @endif
                             </div>
+                            @include('frontend.partials.form-guard', ['captcha' => $captcha, 'prefix' => 'quote'])
                             <button type="submit" class="rb-btn rb-btn-gold">{{ __('messages.request_quote') }}</button>
                         </form>
                     </div>

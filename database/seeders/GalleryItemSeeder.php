@@ -9,6 +9,10 @@ class GalleryItemSeeder extends Seeder
 {
     public function run()
     {
+        if (GalleryItem::count() > 0) {
+            return;
+        }
+
         GalleryItem::insert([
             [
                 'caption' => 'تنسيق حدائق احترافية',

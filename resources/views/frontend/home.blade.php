@@ -14,19 +14,49 @@
 @php
     $isEn = app()->getLocale() == 'en';
     $siteName = $isEn ? ($setting->name_en ?? 'TreeLine') : ($setting->name ?? 'TreeLine');
-    $heroBg = ($section->image ?? false) ? asset($section->image) : asset('dashboard_files/img/saudi/01-hero-garden.jpg');
 
-    $slideTaglines = $isEn
+    $defaultTaglines = $isEn
         ? ['Nurturing The Nature', 'Designing Green Spaces of Tomorrow', 'Transforming Landscapes Sustainably']
         : ['نحتضن الطبيعة', 'نصمّم مساحات الغد الخضراء', 'نحوّل المناظر الطبيعية باستدامة'];
 
-    $heroSlides = collect([['image' => $heroBg, 'title' => $slideTaglines[0]]]);
-    foreach ($gallery->take(2) as $i => $item) {
-        $heroSlides->push(['image' => asset($item->image), 'title' => $slideTaglines[$i + 1] ?? $slideTaglines[0]]);
+    $heroSlides = collect();
+    if ($section && $section->relationLoaded('media') && $section->media->count()) {
+        foreach ($section->media as $i => $m) {
+            $heroSlides->push([
+                'file' => asset($m->file),
+                'type' => $m->is_video ? 'video' : 'image',
+                'title' => $isEn
+                    ? ($m->title_en ?: $m->title ?: ($section->title_en ?? $defaultTaglines[$i % count($defaultTaglines)]))
+                    : ($m->title ?: $m->title_en ?: ($section->title ?? $defaultTaglines[$i % count($defaultTaglines)])),
+            ]);
+        }
+    } elseif ($section->image ?? false) {
+        $heroSlides->push([
+            'file' => asset($section->image),
+            'type' => \App\Support\MediaUpload::isVideo($section->image) ? 'video' : 'image',
+            'title' => $isEn ? ($section->title_en ?? $defaultTaglines[0]) : ($section->title ?? $defaultTaglines[0]),
+        ]);
+        foreach ($gallery->take(2) as $i => $item) {
+            $heroSlides->push([
+                'file' => asset($item->image),
+                'type' => 'image',
+                'title' => $isEn
+                    ? ($item->caption_en ?: $item->caption ?: $defaultTaglines[($i + 1) % count($defaultTaglines)])
+                    : ($item->caption ?: $item->caption_en ?: $defaultTaglines[($i + 1) % count($defaultTaglines)]),
+            ]);
+        }
     }
-    if ($heroSlides->count() < 3) {
-        $heroSlides->push(['image' => asset('dashboard_files/img/saudi/02-about-neom-palms.jpg'), 'title' => $slideTaglines[2] ?? $slideTaglines[0]]);
+    if ($heroSlides->isEmpty()) {
+        $heroSlides->push([
+            'file' => asset('dashboard_files/img/saudi/01-hero-garden.jpg'),
+            'type' => 'image',
+            'title' => $defaultTaglines[0],
+        ]);
     }
+
+    $btnText = $isEn
+        ? ($section->button_text_en ?? 'Contact Us Now')
+        : ($section->button_text ?? 'تواصل معنا الآن');
 
     $featuredServices = \App\Models\Pagservice::orderBy('sort_order')->take(3)->get();
     $allServices = \App\Models\Pagservice::orderBy('sort_order')->get();
@@ -43,46 +73,42 @@
         ? ($section->description_en ?? $section->description ?? '')
         : ($section->description ?? '');
 
-    $storyPoints = [];
-    for ($i = 1; $i <= 4; $i++) {
-        $pt = $isEn ? ($about?->{'point'.$i.'_en'} ?? $about?->{'point'.$i}) : ($about?->{'point'.$i});
-        if ($pt) $storyPoints[] = strip_tags($pt);
+    // FAQ from CMS with fallback
+    if (!isset($faqs) || !$faqs->count()) {
+        $faqs = collect($isEn ? [
+            ['question' => 'How can I request a consultation?', 'answer' => 'Fill out the contact form or reach us via phone or WhatsApp.'],
+            ['question' => 'What areas do you serve?', 'answer' => 'We provide services across Saudi Arabia.'],
+            ['question' => 'Do you offer sustainable solutions?', 'answer' => 'Yes — smart irrigation, native plants, and eco-friendly materials.'],
+            ['question' => 'What types of projects do you handle?', 'answer' => 'From home gardens to hotel resorts and mega landscape projects.'],
+        ] : [
+            ['question' => 'كيف أطلب استشارة؟', 'answer' => 'عبّئ نموذج التواصل أو تواصل عبر الهاتف أو واتساب.'],
+            ['question' => 'ما المناطق التي تخدمونها؟', 'answer' => 'نقدم خدماتنا في جميع أنحاء المملكة.'],
+            ['question' => 'هل تقدمون حلولاً مستدامة؟', 'answer' => 'نعم — الري الذكي والنباتات المحلية والمواد الصديقة للبيئة.'],
+            ['question' => 'ما أنواع المشاريع؟', 'answer' => 'من حدائق المنازل إلى المنتجعات والمشاريع الضخمة.'],
+        ])->map(fn ($f) => (object) $f);
     }
-    if (empty($storyPoints)) {
-        $storyPoints = $isEn
-            ? ['Sustainable Practices', 'Client-Centered Solutions', 'Experienced & Qualified Team', 'Comprehensive Project Management']
-            : ['ممارسات مستدامة', 'حلول تركز على العميل', 'فريق ذو خبرة ومؤهل', 'إدارة مشاريع شاملة'];
+
+    // Partners from CMS with fallback names
+    if (!isset($partners) || !$partners->count()) {
+        $partners = collect($isEn
+            ? ['InterContinental', 'Ministry of Health', 'Bupa', 'Al Sulaiman Real Estate', 'Rawajeh Holding']
+            : ['إنتركونتيننتال', 'وزارة الصحة', 'بوبا', 'السليمان العقارية', 'رواجح القابضة']
+        )->map(fn ($n) => (object) ['name' => $n, 'name_en' => $n, 'logo' => null, 'url' => null, 'logo_url' => null]);
     }
-
-    $partners = $isEn
-        ? ['InterContinental', 'Ministry of Health', 'Bupa', 'Al Sulaiman Real Estate', 'Rawajeh Holding']
-        : ['إنتركونتيننتال', 'وزارة الصحة', 'بوبا', 'السليمان العقارية', 'رواجح القابضة'];
-
-    $marqueeItems = $isEn
-        ? ['Designing The Green Spaces Of Tomorrow', 'Nurturing Nature, Creating Beauty', 'Transforming Landscapes for a Sustainable Future']
-        : ['نصمّم مساحات الغد الخضراء', 'نحتضن الطبيعة ونصنع الجمال', 'نحوّل المناظر الطبيعية لمستقبل مستدام'];
-
-    $faqs = $isEn ? [
-        ['q' => 'How can I request a consultation?', 'a' => 'Fill out the contact form on our website or reach us via phone or WhatsApp for a free consultation.'],
-        ['q' => 'What areas do you serve?', 'a' => 'We provide services across Saudi Arabia — residential, commercial, hospitality, and government sectors.'],
-        ['q' => 'Do you offer sustainable solutions?', 'a' => 'Yes — smart irrigation, native plants, and eco-friendly materials are core to our approach.'],
-        ['q' => 'What types of projects do you handle?', 'a' => 'From home gardens to hotel resorts, green walls, roof gardens, and mega landscape projects.'],
-    ] : [
-        ['q' => 'كيف أطلب استشارة؟', 'a' => 'عبّئ نموذج التواصل في موقعنا أو تواصل معنا عبر الهاتف أو واتساب للحصول على استشارة مجانية.'],
-        ['q' => 'ما المناطق التي تخدمونها؟', 'a' => 'نقدم خدماتنا في جميع أنحاء المملكة — سكني، تجاري، فندقي، وحكومي.'],
-        ['q' => 'هل تقدمون حلولاً مستدامة؟', 'a' => 'نعم — الري الذكي والنباتات المحلية والمواد الصديقة للبيئة جزء أساسي من نهجنا.'],
-        ['q' => 'ما أنواع المشاريع التي تنفّذونها؟', 'a' => 'من حدائق المنازل إلى منتجعات الفنادق والجدران الخضراء وحدائق الأسطح والمشاريع الضخمة.'],
-    ];
 @endphp
 
 {{-- HERO SLIDER --}}
 <section class="rb-hero-slider" id="rbHeroSlider">
     @foreach($heroSlides as $i => $slide)
-        <div class="rb-slide {{ $i === 0 ? 'active' : '' }}" style="background-image:url('{{ $slide['image'] }}')">
+        <div class="rb-slide {{ $i === 0 ? 'active' : '' }} {{ $slide['type'] === 'video' ? 'rb-slide--video' : '' }}"
+             @if($slide['type'] === 'image') style="background-image:url('{{ $slide['file'] }}')" @endif>
+            @if($slide['type'] === 'video')
+                <video class="rb-slide-video" src="{{ $slide['file'] }}" muted loop playsinline {{ $i === 0 ? 'autoplay' : '' }}></video>
+            @endif
             <div class="rb-slide-content">
                 <h2>{{ $slide['title'] }}</h2>
                 <div class="rb-hero-btns">
-                    <a href="{{ route('pag.contact') }}" class="rb-btn rb-btn-gold">{{ $isEn ? 'Contact Us Now' : 'تواصل معنا الآن' }}</a>
+                    <a href="{{ route('pag.contact') }}" class="rb-btn rb-btn-gold">{{ $btnText }}</a>
                     <a href="{{ route('projects.items') }}" class="rb-btn rb-btn-outline">{{ $isEn ? 'Our Projects' : 'مشاريعنا' }}</a>
                 </div>
             </div>
@@ -96,15 +122,6 @@
         @endforeach
     </div>
 </section>
-
-{{-- MARQUEE --}}
-<div class="rb-marquee">
-    <div class="rb-marquee-track">
-        @foreach(array_merge($marqueeItems, $marqueeItems) as $item)
-            <span class="rb-marquee-item">{{ $item }}</span>
-        @endforeach
-    </div>
-</div>
 
 {{-- BRAND INTRO --}}
 <section class="rb-brand">
@@ -136,31 +153,6 @@
             <div class="rb-trust-stat anim anim-zoom anim-child">
                 <div class="rb-trust-stat-num"><span data-count="{{ $c3 }}" data-prefix="+">0</span></div>
                 <div class="rb-trust-stat-label">{{ $t3 }}</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- OUR STORY --}}
-<section class="rb-story">
-    <div class="container rb-story-grid">
-        <div class="rb-story-image anim anim-left">
-            <img src="{{ asset($about->image1 ?? 'dashboard_files/img/saudi/02-about-neom-palms.jpg') }}" alt="TreeLine">
-        </div>
-        <div class="rb-story-content anim anim-right anim-group">
-            <span class="rb-label">{{ $isEn ? 'Our Story' : 'قصتنا' }}</span>
-            <h2>{{ $isEn ? ($whyus->title_en ?? 'TreeLine For Trading & Contracting') : ($whyus->title ?? 'TreeLine للتجارة والمقاولات') }}</h2>
-            <div class="rb-cms-content">
-                {!! cms_html($isEn ? ($about->description_en ?? $about->description ?? '') : ($about->description ?? '')) !!}
-            </div>
-            <ul class="rb-checklist">
-                @foreach($storyPoints as $point)
-                    <li><i class="fas fa-check"></i> {{ $point }}</li>
-                @endforeach
-            </ul>
-            <div class="rb-hero-btns">
-                <a href="{{ route('frontend.about-us') }}" class="rb-btn rb-btn-dark">{{ $isEn ? 'More About Us' : 'المزيد عنا' }}</a>
-                <a href="{{ route('pag.contact') }}" class="rb-btn rb-btn-gold">{{ $isEn ? 'Contact Us Now' : 'تواصل الآن' }}</a>
             </div>
         </div>
     </div>
@@ -246,9 +238,9 @@
                 @endforeach
             </div>
             <div class="rb-carousel-nav">
-                <button type="button" class="rb-slider-arrow rb-carousel-prev" data-target="rbProjectsCarousel"><i class="fas fa-chevron-{{ $isEn ? 'left' : 'right' }}"></i></button>
+                <button type="button" class="rb-carousel-arrow rb-carousel-prev" data-target="rbProjectsCarousel" aria-label="{{ $isEn ? 'Previous projects' : 'المشاريع السابقة' }}"><i class="fas fa-chevron-{{ $isEn ? 'left' : 'right' }}"></i></button>
                 <a href="{{ route('projects.items') }}" class="rb-btn rb-btn-dark">{{ $isEn ? 'Discover All Projects' : 'اكتشف كل المشاريع' }}</a>
-                <button type="button" class="rb-slider-arrow rb-carousel-next" data-target="rbProjectsCarousel"><i class="fas fa-chevron-{{ $isEn ? 'right' : 'left' }}"></i></button>
+                <button type="button" class="rb-carousel-arrow rb-carousel-next" data-target="rbProjectsCarousel" aria-label="{{ $isEn ? 'Next projects' : 'المشاريع التالية' }}"><i class="fas fa-chevron-{{ $isEn ? 'right' : 'left' }}"></i></button>
             </div>
         </div>
     </div>
@@ -265,8 +257,11 @@
         <div class="rb-faq-list">
             @foreach($faqs as $i => $faq)
                 <div class="rb-faq-item anim anim-up" style="transition-delay:{{ $i * 0.08 }}s">
-                    <button type="button" class="rb-faq-q">{{ $faq['q'] }} <i class="fas fa-plus"></i></button>
-                    <div class="rb-faq-a">{{ $faq['a'] }}</div>
+                    <button type="button" class="rb-faq-q">
+                        {{ $isEn ? ($faq->question_en ?? $faq->question) : $faq->question }}
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="rb-faq-a">{{ $isEn ? ($faq->answer_en ?? $faq->answer) : $faq->answer }}</div>
                 </div>
             @endforeach
         </div>
@@ -282,7 +277,22 @@
         </div>
         <div class="rb-clients-grid anim-group">
             @foreach($partners as $partner)
-                <div class="rb-client-logo anim anim-zoom anim-child">{{ $partner }}</div>
+                @php
+                    $pName = is_object($partner)
+                        ? ($isEn ? ($partner->name_en ?: $partner->name) : $partner->name)
+                        : $partner;
+                    $pLogo = is_object($partner) ? ($partner->logo_url ?? null) : null;
+                    $pUrl = is_object($partner) ? ($partner->url ?? null) : null;
+                @endphp
+                @if($pUrl)
+                    <a href="{{ $pUrl }}" target="_blank" rel="noopener" class="rb-client-logo anim anim-zoom anim-child">
+                        @if($pLogo)<img src="{{ $pLogo }}" alt="{{ $pName }}">@else{{ $pName }}@endif
+                    </a>
+                @else
+                    <div class="rb-client-logo anim anim-zoom anim-child">
+                        @if($pLogo)<img src="{{ $pLogo }}" alt="{{ $pName }}">@else{{ $pName }}@endif
+                    </div>
+                @endif
             @endforeach
         </div>
     </div>
