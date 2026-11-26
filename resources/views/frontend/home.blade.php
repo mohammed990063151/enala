@@ -1,311 +1,188 @@
-@extends('frontend.layouts.master')
-
-@section('seo')
-@php $seo = \App\Models\SeoSetting::where('page', 'Home')->first(); @endphp
-@if($seo)
-    <title>{{ $seo->title }}</title>
-    <meta name="description" content="{{ $seo->description }}">
-@else
-    <title>TreeLine | {{ app()->getLocale() == 'en' ? 'Nurturing The Nature' : 'نحتضن الطبيعة' }}</title>
-@endif
-@endsection
-
-@section('content')
 @php
-    $isEn = app()->getLocale() == 'en';
+    $isEn = app()->getLocale() === 'en';
     $siteName = $isEn ? ($setting->name_en ?? 'TreeLine') : ($setting->name ?? 'TreeLine');
 
-    $defaultTaglines = $isEn
-        ? ['Nurturing The Nature', 'Designing Green Spaces of Tomorrow', 'Transforming Landscapes Sustainably']
-        : ['نحتضن الطبيعة', 'نصمّم مساحات الغد الخضراء', 'نحوّل المناظر الطبيعية باستدامة'];
+    $seo = \App\Models\SeoSetting::where('page', 'Home')->first();
+    $pageTitle = $seo->title
+        ?? ('TreeLine | ' . ($isEn ? 'Nurturing The Nature' : 'نحتضن الطبيعة'));
+    $pageDesc = $seo->description
+        ?? ($isEn
+            ? 'TreeLine — a regenerative landscape studio. Wander through a night valley of flowers that grows as you move.'
+            : 'تري لاين — استوديو للمناظر الطبيعية المستدامة. تجوّل في وادٍ ليلي من الزهور ينمو مع حركتك.');
 
-    $heroSlides = collect();
+    $cmsTitle = null;
+    if ($section ?? null) {
+        $cmsTitle = $isEn
+            ? ($section->title_en ?: $section->title)
+            : ($section->title ?: $section->title_en);
+    }
     if ($section && $section->relationLoaded('media') && $section->media->count()) {
-        foreach ($section->media as $i => $m) {
-            $heroSlides->push([
-                'file' => asset($m->file),
-                'type' => $m->is_video ? 'video' : 'image',
-                'title' => $isEn
-                    ? ($m->title_en ?: $m->title ?: ($section->title_en ?? $defaultTaglines[$i % count($defaultTaglines)]))
-                    : ($m->title ?: $m->title_en ?: ($section->title ?? $defaultTaglines[$i % count($defaultTaglines)])),
-            ]);
-        }
-    } elseif ($section->image ?? false) {
-        $heroSlides->push([
-            'file' => asset($section->image),
-            'type' => \App\Support\MediaUpload::isVideo($section->image) ? 'video' : 'image',
-            'title' => $isEn ? ($section->title_en ?? $defaultTaglines[0]) : ($section->title ?? $defaultTaglines[0]),
-        ]);
-        foreach ($gallery->take(2) as $i => $item) {
-            $heroSlides->push([
-                'file' => asset($item->image),
-                'type' => 'image',
-                'title' => $isEn
-                    ? ($item->caption_en ?: $item->caption ?: $defaultTaglines[($i + 1) % count($defaultTaglines)])
-                    : ($item->caption ?: $item->caption_en ?: $defaultTaglines[($i + 1) % count($defaultTaglines)]),
-            ]);
-        }
-    }
-    if ($heroSlides->isEmpty()) {
-        $heroSlides->push([
-            'file' => asset('dashboard_files/img/saudi/01-hero-garden.jpg'),
-            'type' => 'image',
-            'title' => $defaultTaglines[0],
-        ]);
+        $m = $section->media->first();
+        $cmsTitle = $isEn
+            ? ($m->title_en ?: $m->title ?: $cmsTitle)
+            : ($m->title ?: $m->title_en ?: $cmsTitle);
     }
 
+    $headline = $cmsTitle ?: ($isEn ? 'Grown, not built.' : 'نحتضن الطبيعة');
+    $cap = $isEn
+        ? 'Rooted in nature.<br>Built for what’s next.'
+        : 'متجذّرون في الطبيعة.<br>نصمّم لما هو قادم.';
     $btnText = $isEn
-        ? ($section->button_text_en ?? 'Contact Us Now')
-        : ($section->button_text ?? 'تواصل معنا الآن');
-
-    $featuredServices = \App\Models\Pagservice::orderBy('sort_order')->take(3)->get();
-    $allServices = \App\Models\Pagservice::orderBy('sort_order')->get();
-    $featuredProjects = \App\Models\Project::with('images')->latest()->take(8)->get();
-
-    $c1 = ($counter->count1 ?? 0) ?: 500;
-    $c2 = ($counter->count2 ?? 0) ?: 10;
-    $c3 = ($counter->count3 ?? 0) ?: 10000;
-    $t1 = $isEn ? ($counter->title1_en ?? 'Completed Projects') : ($counter->title1 ?? 'مشروع منجز');
-    $t2 = $isEn ? ($counter->title2_en ?? 'Years of Experience') : ($counter->title2 ?? 'سنوات خبرة');
-    $t3 = $isEn ? ($counter->title3_en ?? 'Satisfied Clients') : ($counter->title3 ?? 'عميل راضٍ');
-
-    $brandText = $isEn
-        ? ($section->description_en ?? $section->description ?? '')
-        : ($section->description ?? '');
-
-    // FAQ from CMS with fallback
-    if (!isset($faqs) || !$faqs->count()) {
-        $faqs = collect($isEn ? [
-            ['question' => 'How can I request a consultation?', 'answer' => 'Fill out the contact form or reach us via phone or WhatsApp.'],
-            ['question' => 'What areas do you serve?', 'answer' => 'We provide services across Saudi Arabia.'],
-            ['question' => 'Do you offer sustainable solutions?', 'answer' => 'Yes — smart irrigation, native plants, and eco-friendly materials.'],
-            ['question' => 'What types of projects do you handle?', 'answer' => 'From home gardens to hotel resorts and mega landscape projects.'],
-        ] : [
-            ['question' => 'كيف أطلب استشارة؟', 'answer' => 'عبّئ نموذج التواصل أو تواصل عبر الهاتف أو واتساب.'],
-            ['question' => 'ما المناطق التي تخدمونها؟', 'answer' => 'نقدم خدماتنا في جميع أنحاء المملكة.'],
-            ['question' => 'هل تقدمون حلولاً مستدامة؟', 'answer' => 'نعم — الري الذكي والنباتات المحلية والمواد الصديقة للبيئة.'],
-            ['question' => 'ما أنواع المشاريع؟', 'answer' => 'من حدائق المنازل إلى المنتجعات والمشاريع الضخمة.'],
-        ])->map(fn ($f) => (object) $f);
-    }
-
-    // Partners from CMS with fallback names
-    if (!isset($partners) || !$partners->count()) {
-        $partners = collect($isEn
-            ? ['InterContinental', 'Ministry of Health', 'Bupa', 'Al Sulaiman Real Estate', 'Rawajeh Holding']
-            : ['إنتركونتيننتال', 'وزارة الصحة', 'بوبا', 'السليمان العقارية', 'رواجح القابضة']
-        )->map(fn ($n) => (object) ['name' => $n, 'name_en' => $n, 'logo' => null, 'url' => null, 'logo_url' => null]);
-    }
+        ? (($section->button_text_en ?? null) ?: "Let's talk")
+        : (($section->button_text ?? null) ?: 'تواصل معنا');
+    $scrollText = $isEn ? 'Scroll to wander' : 'مرّر للاستكشاف';
+    $soundLabel = $isEn ? 'Ambient sound' : 'الصوت المحيطي';
+    $goLabel = $isEn ? 'See our work' : 'شاهد أعمالنا';
+    $langLabel = $isEn ? 'AR' : 'EN';
+    $langHref = route('switch.language', $isEn ? 'ar' : 'en');
 @endphp
-
-{{-- HERO SLIDER --}}
-<section class="rb-hero-slider" id="rbHeroSlider">
-    @foreach($heroSlides as $i => $slide)
-        <div class="rb-slide {{ $i === 0 ? 'active' : '' }} {{ $slide['type'] === 'video' ? 'rb-slide--video' : '' }}"
-             @if($slide['type'] === 'image') style="background-image:url('{{ $slide['file'] }}')" @endif>
-            @if($slide['type'] === 'video')
-                <video class="rb-slide-video" src="{{ $slide['file'] }}" muted loop playsinline {{ $i === 0 ? 'autoplay' : '' }}></video>
-            @endif
-            <div class="rb-slide-content">
-                <h2>{{ $slide['title'] }}</h2>
-                <div class="rb-hero-btns">
-                    <a href="{{ route('pag.contact') }}" class="rb-btn rb-btn-gold">{{ $btnText }}</a>
-                    <a href="{{ route('projects.items') }}" class="rb-btn rb-btn-outline">{{ $isEn ? 'Our Projects' : 'مشاريعنا' }}</a>
-                </div>
-            </div>
-        </div>
-    @endforeach
-    <button class="rb-slider-arrow rb-slider-prev" aria-label="Previous"><i class="fas fa-chevron-{{ $isEn ? 'left' : 'right' }}"></i></button>
-    <button class="rb-slider-arrow rb-slider-next" aria-label="Next"><i class="fas fa-chevron-{{ $isEn ? 'right' : 'left' }}"></i></button>
-    <div class="rb-slider-dots">
-        @foreach($heroSlides as $i => $slide)
-            <button type="button" class="{{ $i === 0 ? 'active' : '' }}" data-slide="{{ $i }}"></button>
-        @endforeach
-    </div>
-</section>
-
-{{-- BRAND INTRO --}}
-<section class="rb-brand">
-    <div class="container anim anim-up">
-        <span class="rb-brand-label">{{ $siteName }}</span>
-        <h2 class="fx-shimmer">TREELINE</h2>
-        <div class="rb-cms-content">
-            {!! cms_html($brandText ?: ($isEn
-            ? 'TreeLine is a Saudi company specializing in landscape design, implementation and maintenance — restoring nature and beauty to our clients\' environments across residential, commercial, hospitality and government sectors.'
-            : 'TreeLine شركة سعودية متخصصة في تصميم وتنفيذ وصيانة المناظر الطبيعية — نعيد الطابع الطبيعي والجمال إلى بيئات عملائنا في القطاعات السكنية والتجارية والفندقية والحكومية.')) !!}
-        </div>
-    </div>
-</section>
-
-{{-- TRUST / AUTHENTIC --}}
-<section class="rb-trust">
-    <div class="container rb-trust-inner">
-        <p class="rb-trust-eyebrow anim anim-up">{{ $isEn ? 'Trust Us' : 'ثق بنا' }}</p>
-        <h2 class="rb-trust-title anim anim-up">{{ $isEn ? 'WE ARE AUTHENTIC' : 'نحن أصيلون' }}</h2>
-        <div class="rb-trust-stats anim-group">
-            <div class="rb-trust-stat anim anim-zoom anim-child">
-                <div class="rb-trust-stat-num"><span data-count="{{ $c2 }}" data-prefix="+">0</span></div>
-                <div class="rb-trust-stat-label">{{ $t2 }}</div>
-            </div>
-            <div class="rb-trust-stat anim anim-zoom anim-child">
-                <div class="rb-trust-stat-num"><span data-count="{{ $c1 }}" data-prefix="+">0</span></div>
-                <div class="rb-trust-stat-label">{{ $t1 }}</div>
-            </div>
-            <div class="rb-trust-stat anim anim-zoom anim-child">
-                <div class="rb-trust-stat-num"><span data-count="{{ $c3 }}" data-prefix="+">0</span></div>
-                <div class="rb-trust-stat-label">{{ $t3 }}</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- SERVICES --}}
-<section class="rb-services">
-    <div class="container">
-        <div class="rb-section-head anim anim-up fx-line-draw">
-            <span class="rb-label">{{ $isEn ? 'Why Choose Us' : 'ليش تختارونا' }}</span>
-            <h2>{{ __('messages.services') }}</h2>
-            <div class="rb-cms-content">
-                {!! cms_html($isEn ? ($whyus->description_en ?? '') : ($whyus->description ?? '')) !!}
-            </div>
-        </div>
-        <div class="rb-svc-pillars anim-group">
-            @forelse($featuredServices as $idx => $svc)
-                <div class="rb-svc-pillar anim anim-up anim-child">
-                    <div class="rb-svc-pillar-bg" style="background-image:url('{{ $svc->cover_image_url }}')"></div>
-                    <div class="rb-svc-pillar-body">
-                        <div class="rb-svc-pillar-num">0{{ $idx + 1 }}</div>
-                        <h3>{{ $isEn ? ($svc->title_en ?: $svc->title) : $svc->title }}</h3>
-                        <p>{{ cms_plain($isEn ? ($svc->short_description_en ?: $svc->description) : ($svc->short_description ?: $svc->description), 100) }}</p>
-                        <a href="{{ route('services.show', $svc->slug) }}" class="rb-read-more">{{ $isEn ? 'Read More' : 'اقرأ المزيد' }} <i class="fas fa-arrow-{{ $isEn ? 'right' : 'left' }}"></i></a>
-                    </div>
-                </div>
-            @empty
-                @foreach([
-                    [$isEn ? 'Design Works' : 'أعمال التصميم', $isEn ? 'Innovative sustainable designs for every project.' : 'تصاميم مستدامة مبتكرة لكل مشروع.'],
-                    [$isEn ? 'Execution Works' : 'أعمال التنفيذ', $isEn ? 'Seamless execution bringing visions to life.' : 'تنفيذ سلس يحوّل الرؤى إلى واقع.'],
-                    [$isEn ? 'Maintenance Works' : 'أعمال الصيانة', $isEn ? 'Reliable maintenance preserving project quality.' : 'صيانة موثوقة تحافظ على جودة المشروع.'],
-                ] as $idx => $item)
-                    <div class="rb-svc-pillar tl-stagger-item">
-                        <div class="rb-svc-pillar-bg" style="background-image:url('{{ asset('dashboard_files/img/saudi/15-service-landscape.jpg') }}')"></div>
-                        <div class="rb-svc-pillar-body">
-                            <div class="rb-svc-pillar-num">0{{ $idx + 1 }}</div>
-                            <h3>{{ $item[0] }}</h3>
-                            <p>{{ $item[1] }}</p>
-                            <a href="{{ route('frontend.services') }}" class="rb-read-more">{{ $isEn ? 'Read More' : 'اقرأ المزيد' }}</a>
-                        </div>
-                    </div>
-                @endforeach
-            @endforelse
-        </div>
-        @if($allServices->count() > 3)
-            <div class="tl-text-center tl-mt-4">
-                <a href="{{ route('frontend.services') }}" class="rb-btn rb-btn-dark rb-btn--inline">{{ __('messages.view_all_services') }} (+{{ $allServices->count() }})</a>
-            </div>
-        @endif
-    </div>
-</section>
-
-{{-- CALL BANNER --}}
-@if($setting->phone ?? false)
-<section class="rb-call-banner anim anim-zoom">
-    <h3>{{ $isEn ? 'Call Us Today' : 'اتصل بنا اليوم' }}</h3>
-    <a href="tel:{{ $setting->phone }}" class="phone">{{ $setting->phone }}</a>
-</section>
-@endif
-
-{{-- PROJECTS CAROUSEL --}}
-@if($featuredProjects->count())
-<section class="rb-projects">
-    <div class="container">
-        <div class="rb-section-head anim anim-blur fx-line-draw">
-            <span class="rb-label">{{ $isEn ? 'Portfolio' : 'معرض الأعمال' }}</span>
-            <h2>{{ $isEn ? 'Latest Projects' : 'أحدث المشاريع' }}</h2>
-            <p>{{ __('messages.des_project') }}</p>
-        </div>
-        <div class="rb-carousel-wrap">
-            <div class="rb-carousel" id="rbProjectsCarousel">
-                @foreach($featuredProjects as $project)
-                    <a href="{{ route('testimonials', $project->slug) }}" class="rb-project-card">
-                        <div class="rb-project-card-bg" style="background-image:url('{{ $project->image_url }}')"></div>
-                        <div class="rb-project-card-body">
-                            @if($project->category)
-                                <span class="rb-project-tag">{{ $project->category }}</span>
-                            @endif
-                            <h4>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h4>
-                            <p>{{ Str::limit($isEn ? ($project->short_description_en ?: $project->short_description) : ($project->short_description ?: $project->location), 80) }}</p>
-                        </div>
-                    </a>
-                @endforeach
-            </div>
-            <div class="rb-carousel-nav">
-                <button type="button" class="rb-carousel-arrow rb-carousel-prev" data-target="rbProjectsCarousel" aria-label="{{ $isEn ? 'Previous projects' : 'المشاريع السابقة' }}"><i class="fas fa-chevron-{{ $isEn ? 'left' : 'right' }}"></i></button>
-                <a href="{{ route('projects.items') }}" class="rb-btn rb-btn-dark">{{ $isEn ? 'Discover All Projects' : 'اكتشف كل المشاريع' }}</a>
-                <button type="button" class="rb-carousel-arrow rb-carousel-next" data-target="rbProjectsCarousel" aria-label="{{ $isEn ? 'Next projects' : 'المشاريع التالية' }}"><i class="fas fa-chevron-{{ $isEn ? 'right' : 'left' }}"></i></button>
-            </div>
-        </div>
-    </div>
-</section>
-@endif
-
-{{-- FAQ --}}
-<section class="rb-faq">
-    <div class="container">
-        <div class="rb-section-head anim anim-up fx-line-draw">
-            <span class="rb-label">FAQ</span>
-            <h2>{{ $isEn ? 'General Questions' : 'أسئلة شائعة' }}</h2>
-        </div>
-        <div class="rb-faq-list">
-            @foreach($faqs as $i => $faq)
-                <div class="rb-faq-item anim anim-up" style="transition-delay:{{ $i * 0.08 }}s">
-                    <button type="button" class="rb-faq-q">
-                        {{ $isEn ? ($faq->question_en ?? $faq->question) : $faq->question }}
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="rb-faq-a">{{ $isEn ? ($faq->answer_en ?? $faq->answer) : $faq->answer }}</div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- CLIENTS --}}
-<section class="rb-clients">
-    <div class="container">
-        <div class="rb-section-head anim anim-up" style="margin-bottom:40px;">
-            <span class="rb-label" style="color:var(--rb-lime);">{{ $isEn ? 'Partners' : 'عملاؤنا' }}</span>
-            <h2 style="color:#fff;">{{ $isEn ? 'Our Clients' : 'شركاء النجاح' }}</h2>
-        </div>
-        <div class="rb-clients-grid anim-group">
-            @foreach($partners as $partner)
-                @php
-                    $pName = is_object($partner)
-                        ? ($isEn ? ($partner->name_en ?: $partner->name) : $partner->name)
-                        : $partner;
-                    $pLogo = is_object($partner) ? ($partner->logo_url ?? null) : null;
-                    $pUrl = is_object($partner) ? ($partner->url ?? null) : null;
-                @endphp
-                @if($pUrl)
-                    <a href="{{ $pUrl }}" target="_blank" rel="noopener" class="rb-client-logo anim anim-zoom anim-child">
-                        @if($pLogo)<img src="{{ $pLogo }}" alt="{{ $pName }}">@else{{ $pName }}@endif
-                    </a>
-                @else
-                    <div class="rb-client-logo anim anim-zoom anim-child">
-                        @if($pLogo)<img src="{{ $pLogo }}" alt="{{ $pName }}">@else{{ $pName }}@endif
-                    </div>
-                @endif
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- CTA STRIP --}}
-<section class="rb-cta-strip anim anim-flip">
-    <h2>{{ $isEn
-        ? 'Transform outdoor spaces into captivating retreats that inspire, rejuvenate, and endure for generations.'
-        : 'حوّل مساحاتك الخارجية إلى واحات ملهمة تدوم للأجيال القادمة' }}</h2>
-    <div class="rb-hero-btns">
-        <a href="{{ route('projects.items') }}" class="rb-btn rb-btn-gold">{{ $isEn ? 'See Our Work' : 'شاهد أعمالنا' }}</a>
-        <a href="{{ route('pag.contact') }}" class="rb-btn rb-btn-outline">{{ $isEn ? 'Contact Us' : 'تواصل معنا' }}</a>
-    </div>
-</section>
-@endsection
+<!doctype html>
+<html lang="{{ $isEn ? 'en' : 'ar' }}" dir="{{ $isEn ? 'ltr' : 'rtl' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $pageDesc }}">
+<base href="/fernhollow/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+@php $siteLogo = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
+@if($siteLogo)<link rel="icon" href="{{ asset($siteLogo) }}">@endif
+<style>
+:root{--u:min(calc(100vw/1600),calc(100vh/900));--cream:#f5efe2;--ink:#151510;--lime:#97C922}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{color:var(--cream);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:Tajawal,Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#valley{position:fixed;inset:0}
+.js-canvas-container{position:absolute;inset:0}
+.js-canvas-container canvas{display:block;width:100%!important;height:100%!important}
+.lil-gui{display:none!important}
+.ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.ui.on{opacity:1}
+.ui a,.ui button{pointer-events:auto}
+header{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(24*var(--u)) calc(44*var(--u)) 0;gap:16px}
+.logo{font-size:calc(26*var(--u));font-weight:500;letter-spacing:-.02em}
+html[lang=ar] .logo{font-weight:800}
+nav{display:flex;align-items:center;gap:calc(36*var(--u));font-size:calc(14.5*var(--u));font-weight:500}
+html[lang=en] nav{gap:calc(44*var(--u));letter-spacing:.16em;text-transform:uppercase}
+html[lang=ar] nav{letter-spacing:.04em}
+nav a:not(.pill){transition:opacity .2s}nav a:not(.pill):hover{opacity:.6}
+.pill{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;background:var(--cream);color:var(--ink);transition:transform .25s,background .25s}
+.pill:hover{transform:translateY(-1px);background:var(--lime)}
+.hero{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+h1{font:400 calc(120*var(--u))/.92 Antonio,"Arial Narrow",sans-serif;letter-spacing:-.012em;white-space:nowrap}
+html[lang=ar] h1{font:800 calc(88*var(--u))/.95 Tajawal,Antonio,sans-serif;white-space:normal;max-width:12ch;letter-spacing:0}
+.cap{margin-top:calc(48*var(--u));font-size:calc(20*var(--u));line-height:1.35;opacity:.92}
+html[lang=ar] .cap{margin-top:calc(36*var(--u));line-height:1.5}
+.go{display:grid;place-items:center;margin-top:calc(34*var(--u));width:calc(58*var(--u));height:calc(58*var(--u));border:1.5px solid var(--cream);border-radius:50%;transition:background .3s,color .3s,border-color .3s}
+.go:hover{background:var(--cream);color:var(--ink)}
+.go svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .go svg{transform:scaleX(-1)}
+.corner{position:absolute;inset-inline-end:calc(44*var(--u));bottom:calc(44*var(--u));display:flex;align-items:center;gap:calc(18*var(--u));font-size:calc(12.5*var(--u));font-weight:500}
+html[lang=en] .corner{letter-spacing:.16em;text-transform:uppercase}
+.corner i{width:1px;height:calc(26*var(--u));background:rgba(245,239,226,.45)}
+.sound{display:grid;place-items:center;width:calc(28*var(--u));height:calc(28*var(--u))}
+.sound svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sound .w{transition:opacity .3s}.sound[aria-pressed=false] .w{opacity:0}
+.sound[aria-pressed=true] .x{opacity:0}
+.lang{position:absolute;inset-inline-start:calc(44*var(--u));bottom:calc(44*var(--u));font-size:calc(13*var(--u));font-weight:700;letter-spacing:.08em;opacity:.85;transition:opacity .2s}
+.lang:hover{opacity:1}
+.loader{position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:#000;transition:opacity 1s ease;pointer-events:none}
+.loader.gone{opacity:0}
+.loader span{width:calc(9*var(--u));height:calc(9*var(--u));min-width:6px;min-height:6px;border-radius:50%;background:var(--cream);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.4);opacity:.4}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+@media (max-width:820px){
+  :root{--u:1px}
+  header{padding:18px 18px 0}
+  nav a:not(.pill){display:none}
+  .pill{height:40px;padding:0 18px;font-size:12px}
+  .hero{left:20px;right:20px}
+  h1{font-size:clamp(56px,14vw,84px);white-space:normal}
+  html[lang=ar] h1{font-size:clamp(42px,11vw,64px)}
+  .cap{font-size:17px}
+  .corner,.lang{bottom:30px;font-size:11px}
+  .corner{inset-inline-end:20px}
+  .lang{inset-inline-start:20px}
+}
+@media (prefers-reduced-motion:reduce){.loader span{animation:none}}
+</style>
+</head>
+<body>
+<div id="valley" aria-hidden="true"><div class="js-canvas-container"></div></div>
+<div class="ui" id="ui">
+  <header>
+    <a class="logo" href="{{ url('/') }}" aria-label="{{ $siteName }}">{{ $siteName }}</a>
+    <nav aria-label="{{ $isEn ? 'Main' : 'القائمة' }}">
+      <a href="{{ route('projects.items') }}">{{ $isEn ? 'Work' : 'أعمالنا' }}</a>
+      <a href="{{ route('frontend.about-us') }}">{{ $isEn ? 'About' : 'من نحن' }}</a>
+      <a href="{{ route('frontend.services') }}">{{ $isEn ? 'Services' : 'خدماتنا' }}</a>
+      <a class="pill" href="{{ route('pag.contact') }}">{{ $btnText }}</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1>{{ $headline }}</h1>
+    <p class="cap">{!! $cap !!}</p>
+    <a class="go" href="{{ route('projects.items') }}" id="go" aria-label="{{ $goLabel }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+  <a class="lang" href="{{ $langHref }}">{{ $langLabel }}</a>
+  <div class="corner">
+    <span>{{ $scrollText }}</span><i></i>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="{{ $soundLabel }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/>
+        <path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+        <path class="x" d="m16 10 4 4m0-4-4 4"/>
+      </svg>
+    </button>
+  </div>
+</div>
+<div class="loader" id="loader"><span></span></div>
+<script src="{{ asset('fernhollow/_next/static/chunks/webpack-a76c04a7ba9aa4ef.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/fd9d1056-76aadce26f555392.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/123-3b7f3df3cc5866d7.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/450-96e2a31dde902aa5.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/567-6466d5cc81546a43.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/340-4c85e05b44fc7370.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/15-91b52fecfdd8e21a.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/780-35f43a00462f78e8.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/419-c9aec889e32d9e7b.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/131-8efcfd03f067c029.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/app/layout-681f1a9fe4dd4628.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/4b5b508e-6dceef0b9f02cb18.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/8-5234b317a5794281.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/785-3ec288b614fa287f.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/b536a0f1-51636bd4ac051d8f.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/596-40a806be0d0d2bb3.js') }}"></script>
+<script src="{{ asset('fernhollow/_next/static/chunks/app/page-4c279de0997d388f.js') }}"></script>
+<script>
+self.webpackChunk_N_E.push([[90001],{},function(r){window.__req=r}]);
+__req(889);
+const Valley=window.__GE.et(),audioStore=window.__GE.Y();
+let introShown=false;
+function showUi(){
+  if(introShown) return;
+  introShown=true;
+  document.getElementById('ui').classList.add('on');
+}
+const valley=new Valley(document.getElementById('valley'),
+  ()=>{
+    document.getElementById('loader').classList.add('gone');
+    setTimeout(showUi, 1200);
+  },
+  showUi);
+audioStore().initAudio();
+const sound=document.getElementById('sound');
+sound.onclick=()=>{const s=audioStore();if(!s.isInitialized)return;const muted=s.toggleMute();sound.setAttribute('aria-pressed',String(!muted))};
+const go=document.getElementById('go');
+go.addEventListener('pointerenter',()=>valley.startHoverTransition());
+go.addEventListener('pointerleave',()=>valley.stopHoverTransition());
+</script>
+</body>
+</html>

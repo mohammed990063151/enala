@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 use Laratrust\Models\Role;
 use Laratrust\Models\Permission;
 use Illuminate\Support\Facades\DB;
@@ -11,11 +12,11 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         DB::table('permission_role')->truncate();
         DB::table('permissions')->truncate();
         DB::table('roles')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         // ✅ قراءة القيم من laratrust_seeder.php بدلاً من roles.php
         $roles = config('laratrust_seeder.role_structure');

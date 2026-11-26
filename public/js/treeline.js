@@ -316,13 +316,6 @@
             slide.insertBefore(inner, slide.firstChild);
         });
 
-        // if (!heroSlider.querySelector('.fx-scroll-hint')) {
-        //     var hint = document.createElement('div');
-        //     hint.className = 'fx-scroll-hint';
-        //     hint.textContent = document.documentElement.lang === 'ar' ? 'مرّر' : 'Scroll';
-        //     heroSlider.appendChild(hint);
-        // }
-     ةتمنوو    
         var slides = heroSlider.querySelectorAll('.rb-slide');
         var dots = heroSlider.querySelectorAll('.rb-slider-dots button');
         var current = 0, timer;
