@@ -43,7 +43,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
-<base href="{{ rtrim(asset('fernhollow'), '/') }}/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&family=Manrope:wght@400;500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -57,8 +56,7 @@ body{color:var(--cream);font-family:Manrope,system-ui,sans-serif;-webkit-font-sm
 html[lang=ar] body{font-family:Tajawal,Manrope,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#valley{position:fixed;inset:0;background:#03060a url('{{ asset('dashboard_files/img/saudi/01-hero-riyadh-palms.jpg') }}') center/cover no-repeat}
-#valley::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55);pointer-events:none}
+#valley{position:fixed;inset:0;background:#03060a}
 .js-canvas-container{position:absolute;inset:0;z-index:1}
 .js-canvas-container canvas{display:block;width:100%!important;height:100%!important}
 .lil-gui{display:none!important}
@@ -145,28 +143,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offs
   </div>
 </div>
 <div class="loader" id="loader"><span></span></div>
+@php
+    $valleyBase = rtrim(asset('assets/valley'), '/');
+    $valleyScripts = [
+        'engine/static/chunks/webpack-a76c04a7ba9aa4ef.js',
+        'engine/static/chunks/fd9d1056-76aadce26f555392.js',
+        'engine/static/chunks/123-3b7f3df3cc5866d7.js',
+        'engine/static/chunks/450-96e2a31dde902aa5.js',
+        'engine/static/chunks/567-6466d5cc81546a43.js',
+        'engine/static/chunks/340-4c85e05b44fc7370.js',
+        'engine/static/chunks/15-91b52fecfdd8e21a.js',
+        'engine/static/chunks/780-35f43a00462f78e8.js',
+        'engine/static/chunks/419-c9aec889e32d9e7b.js',
+        'engine/static/chunks/131-8efcfd03f067c029.js',
+        'engine/static/chunks/app/layout-681f1a9fe4dd4628.js',
+        'engine/static/chunks/4b5b508e-6dceef0b9f02cb18.js',
+        'engine/static/chunks/8-5234b317a5794281.js',
+        'engine/static/chunks/785-3ec288b614fa287f.js',
+        'engine/static/chunks/b536a0f1-51636bd4ac051d8f.js',
+        'engine/static/chunks/596-40a806be0d0d2bb3.js',
+        'engine/static/chunks/app/page-4c279de0997d388f.js',
+    ];
+@endphp
 <script>
 (function () {
-  var base = @json(rtrim(asset('fernhollow'), '/') . '/');
-  var scripts = [
-    'engine/static/chunks/webpack-a76c04a7ba9aa4ef.js',
-    'engine/static/chunks/fd9d1056-76aadce26f555392.js',
-    'engine/static/chunks/123-3b7f3df3cc5866d7.js',
-    'engine/static/chunks/450-96e2a31dde902aa5.js',
-    'engine/static/chunks/567-6466d5cc81546a43.js',
-    'engine/static/chunks/340-4c85e05b44fc7370.js',
-    'engine/static/chunks/15-91b52fecfdd8e21a.js',
-    'engine/static/chunks/780-35f43a00462f78e8.js',
-    'engine/static/chunks/419-c9aec889e32d9e7b.js',
-    'engine/static/chunks/131-8efcfd03f067c029.js',
-    'engine/static/chunks/app/layout-681f1a9fe4dd4628.js',
-    'engine/static/chunks/4b5b508e-6dceef0b9f02cb18.js',
-    'engine/static/chunks/8-5234b317a5794281.js',
-    'engine/static/chunks/785-3ec288b614fa287f.js',
-    'engine/static/chunks/b536a0f1-51636bd4ac051d8f.js',
-    'engine/static/chunks/596-40a806be0d0d2bb3.js',
-    'engine/static/chunks/app/page-4c279de0997d388f.js'
-  ];
+  var scripts = @json(array_map(fn ($s) => $valleyBase . '/' . $s, $valleyScripts));
 
   var introShown = false;
   function showUi() {
@@ -178,13 +179,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offs
     if (ui) ui.classList.add('on');
   }
 
-  // Never leave visitors stuck on the pulsing dot.
-  setTimeout(showUi, 8000);
+  setTimeout(showUi, 10000);
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = base + src;
+      s.src = src;
       s.async = false;
       s.onload = resolve;
       s.onerror = function () { reject(new Error('Failed: ' + src)); };
@@ -195,16 +195,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offs
   scripts.reduce(function (chain, src) {
     return chain.then(function () { return loadScript(src); });
   }, Promise.resolve()).then(function () {
-    if (!self.webpackChunk_N_E || !window.__GE) throw new Error('Valley engine missing');
+    if (!self.webpackChunk_N_E) throw new Error('Webpack runtime missing');
     self.webpackChunk_N_E.push([[90001], {}, function (r) { window.__req = r; }]);
     __req(889);
+    if (!window.__GE) throw new Error('Valley module failed to expose __GE');
     var Valley = window.__GE.et();
     var audioStore = window.__GE.Y();
     var valley = new Valley(
       document.getElementById('valley'),
       function () {
         document.getElementById('loader').classList.add('gone');
-        setTimeout(showUi, 1200);
+        setTimeout(showUi, 900);
       },
       showUi
     );
