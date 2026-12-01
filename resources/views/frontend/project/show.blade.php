@@ -26,9 +26,9 @@
 <section class="rb-content-block">
     <div class="container">
         <div class="rb-section-head anim anim-up fx-line-draw"><h2>{{ __('messages.Project_photos') }}</h2></div>
-        <div class="rb-portfolio-grid anim-group">
+        <div class="rb-portfolio-grid">
             @foreach($project->images as $img)
-                <div class="rb-portfolio-item anim anim-zoom anim-child"><img src="{{ media_url($img->image, 'gallery') }}" alt="{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}" loading="lazy" data-fallback="{{ media_fallback('gallery') }}"></div>
+                <div class="rb-portfolio-item is-revealed"><img src="{{ media_url($img->image, 'gallery') }}" alt="{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" data-fallback="{{ media_fallback('gallery') }}"></div>
             @endforeach
         </div>
     </div>

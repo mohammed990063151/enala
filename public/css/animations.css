@@ -237,25 +237,14 @@ body.ltr .rb-svc-pillar:hover .rb-read-more i {
     transition: transform 0.1s ease-out;
 }
 
-/* ── Portfolio reveal mask ── */
+/* ── Portfolio hover (no cover mask — images show immediately) ── */
 .rb-portfolio-item {
     overflow: hidden;
 }
 .rb-portfolio-item img {
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.rb-portfolio-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--rb-primary);
-    z-index: 2;
-    transform: scaleX(1);
-    transform-origin: right;
-    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
-}
-body.ltr .rb-portfolio-item::before { transform-origin: left; }
-.rb-portfolio-item.is-revealed::before { transform: scaleX(0); }
+.rb-portfolio-item::before { display: none; }
 .rb-portfolio-item:hover img { transform: scale(1.12); }
 
 /* ── Trust stats pulse ── */

@@ -19,21 +19,21 @@
 
 <section class="rb-content-block">
     <div class="container">
-        <div class="tl-filters anim anim-up">
+        <div class="tl-filters">
             <button class="tl-filter-btn active" data-filter="all">{{ $isEn ? 'All' : 'الكل' }}</button>
             <button class="tl-filter-btn" data-filter="residential">{{ $isEn ? 'Residential' : 'سكني' }}</button>
             <button class="tl-filter-btn" data-filter="hotel">{{ $isEn ? 'Hotels & Resorts' : 'فندقي' }}</button>
             <button class="tl-filter-btn" data-filter="government">{{ $isEn ? 'Government' : 'حكومي' }}</button>
             <select id="filter-city" class="tl-filter-select"><option value="all">{{ $isEn ? 'All Cities' : 'كل المدن' }}</option>@foreach($projects->pluck('city')->filter()->unique() as $city)<option value="{{ $city }}">{{ $city }}</option>@endforeach</select>
         </div>
-        <div class="rb-portfolio-grid anim-group">
+        <div class="rb-portfolio-grid">
             @forelse($projects as $project)
                 <a href="{{ route('testimonials', $project->slug) }}"
-                   class="rb-portfolio-item tl-project-card anim anim-up anim-child"
+                   class="rb-portfolio-item tl-project-card is-revealed"
                    data-category="{{ $project->category ?? 'residential' }}"
                    data-city="{{ $project->city ?? '' }}"
                    data-service="{{ $project->service_type ?? '' }}">
-                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy" data-fallback="{{ $projectFallback }}">
+                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" data-fallback="{{ $projectFallback }}">
                     <div class="rb-portfolio-overlay">
                         <h4>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h4>
                         @if($project->location)<p style="font-size:0.85rem;opacity:0.8;">{{ $project->location }}</p>@endif

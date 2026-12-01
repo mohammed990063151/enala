@@ -6,18 +6,20 @@
     /* ── Page loader ── */
     var loader = document.querySelector('.tl-loader');
     if (loader) {
+        // أظهر المحتوى فوراً، وأخفِ اللودر بسرعة بعد جاهزية الصفحة
+        document.body.classList.add('tl-ready');
+        initAll();
         window.addEventListener('load', function () {
             setTimeout(function () {
                 loader.classList.add('tl-loader--done');
-                document.body.classList.add('tl-ready');
-                initAll();
-            }, 500);
+            }, 120);
         });
     } else {
         document.body.classList.add('tl-ready');
         if (document.readyState === 'complete') initAll();
         else window.addEventListener('load', initAll);
     }
+
 
     function initAll() {
         if (!prefersReduced) {

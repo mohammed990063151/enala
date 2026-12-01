@@ -45,9 +45,9 @@
             <span class="rb-label">{{ __('messages.services') }}</span>
             <h2>{{ $isEn ? 'Our Work in Design' : 'أعمالنا في التصميم' }}</h2>
         </div>
-        <div class="rb-svc-pillars anim-group">
+        <div class="rb-svc-pillars">
             @forelse($pagservices as $idx => $svc)
-                <div class="rb-svc-pillar anim anim-up anim-child">
+                <div class="rb-svc-pillar">
                     <div class="rb-svc-pillar-bg" style="background-image:url('{{ $svc->cover_image_url }}'), url('{{ $svcHero }}')"></div>
                     <div class="rb-svc-pillar-body">
                         <div class="rb-svc-pillar-num">0{{ $idx + 1 }}</div>
@@ -69,10 +69,10 @@
         <div class="rb-section-head anim anim-blur fx-line-draw">
             <h2>{{ $isEn ? 'Related Projects' : 'مشاريع ذات صلة' }}</h2>
         </div>
-        <div class="rb-portfolio-grid anim-group">
+        <div class="rb-portfolio-grid">
             @foreach($relatedProjects as $project)
-                <a href="{{ route('testimonials', $project->slug) }}" class="rb-portfolio-item anim anim-zoom anim-child">
-                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy" data-fallback="{{ $projectFallback }}">
+                <a href="{{ route('testimonials', $project->slug) }}" class="rb-portfolio-item is-revealed">
+                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" data-fallback="{{ $projectFallback }}">
                     <div class="rb-portfolio-overlay">
                         <h4>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h4>
                     </div>

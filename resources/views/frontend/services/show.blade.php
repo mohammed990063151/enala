@@ -122,11 +122,11 @@
         <h2 class="rb-svc-section-title rb-svc-section-title--center anim anim-up fx-line-draw">
             {{ $isEn ? 'Our Work in Design' : 'أعمالنا في التصميم' }}
         </h2>
-        <div class="rb-svc-works-grid anim-group">
+        <div class="rb-svc-works-grid">
             @foreach($relatedProjects as $project)
-                <a href="{{ route('testimonials', $project->slug) }}" class="rb-svc-works-card anim anim-up anim-child">
+                <a href="{{ route('testimonials', $project->slug) }}" class="rb-svc-works-card">
                     <div class="rb-svc-works-img">
-                        <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy" data-fallback="{{ $projectFallback }}">
+                        <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" data-fallback="{{ $projectFallback }}">
                     </div>
                     <h3>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h3>
                 </a>
@@ -143,10 +143,10 @@
         <h2 class="rb-svc-section-title rb-svc-section-title--center anim anim-up fx-line-draw">
             {{ $isEn ? 'Technical Office Tasks' : 'مهام المكتب الفني' }}
         </h2>
-        <div class="rb-svc-tech-grid anim-group">
+        <div class="rb-svc-tech-grid">
             @foreach($techImages as $img)
-                <div class="rb-svc-tech-item anim anim-zoom anim-child">
-                    <img src="{{ media_url($img->image, 'gallery') }}" alt="{{ $isEn ? 'Technical drawing' : 'مخطط فني' }}" loading="lazy" data-fallback="{{ media_fallback('gallery') }}">
+                <div class="rb-svc-tech-item">
+                    <img src="{{ media_url($img->image, 'gallery') }}" alt="{{ $isEn ? 'Technical drawing' : 'مخطط فني' }}" loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}" decoding="async" data-fallback="{{ media_fallback('gallery') }}">
                 </div>
             @endforeach
         </div>

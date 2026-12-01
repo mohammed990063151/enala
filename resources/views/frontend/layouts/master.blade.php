@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @include('frontend.partials.css-treeline')
     @include('frontend.partials.css-rabiah')
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=13">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=14">
     @stack('styles')
     @include('frontend.partials.frontend-overrides')
     @php $siteLogo = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
@@ -37,7 +37,7 @@
 @include('frontend.layouts.footer')
 
 <button class="tl-back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-<script src="{{ asset('js/treeline.js') }}?v=12" defer></script>
+<script src="{{ asset('js/treeline.js') }}?v=13" defer></script>
 @stack('scripts')
 </body>
 </html>

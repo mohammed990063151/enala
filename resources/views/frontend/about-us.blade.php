@@ -90,7 +90,7 @@
 <section class="rb-story rb-about-why">
     <div class="container rb-story-grid">
         <div class="rb-story-image anim anim-left">
-            <img src="{{ $storyImage }}" alt="{{ $whyTitle }}" loading="lazy" data-fallback="{{ $imgFallback }}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback}">
+            <img src="{{ $storyImage }}" alt="{{ $whyTitle }}" loading="eager" decoding="async" data-fallback="{{ $imgFallback }}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback}">
         </div>
         <div class="rb-story-content anim anim-right">
             <span class="rb-label">{{ $isEn ? 'Our Story' : 'قصتنا' }}</span>

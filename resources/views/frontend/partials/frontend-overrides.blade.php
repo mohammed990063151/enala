@@ -197,6 +197,33 @@
     }
     .tl-nav.open { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 }
+
+/* صور المشاريع تظهر مباشرة بدون انتظار الأنيميشن/الـ loader */
+.rb-portfolio-item,
+.rb-portfolio-item.anim,
+.rb-portfolio-item.anim-child,
+.rb-svc-works-card,
+.rb-svc-works-card.anim,
+.rb-svc-pillar,
+.rb-svc-pillar.anim {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+}
+.rb-portfolio-item::before,
+.rb-svc-works-img::before {
+    display: none !important;
+}
+.rb-portfolio-item img,
+.rb-svc-works-img img,
+.rb-svc-pillar-bg {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+.rb-portfolio-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(12,33,24,0.88) 0%, transparent 65%);
+}
 </style>
 
 <script>
