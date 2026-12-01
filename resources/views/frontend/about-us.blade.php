@@ -127,7 +127,7 @@
 <section class="rb-trust">
     <div class="container rb-trust-inner">
         <p class="rb-trust-eyebrow anim anim-up">{{ $isEn ? 'Trust Us' : 'ثق بنا' }}</p>
-        <h2 class="rb-trust-title anim anim-up">{{ $isEn ? 'WE ARE AUTHENTIC' : 'نحن أصيلون' }}</h2>
+        <h2 class="rb-trust-title anim anim-up">{{ $isEn ? 'TreeLine' : 'تري لاين' }}</h2>
         <div class="rb-trust-stats anim-group">
             <div class="rb-trust-stat anim anim-zoom anim-child">
                 <div class="rb-trust-stat-num"><span data-count="{{ $c2 }}" data-prefix="+">0</span></div>
