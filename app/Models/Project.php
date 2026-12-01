@@ -41,12 +41,10 @@ class Project extends Model
         return $this->hasMany(ProjectFeature::class)->orderBy('sort_order');
     }
 
-    // صورة افتراضية (مسار داخل public)
-    public function getImageUrlAttribute(){
-        if ($this->image) {
-            return asset($this->image);
-        }
-
-        return asset('dashboard_files/img/saudi/17-project-riyadh.jpg');
+    // صورة افتراضية حقيقية داخل public إن كانت الصورة ناقصة أو مكسورة
+    public function getImageUrlAttribute()
+    {
+        return media_url($this->image, 'project');
     }
 }
+

@@ -8,43 +8,38 @@
 @section('content')
 @php
     $isEn = app()->getLocale() == 'en';
-    $heroImage = ($about && $about->header_image && is_file(public_path($about->header_image)))
-        ? asset($about->header_image) : asset('dashboard_files/img/saudi/02-about-neom-palms.jpg');
-
-    $storyImage = ($whyus->image1 ?? false) && is_file(public_path($whyus->image1))
-        ? asset($whyus->image1)
-        : (($story->image1 ?? false) && is_file(public_path($story->image1))
-            ? asset($story->image1)
-            : asset('dashboard_files/img/saudi/03-story-garden.jpg'));
+    $heroImage = media_url($about?->header_image, 'about');
+    $storyImage = media_url($whyus?->image1 ?: $story?->image1, 'story');
+    $imgFallback = media_fallback('about');
 
     $whyTitle = $isEn
-        ? ($whyus->title_en ?? 'Why Us?')
-        : ($whyus->title ?? 'لماذا نحن؟');
+        ? ($whyus?->title_en ?? 'Why Us?')
+        : ($whyus?->title ?? 'لماذا نحن؟');
 
     $whyBody = $isEn
-        ? ($story->description_en ?? $story->description ?? $whyus->description_en ?? $whyus->description ?? '')
-        : ($story->description ?? $whyus->description ?? '');
+        ? ($story?->description_en ?? $story?->description ?? $whyus?->description_en ?? $whyus?->description ?? '')
+        : ($story?->description ?? $whyus?->description ?? '');
 
     $intro = $isEn
-        ? ($about->intro_en ?? $about->intro ?? '')
-        : ($about->intro ?? '');
+        ? ($about?->intro_en ?? $about?->intro ?? '')
+        : ($about?->intro ?? '');
 
     $blocks = [
         [
             'label' => $isEn ? 'Our Vision' : 'رؤيتنا',
-            'text'  => $isEn ? ($about->point1_en ?? $about->point1 ?? '') : ($about->point1 ?? ''),
+            'text'  => $isEn ? ($about?->point1_en ?? $about?->point1 ?? '') : ($about?->point1 ?? ''),
         ],
         [
             'label' => $isEn ? 'Our Mission' : 'رسالتنا',
-            'text'  => $isEn ? ($about->point2_en ?? $about->point2 ?? '') : ($about->point2 ?? ''),
+            'text'  => $isEn ? ($about?->point2_en ?? $about?->point2 ?? '') : ($about?->point2 ?? ''),
         ],
         [
             'label' => $isEn ? 'Our Values' : 'قيمنا',
-            'text'  => $isEn ? ($about->point3_en ?? $about->point3 ?? '') : ($about->point3 ?? ''),
+            'text'  => $isEn ? ($about?->point3_en ?? $about?->point3 ?? '') : ($about?->point3 ?? ''),
         ],
         [
             'label' => $isEn ? 'Our Approach' : 'نهجنا',
-            'text'  => $isEn ? ($about->point4_en ?? $about->point4 ?? '') : ($about->point4 ?? ''),
+            'text'  => $isEn ? ($about?->point4_en ?? $about?->point4 ?? '') : ($about?->point4 ?? ''),
         ],
     ];
     $blocks = array_values(array_filter($blocks, fn ($b) => filled(trim(strip_tags((string) $b['text'])))));
@@ -58,23 +53,23 @@
         $blocks = [];
     }
 
-    $c1 = ($counter->count1 ?? 0) ?: 500;
-    $c2 = ($counter->count2 ?? 0) ?: 10;
-    $c3 = ($counter->count3 ?? 0) ?: 10000;
-    $t1 = $isEn ? ($counter->title1_en ?? 'Completed Projects') : ($counter->title1 ?? 'مشروع منجز');
-    $t2 = $isEn ? ($counter->title2_en ?? 'Years of Experience') : ($counter->title2 ?? 'سنوات خبرة');
-    $t3 = $isEn ? ($counter->title3_en ?? 'Satisfied Clients') : ($counter->title3 ?? 'عميل راضٍ');
+    $c1 = ($counter?->count1 ?? 0) ?: 500;
+    $c2 = ($counter?->count2 ?? 0) ?: 10;
+    $c3 = ($counter?->count3 ?? 0) ?: 10000;
+    $t1 = $isEn ? ($counter?->title1_en ?? 'Completed Projects') : ($counter?->title1 ?? 'مشروع منجز');
+    $t2 = $isEn ? ($counter?->title2_en ?? 'Years of Experience') : ($counter?->title2 ?? 'سنوات خبرة');
+    $t3 = $isEn ? ($counter?->title3_en ?? 'Satisfied Clients') : ($counter?->title3 ?? 'عميل راضٍ');
 @endphp
 
 {{-- Hero --}}
-<section class="rb-page-hero" style="background-image:url('{{ $heroImage }}')">
+<section class="rb-page-hero" style="background-image:url('{{ $heroImage }}'), url('{{ $imgFallback }}')">
     <div class="container">
         <nav class="rb-breadcrumb">
             <a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> /
             <span>{{ __('messages.about') }}</span>
         </nav>
-        <h1>{{ $isEn ? ($about->title_en ?? 'About TreeLine') : ($about->title ?? 'من نحن') }}</h1>
-        <p>{{ cms_plain($isEn ? ($about->subtitle_en ?? '') : ($about->subtitle ?? '')) }}</p>
+        <h1>{{ $isEn ? ($about?->title_en ?? 'About TreeLine') : ($about?->title ?? 'من نحن') }}</h1>
+        <p>{{ cms_plain($isEn ? ($about?->subtitle_en ?? '') : ($about?->subtitle ?? '')) }}</p>
     </div>
 </section>
 
@@ -95,7 +90,7 @@
 <section class="rb-story rb-about-why">
     <div class="container rb-story-grid">
         <div class="rb-story-image anim anim-left">
-            <img src="{{ $storyImage }}" alt="{{ $whyTitle }}" onerror="this.src='{{ $heroImage }}'">
+            <img src="{{ $storyImage }}" alt="{{ $whyTitle }}" loading="lazy" data-fallback="{{ $imgFallback }}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback}">
         </div>
         <div class="rb-story-content anim anim-right">
             <span class="rb-label">{{ $isEn ? 'Our Story' : 'قصتنا' }}</span>

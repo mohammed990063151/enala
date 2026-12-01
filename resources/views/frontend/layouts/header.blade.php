@@ -9,7 +9,7 @@
         <a href="{{ route('frontend.home') }}" class="tl-logo">
             @php $logoSrc = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
             @if($logoSrc)
-                <img src="{{ asset($logoSrc) }}" alt="{{ $siteName }}">
+                <img src="{{ asset($logoSrc) }}" alt="{{ $siteName }}" data-fallback="{{ media_fallback('hero') }}">
             @else
                 <span class="tl-logo-text">TreeLine</span>
             @endif

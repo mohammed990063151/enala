@@ -14,7 +14,7 @@
     $mapHtml = \App\Support\MapEmbed::resolve($settings->map_embed ?? null);
 @endphp
 
-<section class="rb-page-hero" style="background-image:url('{{ asset('dashboard_files/img/saudi/07-gallery-riyadh-palms.jpg') }}')">
+<section class="rb-page-hero" style="background-image:url('{{ media_fallback('contact') }}')">
     <div class="container">
         <nav class="rb-breadcrumb"><a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> / <span>{{ __('messages.contact') }}</span></nav>
         <h1>{{ $isEn ? ($settings->title_en ?? __('messages.contact')) : ($settings->title ?? __('messages.contact')) }}</h1>

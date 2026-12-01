@@ -45,8 +45,14 @@
     ];
 @endphp
 
+@php
+    $svcFallback = media_fallback('service');
+    $partnerFallback = media_fallback('partner');
+    $projectFallback = media_fallback('project');
+@endphp
+
 {{-- Hero — صورة كاملة مثل Rabiah --}}
-<section class="rb-page-hero rb-svc-hero" style="background-image:url('{{ $service->cover_image_url }}')">
+<section class="rb-page-hero rb-svc-hero" style="background-image:url('{{ $service->cover_image_url }}'), url('{{ $svcFallback }}')">
     <div class="container">
         <nav class="rb-breadcrumb">
             <a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> /
@@ -60,7 +66,7 @@
 <section class="rb-svc-detail-intro">
     <div class="container rb-svc-split">
         <div class="rb-svc-split-media anim anim-left">
-            <img src="{{ asset($introImage) }}" alt="{{ $svcTitle }}" loading="lazy">
+            <img src="{{ $introImage }}" alt="{{ $svcTitle }}" loading="lazy" data-fallback="{{ $svcFallback }}">
         </div>
         <div class="rb-svc-split-body anim anim-right">
             <h1 class="rb-svc-detail-title">{{ $svcTitle }} <span class="rb-svc-pipe">|</span> {{ cms_plain($svcSubtitle) }}</h1>
@@ -75,7 +81,7 @@
 <section class="rb-svc-partner">
     <div class="container rb-svc-split rb-svc-split--reverse">
         <div class="rb-svc-split-media anim anim-right">
-            <img src="{{ asset($partnerImage) }}" alt="{{ $isEn ? 'Design partnership' : 'شراكتنا في التصميم' }}" loading="lazy">
+            <img src="{{ $partnerImage }}" alt="{{ $isEn ? 'Design partnership' : 'شراكتنا في التصميم' }}" loading="lazy" data-fallback="{{ $partnerFallback }}">
         </div>
         <div class="rb-svc-split-body anim anim-left">
             <h2 class="rb-svc-section-title">{{ $isEn ? 'Our Design Partnership' : 'شراكتنا في التصميم' }}</h2>
@@ -120,7 +126,7 @@
             @foreach($relatedProjects as $project)
                 <a href="{{ route('testimonials', $project->slug) }}" class="rb-svc-works-card anim anim-up anim-child">
                     <div class="rb-svc-works-img">
-                        <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy">
+                        <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy" data-fallback="{{ $projectFallback }}">
                     </div>
                     <h3>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h3>
                 </a>
@@ -140,7 +146,7 @@
         <div class="rb-svc-tech-grid anim-group">
             @foreach($techImages as $img)
                 <div class="rb-svc-tech-item anim anim-zoom anim-child">
-                    <img src="{{ asset($img->image) }}" alt="{{ $isEn ? 'Technical drawing' : 'مخطط فني' }}" loading="lazy">
+                    <img src="{{ media_url($img->image, 'gallery') }}" alt="{{ $isEn ? 'Technical drawing' : 'مخطط فني' }}" loading="lazy" data-fallback="{{ media_fallback('gallery') }}">
                 </div>
             @endforeach
         </div>

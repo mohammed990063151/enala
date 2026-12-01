@@ -40,7 +40,7 @@
 <html lang="{{ $isEn ? 'en' : 'ar' }}" dir="{{ $isEn ? 'ltr' : 'rtl' }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,16 +97,29 @@ html[lang=en] .corner{letter-spacing:.16em;text-transform:uppercase}
 a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 @media (max-width:820px){
   :root{--u:1px}
-  header{padding:18px 18px 0}
+  header{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
   nav a:not(.pill){display:none}
-  .pill{height:40px;padding:0 18px;font-size:12px}
-  .hero{left:20px;right:20px}
-  h1{font-size:clamp(56px,14vw,84px);white-space:normal}
-  html[lang=ar] h1{font-size:clamp(42px,11vw,64px)}
-  .cap{font-size:17px}
-  .corner,.lang{bottom:30px;font-size:11px}
-  .corner{inset-inline-end:20px}
-  .lang{inset-inline-start:20px}
+  .pill{height:40px;padding:0 18px;font-size:12px;min-height:40px}
+  .hero{left:16px;right:16px;padding:0 4px}
+  h1{font-size:clamp(48px,13vw,78px);white-space:normal;line-height:1}
+  html[lang=ar] h1{font-size:clamp(36px,10vw,58px);max-width:11ch}
+  .cap{font-size:16px;line-height:1.45;max-width:28ch}
+  .go{width:52px;height:52px;margin-top:28px}
+  .corner,.lang{bottom:max(22px,env(safe-area-inset-bottom));font-size:11px}
+  .corner{inset-inline-end:max(16px,env(safe-area-inset-right))}
+  .lang{inset-inline-start:max(16px,env(safe-area-inset-left))}
+}
+@media (max-width:390px){
+  h1{font-size:clamp(40px,12vw,56px)}
+  html[lang=ar] h1{font-size:clamp(32px,9.5vw,48px)}
+  .cap{font-size:14.5px}
+  .logo{font-size:20px}
+  .pill{height:36px;padding:0 14px;font-size:11px}
+}
+@media (max-height:700px) and (max-width:820px){
+  .hero{transform:translateY(-40%)}
+  .cap{margin-top:24px}
+  .go{margin-top:20px;width:46px;height:46px}
 }
 @media (prefers-reduced-motion:reduce){.loader span{animation:none}}
 </style>

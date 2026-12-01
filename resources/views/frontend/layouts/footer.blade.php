@@ -12,7 +12,7 @@
             <div class="tl-footer-brand">
                 @php $logoSrc = file_exists(public_path('images/treeline-logo.png')) ? 'images/treeline-logo.png' : ($setting->logo ?? null); @endphp
                 @if($logoSrc)
-                    <img src="{{ asset($logoSrc) }}" alt="{{ $siteName }}" class="tl-footer-logo">
+                    <img src="{{ asset($logoSrc) }}" alt="{{ $siteName }}" class="tl-footer-logo" data-fallback="{{ media_fallback('hero') }}">
                 @else
                     <span class="tl-logo-text" style="color:var(--tl-lime);font-size:1.5rem;font-weight:800;">TreeLine</span>
                 @endif

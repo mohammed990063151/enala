@@ -11,7 +11,11 @@
     $relatedProjects = \App\Models\Project::latest()->take(9)->get();
 @endphp
 
-<section class="rb-page-hero" style="background-image:url('{{ asset('dashboard_files/img/saudi/15-service-landscape.jpg') }}')">
+@php
+    $svcHero = media_fallback('service');
+    $projectFallback = media_fallback('project');
+@endphp
+<section class="rb-page-hero" style="background-image:url('{{ $svcHero }}')">
     <div class="container">
         <nav class="rb-breadcrumb">
             <a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> / <span>{{ __('messages.services') }}</span>
@@ -44,7 +48,7 @@
         <div class="rb-svc-pillars anim-group">
             @forelse($pagservices as $idx => $svc)
                 <div class="rb-svc-pillar anim anim-up anim-child">
-                    <div class="rb-svc-pillar-bg" style="background-image:url('{{ $svc->cover_image_url }}')"></div>
+                    <div class="rb-svc-pillar-bg" style="background-image:url('{{ $svc->cover_image_url }}'), url('{{ $svcHero }}')"></div>
                     <div class="rb-svc-pillar-body">
                         <div class="rb-svc-pillar-num">0{{ $idx + 1 }}</div>
                         <h3>{{ $isEn ? ($svc->title_en ?: $svc->title) : $svc->title }}</h3>
@@ -68,7 +72,7 @@
         <div class="rb-portfolio-grid anim-group">
             @foreach($relatedProjects as $project)
                 <a href="{{ route('testimonials', $project->slug) }}" class="rb-portfolio-item anim anim-zoom anim-child">
-                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy">
+                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy" data-fallback="{{ $projectFallback }}">
                     <div class="rb-portfolio-overlay">
                         <h4>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h4>
                     </div>

@@ -22,8 +22,14 @@ class ServiceController extends Controller
         $relatedProjects = \App\Models\Project::latest()->take(9)->get();
 
         $gallery = $service->images;
-        $introImage = $gallery->first()?->image ?? $service->cover_image;
-        $partnerImage = $gallery->skip(1)->first()?->image ?? $introImage;
+        $introImage = media_url(
+            $gallery->first()?->image ?? $service->cover_image,
+            'service'
+        );
+        $partnerImage = media_url(
+            $gallery->skip(1)->first()?->image ?? $gallery->first()?->image ?? $service->cover_image,
+            'partner'
+        );
         $techImages = $gallery->count() > 2 ? $gallery->skip(2) : $gallery;
 
         return view('frontend.services.show', compact(

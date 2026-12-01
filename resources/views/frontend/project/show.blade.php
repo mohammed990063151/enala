@@ -8,7 +8,8 @@
 @section('content')
 @php $isEn = app()->getLocale() == 'en'; @endphp
 
-<section class="rb-page-hero" style="background-image:url('{{ $project->image_url }}')">
+@php $projectFallback = media_fallback('project'); @endphp
+<section class="rb-page-hero" style="background-image:url('{{ $project->image_url }}'), url('{{ $projectFallback }}')">
     <div class="container">
         <nav class="rb-breadcrumb"><a href="{{ route('projects.items') }}">{{ __('messages.projects') }}</a> / <span>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</span></nav>
         <h1>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h1>
@@ -27,7 +28,7 @@
         <div class="rb-section-head anim anim-up fx-line-draw"><h2>{{ __('messages.Project_photos') }}</h2></div>
         <div class="rb-portfolio-grid anim-group">
             @foreach($project->images as $img)
-                <div class="rb-portfolio-item anim anim-zoom anim-child"><img src="{{ asset($img->image) }}" alt="" loading="lazy"></div>
+                <div class="rb-portfolio-item anim anim-zoom anim-child"><img src="{{ media_url($img->image, 'gallery') }}" alt="{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}" loading="lazy" data-fallback="{{ media_fallback('gallery') }}"></div>
             @endforeach
         </div>
     </div>

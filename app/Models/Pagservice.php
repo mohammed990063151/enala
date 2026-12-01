@@ -34,22 +34,23 @@ public function features()
 
 public function getCoverImageAttribute(): string
 {
-    if (filled($this->image)) {
-        return $this->image;
+    if (filled($this->image) && \App\Support\Media::exists($this->image)) {
+        return ltrim(str_replace('\\', '/', $this->image), '/');
     }
 
     $first = $this->relationLoaded('images')
         ? $this->images->first()
         : $this->images()->first();
 
-    return $first?->image ?? 'dashboard_files/img/saudi/15-service-landscape.jpg';
+    if ($first?->image && \App\Support\Media::exists($first->image)) {
+        return ltrim(str_replace('\\', '/', $first->image), '/');
+    }
+
+    return \App\Support\Media::fallbackPath('service');
 }
 
 public function getCoverImageUrlAttribute(): string
 {
-    return asset($this->cover_image);
+    return media_url($this->cover_image, 'service');
 }
-
-
-
 }

@@ -8,7 +8,8 @@
 @section('content')
 @php $isEn = app()->getLocale() == 'en'; @endphp
 
-<section class="rb-page-hero" style="background-image:url('{{ asset('dashboard_files/img/saudi/17-project-riyadh.jpg') }}')">
+@php $projectFallback = media_fallback('project'); @endphp
+<section class="rb-page-hero" style="background-image:url('{{ $projectFallback }}')">
     <div class="container">
         <nav class="rb-breadcrumb"><a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> / <span>{{ __('messages.projects') }}</span></nav>
         <h1>{{ __('messages.Our_Projects_Showcase') }}</h1>
@@ -32,7 +33,7 @@
                    data-category="{{ $project->category ?? 'residential' }}"
                    data-city="{{ $project->city ?? '' }}"
                    data-service="{{ $project->service_type ?? '' }}">
-                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy">
+                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="lazy" data-fallback="{{ $projectFallback }}">
                     <div class="rb-portfolio-overlay">
                         <h4>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h4>
                         @if($project->location)<p style="font-size:0.85rem;opacity:0.8;">{{ $project->location }}</p>@endif
