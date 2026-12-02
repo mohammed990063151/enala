@@ -34,16 +34,16 @@ public function features()
 
 public function getCoverImageAttribute(): string
 {
-    if (filled($this->image) && \App\Support\Media::exists($this->image)) {
-        return ltrim(str_replace('\\', '/', $this->image), '/');
+    if (filled($this->image)) {
+        return \App\Support\Media::normalize($this->image) ?? \App\Support\Media::fallbackPath('service');
     }
 
     $first = $this->relationLoaded('images')
         ? $this->images->first()
         : $this->images()->first();
 
-    if ($first?->image && \App\Support\Media::exists($first->image)) {
-        return ltrim(str_replace('\\', '/', $first->image), '/');
+    if ($first?->image) {
+        return \App\Support\Media::normalize($first->image) ?? \App\Support\Media::fallbackPath('service');
     }
 
     return \App\Support\Media::fallbackPath('service');
@@ -51,6 +51,6 @@ public function getCoverImageAttribute(): string
 
 public function getCoverImageUrlAttribute(): string
 {
-    return media_url($this->cover_image, 'service');
+    return media_url($this->image ?: $this->cover_image, 'service');
 }
 }

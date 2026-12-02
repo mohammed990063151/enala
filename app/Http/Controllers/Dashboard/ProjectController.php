@@ -48,26 +48,27 @@ class ProjectController extends Controller
         // Slug فريد
         $data['slug'] = Str::slug($data['title'] . '-' . uniqid());
 
-        // مجلد الحفظ داخل public_html
         $uploadPath = public_path('dashboard_files/img/projects');
-
-        if (!File::exists($uploadPath)) {
+        if (! File::exists($uploadPath)) {
             File::makeDirectory($uploadPath, 0775, true);
         }
-           if ($request->hasFile('image')) {
-        $file = $request->file('image');
-        $path = $file->store('dashboard_files/img/projects', 'public_uploads');
-        $data['image'] = $path; // حفظ المسار داخل الجدول الرئيسي
-    }
 
-        // إنشاء المشروع
-        $project = Project::create($data);
-         if ($request->hasFile('gallery')) {
-        foreach ($request->file('gallery') as $file) {
-            $path = $file->store('dashboard_files/img/projects/gallery', 'public_uploads');
-            $project->images()->create(['image' => $path]);
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('dashboard_files/img/projects', 'public_uploads');
         }
-    }
+
+        if (empty($data['city']) && ! empty($data['location'])) {
+            $data['city'] = $data['location'];
+        }
+
+        $project = Project::create($data);
+
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $file) {
+                $path = $file->store('dashboard_files/img/projects/gallery', 'public_uploads');
+                $project->images()->create(['image' => $path]);
+            }
+        }
 
         // حفظ الميزات
         if ($request->filled('features')) {
@@ -130,45 +131,48 @@ class ProjectController extends Controller
         if ($project->title !== $request->title) {
             $data['slug'] = Str::slug($request->title . '-' . uniqid());
         }
- if ($request->hasFile('image')) {
-        $file = $request->file('image');
-        $path = $file->store('dashboard_files/img/project', 'public_uploads');
-        $data['image'] = $path; // نحفظ المسار في عمود image في نفس الجدول
-    }
         $uploadPath = public_path('dashboard_files/img/projects');
-
-        if (!File::exists($uploadPath)) {
+        if (! File::exists($uploadPath)) {
             File::makeDirectory($uploadPath, 0775, true);
         }
 
+        if ($request->hasFile('image')) {
+            if ($project->image) {
+                $this->deleteProjectImageFile($project->image);
+            }
+            $data['image'] = $request->file('image')->store('dashboard_files/img/projects', 'public_uploads');
+        }
+
+        if (empty($data['city']) && ! empty($data['location'])) {
+            $data['city'] = $data['location'];
+        }
 
         $project->update($data);
 
-        // تحديث الميزات
         if ($request->filled('features')) {
             $project->features()->delete();
             foreach ($request->features as $i => $feature) {
-                if (!empty($feature['title'])) {
+                if (! empty($feature['title'])) {
                     $project->features()->create([
-                        'title'       => $feature['title'],
-                        'title_en'       => $feature['title_en'],
-                        'icon'        => $feature['icon'] ?? null,
+                        'title' => $feature['title'],
+                        'title_en' => $feature['title_en'] ?? null,
+                        'icon' => $feature['icon'] ?? null,
                         'description' => $feature['description'] ?? null,
                         'description_en' => $feature['description_en'] ?? null,
-                        'sort_order'  => $i,
+                        'sort_order' => $i,
                     ]);
                 }
             }
         }
-         if ($request->hasFile('gallery')) {
-        foreach ($request->file('gallery') as $file) {
-            $path = $file->store('dashboard_files/img/project', 'public_uploads');
-            $project->images()->create(['image' => $path]);
+
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $file) {
+                $path = $file->store('dashboard_files/img/projects/gallery', 'public_uploads');
+                $project->images()->create(['image' => $path]);
+            }
         }
-    }
 
-
-        return back()->with('success', '✅ تم تحديث المشروع والصور داخل public_html بنجاح');
+        return back()->with('success', '✅ تم تحديث المشروع والصور بنجاح');
     }
 
 
@@ -192,7 +196,7 @@ class ProjectController extends Controller
             'images.*' => 'required|image|max:4096',
         ]);
         foreach ($request->file('images') as $i => $file) {
-            $path = $file->store('projects/gallery', 'public');
+            $path = $file->store('dashboard_files/img/projects/gallery', 'public_uploads');
             $project->images()->create([
                 'image' => $path,
                 'sort_order' => $project->images()->count() + $i,
@@ -233,11 +237,15 @@ class ProjectController extends Controller
             return;
         }
 
+        if (Storage::disk('public_uploads')->exists($path)) {
+            Storage::disk('public_uploads')->delete($path);
+        }
+
         if (Storage::disk('public')->exists($path)) {
             Storage::disk('public')->delete($path);
         }
 
-        $public = public_path(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $path));
+        $public = public_path(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, ltrim($path, '/')));
         if (is_file($public)) {
             @unlink($public);
         }

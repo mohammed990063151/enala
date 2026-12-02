@@ -13,13 +13,14 @@ return [
             'root' => storage_path('app'),
         ],
 
-        // التخزين داخل public_html مباشرة
+        // رفع ملفات الداشبورد داخل مجلد public (متاح مباشرة للواجهة)
         'public_uploads' => [
-    'driver' => 'local',
-    'root' => base_path('../public_html'),   // المسار الصحيح لـ public_html
-    'url' => env('APP_URL'),
-    'visibility' => 'public',
-],
+            'driver' => 'local',
+            'root' => public_path(),
+            'url' => env('APP_URL'),
+            'visibility' => 'public',
+            'throw' => false,
+        ],
 
 
         // التخزين الافتراضي للملفات

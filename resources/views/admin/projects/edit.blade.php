@@ -145,7 +145,7 @@
         <label class="form-label">الصورة الرئيسية</label>
         <input type="file" name="image" class="form-control" onchange="previewImage(event)">
         @if($project->image)
-            <img id="preview" src="{{ asset($project->image) }}" class="old-img mt-2">
+            <img id="preview" src="{{ media_url($project->image, 'project') }}" class="old-img mt-2">
         @else
             <img id="preview" class="old-img mt-2 d-none">
         @endif
@@ -164,7 +164,7 @@
         <div class="image-grid">
             @foreach($project->images as $img)
                 <div class="position-relative img-wrapper">
-                    <img src="{{ asset($img->image) }}" class="old-img">
+                    <img src="{{ media_url($img->image, 'gallery') }}" class="old-img">
                     <button type="button" class="delete-btn" onclick="deleteImage({{ $project->id }}, {{ $img->id }}, this)">
                         <i class="fa fa-times"></i>
                     </button>

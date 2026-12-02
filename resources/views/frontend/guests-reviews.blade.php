@@ -6,9 +6,12 @@
 @endsection
 
 @section('content')
-@php $isEn = app()->getLocale() == 'en'; @endphp
+@php
+    $isEn = app()->getLocale() == 'en';
+    $projectFallback = media_fallback('project');
+    $cities = $projects->map(fn ($p) => $p->city ?: $p->location)->filter()->unique()->values();
+@endphp
 
-@php $projectFallback = media_fallback('project'); @endphp
 <section class="rb-page-hero" style="background-image:url('{{ $projectFallback }}')">
     <div class="container">
         <nav class="rb-breadcrumb"><a href="{{ route('frontend.home') }}">{{ __('messages.home') }}</a> / <span>{{ __('messages.projects') }}</span></nav>
@@ -24,19 +27,40 @@
             <button class="tl-filter-btn" data-filter="residential">{{ $isEn ? 'Residential' : 'سكني' }}</button>
             <button class="tl-filter-btn" data-filter="hotel">{{ $isEn ? 'Hotels & Resorts' : 'فندقي' }}</button>
             <button class="tl-filter-btn" data-filter="government">{{ $isEn ? 'Government' : 'حكومي' }}</button>
-            <select id="filter-city" class="tl-filter-select"><option value="all">{{ $isEn ? 'All Cities' : 'كل المدن' }}</option>@foreach($projects->pluck('city')->filter()->unique() as $city)<option value="{{ $city }}">{{ $city }}</option>@endforeach</select>
+            <select id="filter-city" class="tl-filter-select">
+                <option value="all">{{ $isEn ? 'All Cities' : 'كل المدن' }}</option>
+                @foreach($cities as $city)
+                    <option value="{{ $city }}">{{ $city }}</option>
+                @endforeach
+            </select>
         </div>
         <div class="rb-portfolio-grid">
             @forelse($projects as $project)
+                @php
+                    $title = $isEn ? ($project->title_en ?: $project->title) : $project->title;
+                    $place = $isEn
+                        ? (($project->location_en ?: $project->location) ?: $project->city)
+                        : ($project->location ?: $project->city);
+                    $cityVal = $project->city ?: $project->location;
+                @endphp
                 <a href="{{ route('testimonials', $project->slug) }}"
                    class="rb-portfolio-item tl-project-card is-revealed"
-                   data-category="{{ $project->category ?? 'residential' }}"
-                   data-city="{{ $project->city ?? '' }}"
+                   data-category="{{ $project->category ?: 'residential' }}"
+                   data-city="{{ $cityVal }}"
                    data-service="{{ $project->service_type ?? '' }}">
-                    <img src="{{ $project->image_url }}" alt="{{ $project->title }}" loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}" decoding="async" data-fallback="{{ $projectFallback }}">
+                    <img src="{{ $project->image_url }}"
+                         alt="{{ $title }}"
+                         loading="{{ $loop->index < 6 ? 'eager' : 'lazy' }}"
+                         decoding="async"
+                         data-fallback="{{ $projectFallback }}">
                     <div class="rb-portfolio-overlay">
-                        <h4>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h4>
-                        @if($project->location)<p style="font-size:0.85rem;opacity:0.8;">{{ $project->location }}</p>@endif
+                        <h4>{{ $title }}</h4>
+                        @if($place)
+                            <p style="font-size:0.85rem;opacity:0.8;">{{ $place }}</p>
+                        @endif
+                        @if($project->completion_date)
+                            <p style="font-size:0.8rem;opacity:0.75;">{{ $project->completion_date->format('Y-m-d') }}</p>
+                        @endif
                     </div>
                 </a>
             @empty

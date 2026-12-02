@@ -8,16 +8,22 @@ use Illuminate\Support\Facades\File;
 class MediaUpload
 {
     /**
-     * Resolve writable public web root (local public/ or sibling public_html).
+     * Resolve writable public web root.
+     * Prefer Laravel public/ so frontend asset() and media_url() resolve the same files.
      */
     public static function root(): string
     {
+        $public = public_path();
+        if (is_dir($public) && is_writable($public)) {
+            return $public;
+        }
+
         $publicHtml = base_path('../public_html');
         if (is_dir($publicHtml) && is_writable($publicHtml)) {
             return $publicHtml;
         }
 
-        return public_path();
+        return $public;
     }
 
     public static function store(UploadedFile $file, string $directory): string

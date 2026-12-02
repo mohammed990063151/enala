@@ -98,7 +98,7 @@
         <tr>
             <td>{{ $loop->iteration }}</td>
             <td>
-                <img src="{{ asset($p->image ?? 'img/noimage.jpg') }}" class="project-img" alt="{{ $p->title }}">
+                <img src="{{ media_url($p->image, 'project') }}" class="project-img" alt="{{ $p->title }}">
             </td>
             <td>{{ $p->title }}</td>
             <td>{{ $p->location }}</td>

@@ -13,11 +13,21 @@
     <div class="container">
         <nav class="rb-breadcrumb"><a href="{{ route('projects.items') }}">{{ __('messages.projects') }}</a> / <span>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</span></nav>
         <h1>{{ $isEn ? ($project->title_en ?: $project->title) : $project->title }}</h1>
-        @if($project->short_description)<p>{{ $isEn ? ($project->short_description_en ?: $project->short_description) : $project->short_description }}</p>@endif
+        @php
+            $short = $isEn
+                ? ($project->short_description_en ?: $project->short_description)
+                : ($project->short_description ?: $project->short_description_en);
+            $place = $isEn
+                ? (($project->location_en ?: $project->location) ?: $project->city)
+                : ($project->location ?: $project->city);
+        @endphp
+        @if($short)<p>{{ $short }}</p>@endif
         <div class="tl-project-meta" style="margin-top:20px;">
-            @if($project->location)<span class="tl-project-meta-item"><i class="fas fa-map-marker-alt"></i> {{ $project->location }}</span>@endif
+            @if($place)<span class="tl-project-meta-item"><i class="fas fa-map-marker-alt"></i> {{ $place }}</span>@endif
+            @if($project->completion_date)<span class="tl-project-meta-item"><i class="fas fa-calendar-check"></i> {{ $project->completion_date->format('Y-m-d') }}</span>@endif
             @if($project->area)<span class="tl-project-meta-item"><i class="fas fa-ruler-combined"></i> {{ $project->area }}</span>@endif
             @if($project->client_name)<span class="tl-project-meta-item"><i class="fas fa-building"></i> {{ $project->client_name }}</span>@endif
+            @if($project->service_type)<span class="tl-project-meta-item"><i class="fas fa-leaf"></i> {{ $project->service_type }}</span>@endif
         </div>
     </div>
 </section>
