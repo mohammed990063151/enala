@@ -99,9 +99,12 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         $project->load('images', 'features');
-          $pageKey = $project->title_en;
-           $seo = SeoSetting::firstOrCreate(['page' => $pageKey]);
-        return view('admin.projects.edit', compact('project','seo'));
+        $pageKey = filled($project->title_en)
+            ? $project->title_en
+            : (filled($project->title) ? $project->title : ('project-'.$project->id));
+        $seo = SeoSetting::firstOrCreate(['page' => $pageKey]);
+
+        return view('admin.projects.edit', compact('project', 'seo'));
     }
 
 
@@ -113,7 +116,7 @@ class ProjectController extends Controller
             'short_description' => 'nullable|string',
             'description'       => 'nullable|string',
             'location'          => 'nullable|string|max:255',
-            'title_en'             => 'required|string|max:255',
+            'title_en'             => 'nullable|string|max:255',
             'short_description_en' => 'nullable|string',
             'description_en'       => 'nullable|string',
             'location_en'          => 'nullable|string|max:255',

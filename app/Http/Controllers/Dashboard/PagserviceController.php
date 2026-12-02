@@ -143,11 +143,13 @@ public function store(Request $request)
     public function edit(Pagservice $Pag_service, Request $request, $s)
     {
 
-        $Pag_service =   Pagservice::where('id', $s)->first();
-        $pageKey = $Pag_service->title_en;
-           $seo = SeoSetting::firstOrCreate(['page' => $pageKey]);
-        //   return  $Pag_service ;
-        return view('admin.pagservices.edit', compact('Pag_service','seo'));
+        $Pag_service = Pagservice::where('id', $s)->firstOrFail();
+        $pageKey = filled($Pag_service->title_en)
+            ? $Pag_service->title_en
+            : (filled($Pag_service->title) ? $Pag_service->title : ('service-'.$Pag_service->id));
+        $seo = SeoSetting::firstOrCreate(['page' => $pageKey]);
+
+        return view('admin.pagservices.edit', compact('Pag_service', 'seo'));
     }
 
 
